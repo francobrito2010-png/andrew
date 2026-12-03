@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orikiki · Sabor venezuelano em Lisboa</title>
+<meta name="description" content="Arepas, tequeños e cachapas feitas na hora. Comida venezuelana com alma, em Lisboa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Colores provisionales: bandera de Venezuela. Sustituir por los de la marca Orikiki. */
+    --amarillo:#FFCD00;
+    --azul:#0A2A8C;
+    --rojo:#E3132C;
+    --crema:#FFF6E3;
+    --tinta:#1A1430;
+    --verde:#2FA35B; /* aguacate / guasacaca */
+    --radio:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"DM Sans",system-ui,sans-serif;background:var(--crema);color:var(--tinta);overflow-x:hidden}
+  h1,h2,h3,.display{font-family:"Bagel Fat One",system-ui,sans-serif;font-weight:400;line-height:.95;letter-spacing:.5px}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+      padding:14px 5vw;background:var(--crema);border-bottom:3px solid var(--tinta)}
+  .logo{font-family:"Bagel Fat One";font-size:28px;color:var(--rojo);text-decoration:none;display:flex;gap:2px}
+  .logo span:nth-child(3n+1){color:var(--rojo)} .logo span:nth-child(3n+2){color:var(--azul)} .logo span:nth-child(3n){color:#E0A800}
+  .logo span{display:inline-block;transition:transform .2s}
+  .logo:hover span{transform:translateY(-4px) rotate(-6deg)}
+  .logo:hover span:nth-child(even){transform:translateY(3px) rotate(6deg)}
+  .navlinks{display:flex;gap:22px;align-items:center;font-weight:700}
+  .navlinks a{text-decoration:none}
+  .navlinks a:not(.btn):hover{color:var(--rojo)}
+  .lang{display:flex;border:2px solid var(--tinta);border-radius:99px;overflow:hidden}
+  .lang button{border:0;background:none;padding:5px 10px;font:700 13px "DM Sans";cursor:pointer}
+  .lang button.on{background:var(--tinta);color:var(--amarillo)}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:99px;font-weight:700;text-decoration:none;
+       border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);transition:transform .15s,box-shadow .15s;cursor:pointer;font-size:16px}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tinta)}
+  .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tinta)}
+  .btn-rojo{background:var(--rojo);color:#fff}
+  .btn-amarillo{background:var(--amarillo);color:var(--tinta)}
+  .btn-azul{background:var(--azul);color:#fff}
+  .btn-sm{padding:8px 16px;font-size:14px;box-shadow:3px 3px 0 var(--tinta)}
+
+  /* HERO */
+  .hero{position:relative;background:var(--amarillo);padding:70px 5vw 110px;overflow:hidden;border-bottom:3px solid var(--tinta)}
+  .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;max-width:1250px;margin:0 auto;position:relative;z-index:2}
+  .kicker{display:inline-block;background:var(--tinta);color:var(--amarillo);padding:6px 14px;border-radius:99px;font-weight:700;font-size:14px;transform:rotate(-2deg)}
+  .hero h1{font-size:clamp(54px,9vw,128px);color:var(--azul);margin:18px 0 10px}
+  .hero h1 .r{color:var(--rojo);display:inline-block;animation:wiggle 3s ease-in-out infinite}
+  .hero p.lead{font-size:clamp(18px,2vw,22px);max-width:520px;margin-bottom:28px;font-weight:500}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  @keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+  .plate{position:relative;aspect-ratio:1;max-width:460px;margin:0 auto;width:100%}
+  .plate .circle{position:absolute;inset:0;border-radius:50%;background:var(--rojo);border:3px solid var(--tinta);box-shadow:10px 10px 0 var(--tinta)}
+  .plate svg{position:absolute;inset:8%;width:84%;height:84%;animation:float 4s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+  .sticker{position:absolute;background:#fff;border:3px solid var(--tinta);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px;box-shadow:3px 3px 0 var(--tinta);white-space:nowrap}
+  .s1{top:4%;left:-6%;transform:rotate(-10deg);background:var(--azul);color:#fff}
+  .s2{bottom:8%;right:-4%;transform:rotate(8deg)}
+  .s3{bottom:-2%;left:6%;transform:rotate(-4deg);background:var(--verde);color:#fff}
+
+  .stars{position:absolute;inset:0;pointer-events:none;z-index:1}
+  .stars i{position:absolute;width:26px;height:26px;background:#fff;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);opacity:.85;animation:spin 12s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* TICKER */
+  .ticker{background:var(--azul);color:var(--amarillo);border-bottom:3px solid var(--tinta);overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.2deg);margin:-22px -10px 0;position:relative;z-index:5}
+  .ticker .track{display:inline-flex;gap:40px;animation:scroll 28s linear infinite;font-family:"Bagel Fat One";font-size:28px}
+  .ticker .track span::after{content:"★";margin-left:40px;color:#fff}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  section{padding:100px 5vw}
+  .wrap{max-width:1250px;margin:0 auto}
+  .sec-title{font-size:clamp(40px,6vw,76px);margin-bottom:14px}
+  .sec-sub{font-size:19px;max-width:620px;margin-bottom:46px}
+
+  /* QUE ES UNA AREPA */
+  .que{background:var(--crema)}
+  .que-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .que-card{background:#fff;border:3px solid var(--tinta);border-radius:var(--radio);padding:30px;box-shadow:6px 6px 0 var(--tinta);transition:transform .2s}
+  .que-card:nth-child(1){transform:rotate(-1.5deg)} .que-card:nth-child(3){transform:rotate(1.5deg)}
+  .que-card:hover{transform:rotate(0) scale(1.03)}
+  .que-card .num{font-family:"Bagel Fat One";font-size:56px;color:var(--rojo)}
+  .que-card h3{font-size:28px;margin:8px 0 10px;color:var(--azul)}
+
+  /* CARTA */
+  .carta{background:var(--azul);color:#fff;border-top:3px solid var(--tinta);border-bottom:3px solid var(--tinta)}
+  .carta .sec-title{color:var(--amarillo)}
+  .tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+  .tab{background:transparent;color:#fff;border:3px solid #fff;border-radius:99px;padding:10px 20px;font:700 16px "DM Sans";cursor:pointer;transition:all .15s}
+  .tab.on,.tab:hover{background:var(--amarillo);color:var(--tinta);border-color:var(--tinta);box-shadow:3px 3px 0 var(--tinta)}
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+  .dish{background:var(--crema);color:var(--tinta);border:3px solid var(--tinta);border-radius:var(--radio);overflow:hidden;box-shadow:6px 6px 0 var(--tinta);transition:transform .2s;animation:pop .35s ease both}
+  .dish:hover{transform:translateY(-6px) rotate(-1deg)}
+  @keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+  .dish .ph{aspect-ratio:4/3;display:grid;place-items:center;font-family:"Bagel Fat One";font-size:22px;color:var(--tinta);border-bottom:3px solid var(--tinta);position:relative}
+  .dish .ph small{position:absolute;bottom:8px;right:10px;font:500 11px "DM Sans";opacity:.6}
+  .dish .body{padding:18px 20px 22px}
+  .dish h3{font-size:24px;margin-bottom:6px}
+  .dish p{font-size:15px;opacity:.85;min-height:42px}
+  .dish .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+  .price{font-family:"Bagel Fat One";font-size:22px;color:var(--rojo)}
+  .tag{font-size:12px;font-weight:700;background:var(--amarillo);border:2px solid var(--tinta);border-radius:99px;padding:3px 10px}
+
+  /* ARMA TU AREPA */
+  .arma{background:var(--crema)}
+  .arma-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+  .chip{border:3px solid var(--tinta);background:#fff;border-radius:99px;padding:10px 16px;font:700 15px "DM Sans";cursor:pointer;transition:all .15s}
+  .chip.on{background:var(--rojo);color:#fff;transform:rotate(-3deg);box-shadow:3px 3px 0 var(--tinta)}
+  .result{background:var(--amarillo);border:3px solid var(--tinta);border-radius:var(--radio);padding:30px;box-shadow:8px 8px 0 var(--tinta);text-align:center}
+  .result .name{font-size:clamp(34px,4vw,50px);color:var(--azul);margin:10px 0}
+  .result .desc{font-size:17px;margin-bottom:20px;min-height:52px}
+  .arepa-big{width:180px;margin:0 auto;transition:transform .4s}
+  .arepa-big.bounce{animation:bounce .5s}
+  @keyframes bounce{30%{transform:scale(1.15) rotate(-8deg)}60%{transform:scale(.95) rotate(4deg)}}
+
+  /* HISTORIA */
+  .historia{background:var(--rojo);color:#fff;border-top:3px solid var(--tinta);border-bottom:3px solid var(--tinta);position:relative;overflow:hidden}
+  .historia .sec-title{color:var(--amarillo)}
+  .hist-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .hist-grid p{font-size:19px;margin-bottom:16px;max-width:540px}
+  .polaroids{position:relative;height:420px}
+  .pol{position:absolute;width:62%;background:#fff;padding:12px 12px 44px;border:3px solid var(--tinta);box-shadow:6px 6px 0 var(--tinta);color:var(--tinta);font-family:"Bagel Fat One";text-align:center}
+  .pol .img{aspect-ratio:1;background:var(--azul);margin-bottom:10px;display:grid;place-items:center;color:var(--amarillo);font-size:18px}
+  .pol:nth-child(1){left:0;top:20px;transform:rotate(-7deg)}
+  .pol:nth-child(2){right:0;top:60px;transform:rotate(6deg)}
+  .pol:nth-child(2) .img{background:var(--amarillo);color:var(--azul)}
+  .pol:hover{z-index:3;transform:rotate(0) scale(1.05)}
+
+  /* VISITA */
+  .visita-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .box{background:#fff;border:3px solid var(--tinta);border-radius:var(--radio);padding:34px;box-shadow:6px 6px 0 var(--tinta)}
+  .box h3{font-size:32px;color:var(--azul);margin-bottom:16px}
+  .horario div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:2px dashed #0002;font-weight:500}
+  .map{aspect-ratio:16/10;border:3px solid var(--tinta);border-radius:16px;overflow:hidden;margin:16px 0;background:var(--crema)}
+  .map iframe{width:100%;height:100%;border:0}
+  .todo{background:#FFE08A;border:2px dashed var(--tinta);padding:2px 8px;border-radius:6px;font-size:.9em}
+
+  /* CTA + FOOTER */
+  .bigcta{background:var(--amarillo);text-align:center;border-top:3px solid var(--tinta)}
+  .bigcta h2{font-size:clamp(46px,8vw,110px);color:var(--azul)}
+  .bigcta h2 span{color:var(--rojo)}
+  footer{background:var(--tinta);color:var(--crema);padding:40px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+  footer .flag{display:flex;height:10px;width:120px;border-radius:5px;overflow:hidden}
+  footer .flag i{flex:1}
+
+  .float-wa{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--verde);border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);display:grid;place-items:center;transition:transform .2s}
+  .float-wa:hover{transform:rotate(-12deg) scale(1.08)}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .hero-grid,.arma-grid,.hist-grid,.visita-grid{grid-template-columns:1fr}
+    .que-grid{grid-template-columns:1fr}
+    .navlinks a:not(.btn){display:none}
+    .polaroids{height:340px}
+    section{padding:70px 6vw}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo" aria-label="Orikiki"><span>O</span><span>r</span><span>i</span><span>k</span><span>i</span><span>k</span><span>i</span></a>
+  <div class="navlinks">
+    <a href="#carta" data-i="nav_menu">Menu</a>
+    <a href="#arma" data-i="nav_build">Monta a tua</a>
+    <a href="#visita" data-i="nav_visit">Visita-nos</a>
+    <div class="lang" role="group" aria-label="Idioma">
+      <button data-l="pt" class="on">PT</button><button data-l="es">ES</button><button data-l="en">EN</button>
+    </div>
+    <a href="#visita" class="btn btn-rojo btn-sm" data-i="nav_order">Pedir já</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="stars" id="stars"></div>
+  <div class="hero-grid">
+    <div>
+      <span class="kicker" data-i="kicker">🇻🇪 Venezuela × Lisboa 🇵🇹</span>
+      <h1><span data-i="h1a">Arepas com</span><br><span class="r" data-i="h1b">sabrosura</span></h1>
+      <p class="lead" data-i="lead">Massa de milho feita na hora, recheios generosos e aquele carinho venezuelano. Aqui ninguém sai com fome, chamo.</p>
+      <div class="cta-row">
+        <a href="#carta" class="btn btn-azul" data-i="cta_menu">Ver o menu</a>
+        <a href="https://www.instagram.com/orikiki.lx" target="_blank" rel="noopener" class="btn btn-amarillo">@orikiki.lx</a>
+      </div>
+    </div>
+    <div class="plate">
+      <div class="circle"></div>
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <ellipse cx="100" cy="128" rx="80" ry="34" fill="#E9B65A" stroke="#1A1430" stroke-width="4"/>
+        <path d="M30 118 Q100 70 170 118 Q100 104 30 118Z" fill="#2FA35B" stroke="#1A1430" stroke-width="4"/>
+        <path d="M34 112 Q100 84 166 112" fill="none" stroke="#E3132C" stroke-width="10" stroke-linecap="round"/>
+        <path d="M40 106 Q100 88 160 106" fill="none" stroke="#FFF6E3" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 10"/>
+        <ellipse cx="100" cy="96" rx="76" ry="30" fill="#F4CB7A" stroke="#1A1430" stroke-width="4"/>
+        <circle cx="72" cy="90" r="4" fill="#C98E2E"/><circle cx="116" cy="84" r="3" fill="#C98E2E"/><circle cx="132" cy="100" r="4" fill="#C98E2E"/><circle cx="90" cy="104" r="3" fill="#C98E2E"/>
+      </svg>
+      <span class="sticker s1" data-i="st1">Feito na hora</span>
+      <span class="sticker s2" data-i="st2">Sem glúten ✓</span>
+      <span class="sticker s3" data-i="st3">Saldanha · Lisboa</span>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="que" id="que">
+  <div class="wrap">
+    <h2 class="sec-title reveal" data-i="que_t">Primeira vez? Relaxa.</h2>
+    <p class="sec-sub reveal" data-i="que_s">A arepa é o pão de todos os dias na Venezuela. Explicamos-te em 3 passos:</p>
+    <div class="que-grid">
+      <div class="que-card reveal"><div class="num">1</div><h3 data-i="q1t">Milho, e mais nada</h3><p data-i="q1p">Massa de farinha de milho branco, água e sal. Naturalmente sem glúten.</p></div>
+      <div class="que-card reveal"><div class="num">2</div><h3 data-i="q2t">Grelhada e aberta</h3><p data-i="q2p">Estaladiça por fora, macia por dentro. Abrimos ao meio como um bolso.</p></div>
+      <div class="que-card reveal"><div class="num">3</div><h3 data-i="q3t">Recheio até transbordar</h3><p data-i="q3p">Carne desfiada, frango com abacate, queijo… Come-se à mão, sem cerimónias.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="carta" id="carta">
+  <div class="wrap">
+    <h2 class="sec-title reveal" data-i="carta_t">O menu</h2>
+    <p class="sec-sub reveal" data-i="carta_s">Os clássicos de lá, feitos cá. <span class="todo">Preços e fotos provisórios</span></p>
+    <div class="tabs" id="tabs"></div>
+    <div class="menu-grid" id="menu"></div>
+  </div>
+</section>
+
+<section class="arma" id="arma">
+  <div class="wrap arma-grid">
+    <div>
+      <h2 class="sec-title reveal" data-i="arma_t">Qual arepa és tu?</h2>
+      <p class="sec-sub reveal" data-i="arma_s">Escolhe o que te apetece e descobre o teu par perfeito.</p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="result reveal">
+      <svg class="arepa-big" id="arepaBig" viewBox="0 0 200 130" aria-hidden="true">
+        <ellipse cx="100" cy="86" rx="80" ry="34" fill="#E9B65A" stroke="#1A1430" stroke-width="4"/>
+        <path d="M30 76 Q100 28 170 76 Q100 62 30 76Z" id="fill" fill="#2FA35B" stroke="#1A1430" stroke-width="4"/>
+        <ellipse cx="100" cy="54" rx="76" ry="30" fill="#F4CB7A" stroke="#1A1430" stroke-width="4"/>
+      </svg>
+      <div class="name display" id="rName">Reina Pepiada</div>
+      <p class="desc" id="rDesc"></p>
+      <a href="#visita" class="btn btn-rojo" data-i="arma_cta">Quero esta!</a>
+    </div>
+  </div>
+</section>
+
+<section class="historia" id="historia">
+  <div class="wrap hist-grid">
+    <div>
+      <h2 class="sec-title reveal" data-i="hist_t">Um pedacinho de Venezuela</h2>
+      <p class="reveal" data-i="hist_p1">A Orikiki nasceu da saudade: dos domingos em família, do budare quente e do cheiro a arepa pela manhã.</p>
+      <p class="reveal" data-i="hist_p2">Trouxemos isso para Lisboa para partilhar com quem tem saudades da terra… e com quem ainda não a conhece.</p>
+      <p class="reveal"><span class="todo" data-i="hist_todo">Substituir pela história real dos donos</span></p>
+    </div>
+    <div class="polaroids">
+      <div class="pol"><div class="img" data-i="pol1i">Foto do local</div><span data-i="pol1">A nossa casa</span></div>
+      <div class="pol"><div class="img" data-i="pol2i">Foto da equipa</div><span data-i="pol2">A família</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="visita">
+  <div class="wrap">
+    <h2 class="sec-title reveal" data-i="vis_t">Vem cá, pana!</h2>
+    <div class="visita-grid">
+      <div class="box reveal">
+        <h3 data-i="where">Onde estamos</h3>
+        <p><span class="todo">Morada exata · Saldanha, Lisboa</span></p>
+        <div class="map"><iframe loading="lazy" title="Mapa" src="https://www.google.com/maps?q=Saldanha,Lisboa&output=embed"></iframe></div>
+        <a class="btn btn-azul btn-sm" href="https://www.google.com/maps/search/Orikiki+Lisboa" target="_blank" rel="noopener" data-i="dir">Como chegar</a>
+      </div>
+      <div class="box reveal">
+        <h3 data-i="hours">Horário</h3>
+        <div class="horario" id="horario"></div>
+        <p style="margin:24px 0 14px;font-weight:700" data-i="order_q">Pedir para levar ou entrega:</p>
+        <div class="cta-row">
+          <a class="btn btn-rojo btn-sm" href="#" data-i="wa">WhatsApp</a>
+          <a class="btn btn-amarillo btn-sm" href="#">Uber Eats</a>
+          <a class="btn btn-amarillo btn-sm" href="#">Glovo</a>
+        </div>
+        <p style="margin-top:12px"><span class="todo" data-i="links_todo">Pôr links reais</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bigcta">
+  <h2 class="reveal"><span data-i="big1">Bora</span> <span data-i="big2">comer?</span></h2>
+  <p class="sec-sub" style="margin:16px auto 30px" data-i="big_s">Segue-nos para ver o especial da semana.</p>
+  <a href="https://www.instagram.com/orikiki.lx" target="_blank" rel="noopener" class="btn btn-azul">Instagram @orikiki.lx</a>
+</section>
+
+<footer>
+  <div><span class="logo" style="color:var(--amarillo)">Orikiki</span><br><small data-i="foot">Comida venezuelana · Lisboa</small></div>
+  <div class="flag"><i style="background:var(--amarillo)"></i><i style="background:var(--azul)"></i><i style="background:var(--rojo)"></i></div>
+  <small>© <span id="yr"></span> Orikiki</small>
+</footer>
+
+<a class="float-wa" href="#" aria-label="WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.1.2.6 1 1.4 1.7 1 .9 1.8 1.1 2 1.3.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg>
+</a>
+
+<script>
+const T = {
+ pt:{nav_menu:"Menu",nav_build:"Monta a tua",nav_visit:"Visita-nos",nav_order:"Pedir já",kicker:"🇻🇪 Venezuela × Lisboa 🇵🇹",h1a:"Arepas com",h1b:"sabrosura",
+  lead:"Massa de milho feita na hora, recheios generosos e aquele carinho venezuelano. Aqui ninguém sai com fome, chamo.",cta_menu:"Ver o menu",
+  st1:"Feito na hora",st2:"Sem glúten ✓",st3:"Saldanha · Lisboa",que_t:"Primeira vez? Relaxa.",que_s:"A arepa é o pão de todos os dias na Venezuela. Explicamos-te em 3 passos:",
+  q1t:"Milho, e mais nada",q1p:"Massa de farinha de milho branco, água e sal. Naturalmente sem glúten.",q2t:"Grelhada e aberta",q2p:"Estaladiça por fora, macia por dentro. Abrimos ao meio como um bolso.",
+  q3t:"Recheio até transbordar",q3p:"Carne desfiada, frango com abacate, queijo… Come-se à mão, sem cerimónias.",carta_t:"O menu",carta_s:"Os clássicos de lá, feitos cá.",
+  arma_t:"Qual arepa és tu?",arma_s:"Escolhe o que te apetece e descobre o teu par perfeito.",arma_cta:"Quero esta!",hist_t:"Um pedacinho de Venezuela",
+  hist_p1:"A Orikiki nasceu da saudade: dos domingos em família, do budare quente e do cheiro a arepa pela manhã.",hist_p2:"Trouxemos isso para Lisboa para partilhar com quem tem saudades da terra… e com quem ainda não a conhece.",
+  hist_todo:"Substituir pela história real dos donos",pol1i:"Foto do local",pol1:"A nossa casa",pol2i:"Foto da equipa",pol2:"A família",vis_t:"Vem cá, pana!",where:"Onde estamos",dir:"Como chegar",
+  hours:"Horário",order_q:"Pedir para levar ou entrega:",wa:"WhatsApp",links_todo:"Pôr links reais",big1:"Bora",big2:"comer?",big_s:"Segue-nos para ver o especial da semana.",foot:"Comida venezuelana · Lisboa",
+  days:["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"],closed:"Fechado",tabs:{arepas:"Arepas",picar:"Para petiscar",platos:"Pratos",dulce:"Doces & bebidas"},
+  chips:{carne:"Carne",pollo:"Frango",queso:"Muito queijo",veg:"Vegetariano",picante:"Picante",aguacate:"Abacate"}},
+ es:{nav_menu:"Carta",nav_build:"Arma la tuya",nav_visit:"Visítanos",nav_order:"Pedir ya",kicker:"🇻🇪 Venezuela × Lisboa 🇵🇹",h1a:"Arepas con",h1b:"sabrosura",
+  lead:"Masa de maíz hecha al momento, rellenos generosos y ese cariño venezolano. Aquí nadie se va con hambre, chamo.",cta_menu:"Ver la carta",
+  st1:"Hecho al momento",st2:"Sin gluten ✓",st3:"Saldanha · Lisboa",que_t:"¿Primera vez? Tranqui.",que_s:"La arepa es el pan de cada día en Venezuela. Te lo explicamos en 3 pasos:",
+  q1t:"Maíz y ya",q1p:"Masa de harina de maíz blanco, agua y sal. Sin gluten de forma natural.",q2t:"A la plancha y abierta",q2p:"Crujiente por fuera, suave por dentro. Se abre como un bolsillo.",
+  q3t:"Rellena hasta reventar",q3p:"Carne mechada, reina pepiada, queso… Se come con la mano, sin protocolo.",carta_t:"La carta",carta_s:"Los clásicos de allá, hechos acá.",
+  arma_t:"¿Qué arepa eres tú?",arma_s:"Elige lo que te provoca y descubre tu arepa ideal.",arma_cta:"¡Quiero esa!",hist_t:"Un pedacito de Venezuela",
+  hist_p1:"Orikiki nació de la nostalgia: los domingos en familia, el budare caliente y el olor a arepa en la mañana.",hist_p2:"Lo trajimos a Lisboa para compartirlo con quien extraña su tierra… y con quien aún no la conoce.",
+  hist_todo:"Sustituir por la historia real de los dueños",pol1i:"Foto del local",pol1:"Nuestra casa",pol2i:"Foto del equipo",pol2:"La familia",vis_t:"¡Vente, pana!",where:"Dónde estamos",dir:"Cómo llegar",
+  hours:"Horario",order_q:"Pide para llevar o a domicilio:",wa:"WhatsApp",links_todo:"Poner enlaces reales",big1:"¿Nos",big2:"comemos algo?",big_s:"Síguenos para ver el especial de la semana.",foot:"Comida venezolana · Lisboa",
+  days:["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],closed:"Cerrado",tabs:{arepas:"Arepas",picar:"Para picar",platos:"Platos",dulce:"Dulces y bebidas"},
+  chips:{carne:"Carne",pollo:"Pollo",queso:"Mucho queso",veg:"Vegetariano",picante:"Picante",aguacate:"Aguacate"}},
+ en:{nav_menu:"Menu",nav_build:"Build yours",nav_visit:"Visit us",nav_order:"Order now",kicker:"🇻🇪 Venezuela × Lisbon 🇵🇹",h1a:"Arepas with",h1b:"sabrosura",
+  lead:"Corn dough made to order, generous fillings and real Venezuelan warmth. Nobody leaves hungry here.",cta_menu:"See the menu",
+  st1:"Made to order",st2:"Gluten-free ✓",st3:"Saldanha · Lisbon",que_t:"First time? Relax.",que_s:"The arepa is Venezuela's everyday bread. Here it is in 3 steps:",
+  q1t:"Just corn",q1p:"White corn flour, water and salt. Naturally gluten-free.",q2t:"Grilled and split",q2p:"Crispy outside, soft inside. Opened up like a pocket.",
+  q3t:"Stuffed to the brim",q3p:"Shredded beef, chicken & avocado, cheese… Eaten by hand, no fuss.",carta_t:"The menu",carta_s:"Classics from there, made here.",
+  arma_t:"Which arepa are you?",arma_s:"Pick what you crave and meet your perfect match.",arma_cta:"I want this one!",hist_t:"A little piece of Venezuela",
+  hist_p1:"Orikiki was born from homesickness: family Sundays, a hot budare and the smell of arepas in the morning.",hist_p2:"We brought it to Lisbon to share with those who miss home… and those who haven't been yet.",
+  hist_todo:"Replace with the owners' real story",pol1i:"Venue photo",pol1:"Our place",pol2i:"Team photo",pol2:"The family",vis_t:"Come by, pana!",where:"Where we are",dir:"Get directions",
+  hours:"Opening hours",order_q:"Takeaway or delivery:",wa:"WhatsApp",links_todo:"Add real links",big1:"Hungry",big2:"yet?",big_s:"Follow us for the weekly special.",foot:"Venezuelan food · Lisbon",
+  days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],closed:"Closed",tabs:{arepas:"Arepas",picar:"To share",platos:"Mains",dulce:"Sweets & drinks"},
+  chips:{carne:"Beef",pollo:"Chicken",queso:"Extra cheese",veg:"Veggie",picante:"Spicy",aguacate:"Avocado"}}
+};
+
+// Carta provisional: sustituir por la real de Orikiki
+const MENU = [
+ {c:"arepas",n:"Reina Pepiada",p:"7,50",bg:"#2FA35B",d:{pt:"Frango desfiado com abacate e maionese.",es:"Pollo mechado con aguacate y mayonesa.",en:"Shredded chicken, avocado and mayo."},t:"Top"},
+ {c:"arepas",n:"Pelúa",p:"8,00",bg:"#E3132C",d:{pt:"Carne desfiada com queijo amarelo derretido.",es:"Carne mechada con queso amarillo.",en:"Shredded beef with melted yellow cheese."}},
+ {c:"arepas",n:"Dominó",p:"6,50",bg:"#1A1430",d:{pt:"Feijão preto e queijo branco. Simples e perfeita.",es:"Caraotas negras y queso blanco.",en:"Black beans and white cheese."},t:"Veg"},
+ {c:"arepas",n:"Catira",p:"7,50",bg:"#FFCD00",d:{pt:"Frango desfiado com queijo amarelo.",es:"Pollo mechado con queso amarillo.",en:"Shredded chicken with yellow cheese."}},
+ {c:"picar",n:"Tequeños",p:"6,00",bg:"#FFCD00",d:{pt:"Palitos de massa com queijo branco. Viciantes.",es:"Palitos de masa rellenos de queso blanco.",en:"Cheese-filled dough sticks. Addictive."},t:"Top"},
+ {c:"picar",n:"Empanadas",p:"3,50",bg:"#E3132C",d:{pt:"Massa de milho frita, recheio à escolha.",es:"Masa de maíz frita, relleno a elegir.",en:"Fried corn turnovers, filling of choice."}},
+ {c:"picar",n:"Tostones",p:"4,50",bg:"#2FA35B",d:{pt:"Banana-pão frita com guasacaca.",es:"Plátano verde frito con guasacaca.",en:"Fried green plantain with guasacaca."},t:"Veg"},
+ {c:"platos",n:"Pabellón Criollo",p:"13,50",bg:"#0A2A8C",d:{pt:"O prato nacional: carne, arroz, feijão e banana frita.",es:"El plato nacional: carne, arroz, caraotas y tajadas.",en:"The national dish: beef, rice, beans and plantain."},t:"Top"},
+ {c:"platos",n:"Cachapa",p:"9,50",bg:"#FFCD00",d:{pt:"Panqueca de milho doce com queijo de mão.",es:"Cachapa de maíz tierno con queso de mano.",en:"Sweet corn pancake with fresh cheese."}},
+ {c:"dulce",n:"Quesillo",p:"4,00",bg:"#E9B65A",d:{pt:"O pudim venezuelano.",es:"El flan venezolano.",en:"Venezuelan flan."}},
+ {c:"dulce",n:"Papelón con limón",p:"3,00",bg:"#2FA35B",d:{pt:"Limonada de rapadura. Refresca a alma.",es:"Papelón con limón bien frío.",en:"Cane sugar lemonade."}},
+ {c:"dulce",n:"Malta",p:"2,50",bg:"#1A1430",d:{pt:"A bebida de toda a infância venezuelana.",es:"Malta bien fría, como en casa.",en:"Malt soda, the taste of home."}}
+];
+
+// "¿Qué arepa eres?": cada chip suma puntos a arepas
+const CHIPS = {carne:["Pelúa","Pabellón"],pollo:["Reina Pepiada","Catira"],queso:["Pelúa","Catira","Dominó"],veg:["Dominó","Tostones"],picante:["Pelúa"],aguacate:["Reina Pepiada"]};
+const MATCH = {
+ "Reina Pepiada":{c:"#2FA35B",d:{pt:"Fresca, cremosa e sempre a sorrir. A rainha da casa.",es:"Fresca, cremosa y siempre sonriendo. La reina de la casa.",en:"Fresh, creamy, always smiling. Queen of the house."}},
+ "Pelúa":{c:"#8B3A1A",d:{pt:"Intensa e sem medo. Para quem vem com fome a sério.",es:"Intensa y sin miedo. Para el que viene con hambre de verdad.",en:"Bold and fearless. For serious hunger."}},
+ "Catira":{c:"#FFCD00",d:{pt:"Doce de feitio, dourada como o sol de Lisboa.",es:"Dulce de carácter, dorada como el sol de Lisboa.",en:"Sweet-natured and golden like Lisbon sun."}},
+ "Dominó":{c:"#1A1430",d:{pt:"Clássica e honesta. Preto no branco.",es:"Clásica y honesta. Blanco y negro.",en:"Classic and honest. Black and white."}},
+ "Pabellón":{c:"#E3132C",d:{pt:"Tens alma de prato nacional: completo e orgulhoso.",es:"Tienes alma de plato nacional: completo y orgulloso.",en:"National-dish energy: complete and proud."}},
+ "Tostones":{c:"#E9B65A",d:{pt:"Estaladiço e despreocupado. Bem vindo ao clube veg.",es:"Crujiente y relajado. Bienvenido al club veggie.",en:"Crunchy and chill. Welcome to the veggie club."}}
+};
+
+const HOURS = [null,"12:00 – 22:00","12:00 – 22:00","12:00 – 22:00","12:00 – 23:00","12:00 – 23:00","12:00 – 17:00"]; // provisional
+
+let L = "pt", cat = "arepas", sel = new Set(["pollo","aguacate"]);
+
+function applyLang(){
+  document.documentElement.lang = L;
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=T[L][el.dataset.i]; if(v) el.textContent=v;});
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+  renderTabs(); renderMenu(); renderChips(); renderMatch(false); renderHours();
+}
+function renderTabs(){
+  const t=document.getElementById("tabs"); t.innerHTML="";
+  Object.entries(T[L].tabs).forEach(([k,v])=>{const b=document.createElement("button");b.className="tab"+(k===cat?" on":"");b.textContent=v;b.onclick=()=>{cat=k;renderTabs();renderMenu()};t.appendChild(b);});
+}
+function renderMenu(){
+  const m=document.getElementById("menu"); m.innerHTML="";
+  MENU.filter(x=>x.c===cat).forEach((x,i)=>{
+    const dark=["#1A1430","#0A2A8C","#E3132C"].includes(x.bg);
+    m.insertAdjacentHTML("beforeend",`<article class="dish" style="animation-delay:${i*60}ms">
+      <div class="ph" style="background:${x.bg};color:${dark?'#FFF6E3':'#1A1430'}">${x.n}<small>foto</small></div>
+      <div class="body"><h3>${x.n}</h3><p>${x.d[L]}</p>
+      <div class="row"><span class="price">€${x.p}</span>${x.t?`<span class="tag">${x.t}</span>`:""}</div></div></article>`);
+  });
+}
+function renderChips(){
+  const c=document.getElementById("chips"); c.innerHTML="";
+  Object.entries(T[L].chips).forEach(([k,v])=>{const b=document.createElement("button");b.className="chip"+(sel.has(k)?" on":"");b.textContent=v;
+    b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);renderChips();renderMatch(true)};c.appendChild(b);});
+}
+function renderMatch(anim){
+  const score={}; sel.forEach(k=>CHIPS[k].forEach(a=>score[a]=(score[a]||0)+1));
+  const best=Object.entries(score).sort((a,b)=>b[1]-a[1])[0];
+  const name=best?best[0]:"Reina Pepiada", m=MATCH[name];
+  document.getElementById("rName").textContent=name;
+  document.getElementById("rDesc").textContent=m.d[L];
+  document.getElementById("fill").setAttribute("fill",m.c);
+  if(anim){const a=document.getElementById("arepaBig");a.classList.remove("bounce");void a.offsetWidth;a.classList.add("bounce");}
+}
+function renderHours(){
+  const h=document.getElementById("horario"); h.innerHTML="";
+  const today=(new Date().getDay()+6)%7;
+  T[L].days.forEach((d,i)=>h.insertAdjacentHTML("beforeend",`<div style="${i===today?'color:var(--rojo);font-weight:700':''}"><span>${d}</span><span>${HOURS[i]||T[L].closed}</span></div>`));
+}
+
+// estrellas (las 8 de la bandera)
+const st=document.getElementById("stars");
+for(let i=0;i<8;i++){const s=document.createElement("i");const a=Math.PI*(1+i/7);s.style.left=(50+44*Math.cos(a))+"%";s.style.top=(92+80*Math.sin(a))+"%";s.style.animationDelay=(-i*1.5)+"s";st.appendChild(s);}
+
+// ticker
+const words=["AREPAS","TEQUEÑOS","CACHAPAS","PABELLÓN","EMPANADAS","PAPELÓN","QUESILLO"];
+document.getElementById("track").innerHTML=[...words,...words,...words,...words].map(w=>`<span>${w}</span>`).join("");
+
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;applyLang()});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+document.getElementById("yr").textContent=new Date().getFullYear();
+applyLang();
+</script>
+</body>
+</html>
