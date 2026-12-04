@@ -298,15 +298,27 @@
   .dona .facts2 b{font-weight:600}
 
   /* CITA con el vídeo de la orquídea de fondo */
-  .quote .vbg{position:absolute;inset:0;z-index:0;overflow:hidden}
-  .quote .vbg video{width:100%;height:100%;object-fit:cover;filter:blur(38px) saturate(1.1);transform:scale(1.2)}
-  .quote .vbg::after{content:"";position:absolute;inset:0;background:rgba(207,228,226,.55)}
-  .quote .wrap{z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,6vw,90px);align-items:center;width:100%}
+  .quote .wrap{position:relative;z-index:1;width:100%}
+  .quote .qhead{max-width:760px}
+  .quote .rhint{font-size:26px;color:var(--salvia);margin-top:26px}
+  .reels{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+  .rcard{margin:0;display:flex;flex-direction:column;gap:10px}
+  .rframe{border-radius:24px;overflow:hidden;background:#fff;border:5px solid rgba(255,255,255,.8);box-shadow:0 30px 60px -36px rgba(31,51,39,.55);height:560px}
+  .rframe iframe{width:100%;height:100%;border:0;display:block}
+  .rcard figcaption{text-align:center;font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase}
+  .rcard figcaption a{color:var(--bosque)}
+  .carta{position:relative;margin-top:56px;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,56px);align-items:center;background:rgba(255,255,255,.6);border:1px solid rgba(31,51,39,.06);border-radius:32px;padding:clamp(24px,4vw,48px)}
+  .carta h3{font-size:clamp(30px,3.4vw,44px);line-height:1.08;margin-top:12px}
+  .carta h3 em{color:var(--salvia)}
+  .carta .hand{font-size:24px;color:var(--gris);margin-top:10px}
+  .cbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .cpages{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .cpage{position:relative;display:block;border-radius:16px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(31,51,39,.6);transition:transform .45s var(--ease),box-shadow .45s}
+  .cpage:hover{transform:translateY(-6px);box-shadow:0 34px 60px -30px rgba(31,51,39,.6)}
+  .cpage img{display:block;width:100%;height:auto}
+  .cpage .pg{position:absolute;right:10px;bottom:10px;background:rgba(31,51,39,.8);color:var(--nata);font:600 10px Inter;letter-spacing:.1em;padding:5px 9px;border-radius:999px}
   .quote{text-align:left!important;display:flex;align-items:center}
   .quote blockquote{margin:24px 0 0!important;max-width:640px!important}
-  .reel{position:relative;justify-self:center;width:min(330px,100%);aspect-ratio:9/16;border-radius:30px;overflow:hidden;border:6px solid rgba(255,255,255,.75);box-shadow:0 40px 80px -40px rgba(31,51,39,.5);background:var(--menta)}
-  .reel video{width:100%;height:100%;object-fit:cover;display:block}
-  .reel .lbl{position:absolute;left:14px;bottom:14px;font-size:22px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 
   .quote{background:var(--aqua-2);overflow:hidden}
   .quote blockquote{font-family:Fraunces,serif;font-weight:300;font-style:italic;font-size:clamp(30px,4vw,54px);max-width:880px;margin:24px auto 0;line-height:1.2}
@@ -357,6 +369,9 @@
   .mbar{display:none}
 
   @media (max-width:960px){
+    .reels{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(300px,44%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+    .rcard{scroll-snap-align:start}
+    .carta{grid-template-columns:1fr}
     .links a.l{display:none}
     .hero{align-items:flex-start;padding:96px 0 56px}
     .hero .wrap{grid-template-columns:1fr;gap:26px}
@@ -366,8 +381,6 @@
     .facts{margin-top:34px}
     .story .grid,.visit .grid,.mgrid,.fbig,.dona .grid{grid-template-columns:1fr}
     .dona .portrait{max-width:340px}
-    .quote .wrap{grid-template-columns:1fr}
-    .reel{width:min(260px,80%)}
     .mpanel{position:relative;top:0}.mpanel .ph{aspect-ratio:16/11}
     .fcta{justify-self:start}
     footer .grid{grid-template-columns:1fr 1fr}
@@ -391,13 +404,6 @@
     .agrid,.promos .grid{grid-template-columns:1fr}
     .rail{grid-auto-columns:82%}
   }
-  .reel{cursor:pointer}
-  .reel .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:0;background:rgba(247,241,230,.92);color:var(--bosque);font-size:20px;padding-left:4px;display:none;place-items:center;box-shadow:0 10px 30px -10px rgba(31,51,39,.5);cursor:pointer}
-  .reel.paused .play{display:grid}
-  .reel .snd{position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:7px 12px 7px 9px;background:rgba(247,241,230,.9);color:var(--bosque);font:600 10px Inter;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 20px -12px rgba(31,51,39,.5);animation:sndpulse 2.4s ease-in-out infinite}
-  .reel .snd .ic{font-size:13px;letter-spacing:0}
-  .reel.sound .snd{animation:none;padding:7px 9px}
-  .reel.sound .snd .tx{display:none}
   @keyframes sndpulse{0%,100%{box-shadow:0 0 0 0 rgba(247,241,230,.7)}50%{box-shadow:0 0 0 8px rgba(247,241,230,0)}}
   .musbtn{position:fixed;left:18px;bottom:18px;z-index:80;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid var(--linea);border-radius:999px;background:rgba(247,241,230,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--bosque);font-size:15px;cursor:pointer;box-shadow:0 10px 26px -16px rgba(31,51,39,.55);transition:bottom .45s var(--ease)}
   .musbtn .eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
@@ -452,7 +458,13 @@
     .dona .portrait{max-width:290px}
     .dona .name{font-size:32px}
     .quote{padding:60px 0}
-    .reel{width:min(230px,70%)}
+    .quote .rhint{font-size:22px}
+    .reels,.cpages{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-22px;margin-right:-22px;padding:4px 22px 10px;scroll-padding:0 22px;scrollbar-width:none;overscroll-behavior-x:contain}
+    .reels::-webkit-scrollbar,.cpages::-webkit-scrollbar{display:none}
+    .rcard,.cpage{scroll-snap-align:start}
+    .rframe{height:540px}
+    .carta{grid-template-columns:1fr;padding:22px 20px;border-radius:24px;margin-top:40px}
+    .cbtns .btn{flex:1;justify-content:center}
     .gal{grid-auto-rows:48vw}
     .fbig h2{font-size:clamp(48px,14vw,62px)}
   }
@@ -703,6 +715,24 @@
       <div class="mlist" id="items" role="tabpanel"></div>
     </div>
     <p class="note"><span data-i="m_note">Preços ao balcão, IVA incluído. No Uber Eats os preços são outros.</span> <a href="https://www.ubereats.com/pt-en/store/rikiki/vfYoeWM6SjSlcr6A1utdkQ" target="_blank" rel="noopener" data-i="m_ue">Pedir no Uber Eats</a></p>
+    <div class="carta rv">
+      <span class="doo tw" style="width:28px;height:28px;right:26px;top:24px" aria-hidden="true"><svg><use href="#spark"/></svg></span>
+      <span class="doo pink tw s2" style="width:14px;height:14px;right:60px;top:56px" aria-hidden="true"><svg><use href="#sparkf"/></svg></span>
+      <div class="chead">
+        <span class="eyebrow" data-i="co_eye">A carta da casa</span>
+        <h3><span data-i="co_t">O nosso menu,</span> <em data-i="co_tb">desenhado por nós.</em></h3>
+        <p class="hand" data-i="co_hand">para ver, guardar e partilhar ♡</p>
+        <div class="cbtns">
+          <a class="btn btn-dark" href="menu/RIKIKI-menu.pdf" download="RIKIKI-menu.pdf"><span data-i="co_pdf">Descarregar PDF</span><span class="arrow">↓</span></a>
+          <a class="btn btn-ghost" href="menu/RIKIKI-menu.pdf" target="_blank" rel="noopener" data-i="co_view">Abrir o menu</a>
+        </div>
+      </div>
+      <div class="cpages" id="cpages">
+        <a href="img/menu-1.webp" target="_blank" rel="noopener" class="cpage"><img src="img/menu-1.webp" alt="Menu RIKIKÍ: tequeños, arepas, empanadas e cachapas com preços" loading="lazy" width="1131" height="1600"><span class="pg">1/2</span></a>
+        <a href="img/menu-2.webp" target="_blank" rel="noopener" class="cpage"><img src="img/menu-2.webp" alt="Menu RIKIKÍ: bebidas e extras com preços" loading="lazy" width="1131" height="1600"><span class="pg">2/2</span></a>
+      </div>
+      <div class="swipe" aria-hidden="true"><span class="hand" data-i="sw">desliza para ver mais</span><span class="sarrow">→</span><span class="sdots" data-for="cpages"></span></div>
+    </div>
   </div>
 </section>
 
@@ -721,18 +751,24 @@
   </div>
 </section>
 
-<section class="quote">
-  <div class="vbg" aria-hidden="true"><video id="vbg" muted autoplay loop playsinline webkit-playsinline preload="metadata" poster="img/orquidea-poster.webp" data-src="img/orquidea.mp4"></video></div>
-  <span class="doo tw" style="width:40px;height:40px;left:12%;top:70px" aria-hidden="true"><svg><use href="#spark"/></svg></span>
-  <span class="doo tw s2" style="width:18px;height:18px;left:16%;top:120px" aria-hidden="true"><svg><use href="#sparkf"/></svg></span>
-  <span class="doo fl" style="width:60px;height:36px;right:12%;bottom:70px;transform:scaleX(-1)" aria-hidden="true"><svg><use href="#rays"/></svg></span>
+<section class="quote" id="opinioes">
+  <span class="doo tw" style="width:40px;height:40px;left:8%;top:70px" aria-hidden="true"><svg><use href="#spark"/></svg></span>
+  <span class="doo tw s2" style="width:18px;height:18px;left:12%;top:120px" aria-hidden="true"><svg><use href="#sparkf"/></svg></span>
+  <span class="doo fl" style="width:60px;height:36px;right:8%;top:90px;transform:scaleX(-1)" aria-hidden="true"><svg><use href="#rays"/></svg></span>
   <div class="wrap">
-    <div class="rv">
+    <div class="qhead rv">
       <span class="stars" aria-label="5 estrelas">★★★★★</span>
       <blockquote data-i="q">“Comida feita com amor e boa gente.”</blockquote>
       <cite data-i="q_c">Jonathan F. · Opinião no Google</cite>
+      <p class="hand rhint" data-i="r_hint">e quem já provou, conta assim ↓</p>
     </div>
-    <div class="reel rv d1"><video id="vreel" muted autoplay loop playsinline webkit-playsinline preload="metadata" poster="img/orquidea-poster.webp" data-src="img/orquidea.mp4" aria-label="Vídeo: orquídea e copo RIKIKÍ"></video><span class="lbl hand">@orikiki.lx ✦</span><button class="play" type="button" aria-label="Ver vídeo">▶</button><button class="snd" type="button" aria-label="Ativar som"><span class="ic">🔇</span><span class="tx" data-i="snd_on">Ativar som</span></button></div>
+    <div class="reels rv d1" id="reels">
+      <figure class="rcard"><div class="rframe"><iframe src="https://www.instagram.com/reel/Dbp6HbSs198/embed/" loading="lazy" title="Reel de @tourism.lisbon sobre o RIKIKÍ" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen scrolling="no"></iframe></div><figcaption><a href="https://www.instagram.com/reel/Dbp6HbSs198/" target="_blank" rel="noopener">@tourism.lisbon</a></figcaption></figure>
+      <figure class="rcard"><div class="rframe"><iframe src="https://www.instagram.com/reel/DXZUGntDVKP/embed/" loading="lazy" title="Reel de @alejo.vlogs sobre o RIKIKÍ" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen scrolling="no"></iframe></div><figcaption><a href="https://www.instagram.com/reel/DXZUGntDVKP/" target="_blank" rel="noopener">@alejo.vlogs</a></figcaption></figure>
+      <figure class="rcard"><div class="rframe"><iframe src="https://www.instagram.com/reel/DcPaC-yq4j9/embed/" loading="lazy" title="Reel de @cheereuus sobre o RIKIKÍ" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen scrolling="no"></iframe></div><figcaption><a href="https://www.instagram.com/reel/DcPaC-yq4j9/" target="_blank" rel="noopener">@cheereuus</a></figcaption></figure>
+      <figure class="rcard"><div class="rframe"><iframe src="https://www.instagram.com/reel/DYiPyV_snLt/embed/" loading="lazy" title="Reel de @francafranchi sobre o RIKIKÍ" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen scrolling="no"></iframe></div><figcaption><a href="https://www.instagram.com/reel/DYiPyV_snLt/" target="_blank" rel="noopener">@francafranchi</a></figcaption></figure>
+    </div>
+    <div class="swipe" aria-hidden="true"><span class="hand" data-i="sw">desliza para ver mais</span><span class="sarrow">→</span><span class="sdots" data-for="reels"></span></div>
   </div>
 </section>
 
@@ -799,7 +835,7 @@
 
 <script>
 const T={
-pt:{n0:"Arepas",snd_on:"Ativar som",sw:"desliza para ver mais",d_eye:"Quem está por trás",d_t:"A alma do",todo_dona_n:"Nome da dona",d_p1:"Está todos os dias ao balcão e na chapa, a receber cada cliente como visita em casa.",d_p2:"Começou em 2021 como El Placer de Comer. Desde maio de 2026, o RIKIKÍ tem casa nova em Saldanha.",todo_dona:"Confirmar com ela: nome, de que cidade da Venezuela vem, desde quando está em Lisboa e como nasceu o RIKIKÍ",d_f1:"Receitas venezuelanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 no Google",n5:"A dona",n1:"Menu",n2:"A casa",n3:"Visitar",n4:"Pedir",h_eye:"Comida de rua venezuelana · Saldanha",h1:"O prazer",h1b:"de comer",
+pt:{n0:"Arepas",co_eye:"A carta da casa",co_t:"O nosso menu,",co_tb:"desenhado por nós.",co_hand:"para ver, guardar e partilhar ♡",co_pdf:"Descarregar PDF",co_view:"Abrir o menu",r_hint:"e quem já provou, conta assim ↓",sw:"desliza para ver mais",d_eye:"Quem está por trás",d_t:"A alma do",todo_dona_n:"Nome da dona",d_p1:"Está todos os dias ao balcão e na chapa, a receber cada cliente como visita em casa.",d_p2:"Começou em 2021 como El Placer de Comer. Desde maio de 2026, o RIKIKÍ tem casa nova em Saldanha.",todo_dona:"Confirmar com ela: nome, de que cidade da Venezuela vem, desde quando está em Lisboa e como nasceu o RIKIKÍ",d_f1:"Receitas venezuelanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 no Google",n5:"A dona",n1:"Menu",n2:"A casa",n3:"Visitar",n4:"Pedir",h_eye:"Comida de rua venezuelana · Saldanha",h1:"O prazer",h1b:"de comer",
  h_p:"Arepas, cachapas e empanadas feitas na hora. Um cantinho da Venezuela em Lisboa.",h_b1:"Ver as arepas",h_b2:"Como chegar",
  h_mode:"Comer · Levar · Entrega",h_mode2:"Pede ao balcão",h_cap:"a Reina Pepiada",h_cap2:"a arepa mais pedida",
  p1:"260 opiniões no Google",p2:"Milho, sem glúten",p3:"A tua arepa em ~15 minutos",
@@ -832,7 +868,7 @@ pt:{n0:"Arepas",snd_on:"Ativar som",sw:"desliza para ver mais",d_eye:"Quem está
  open:"Aberto agora",until:"até às ",closed:"Fechado agora",opens:"Abre ",at:" às ",today:"hoje",
  days:["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"],closedDay:"Encerrado",
  tabs:{arepas:"Arepas",cachapas:"Cachapas",empanadas:"Empanadas",picar:"Petiscos",beber:"Bebidas"}},
-es:{n0:"Arepas",snd_on:"Activar sonido",sw:"desliza para ver más",d_eye:"Quién está detrás",d_t:"El alma de",todo_dona_n:"Nombre de la dueña",d_p1:"Está todos los días en la barra y en la plancha, recibiendo a cada cliente como visita en casa.",d_p2:"Empezó en 2021 como El Placer de Comer. Desde mayo de 2026, RIKIKÍ tiene casa nueva en Saldanha.",todo_dona:"Confirmar con ella: nombre, de qué ciudad de Venezuela viene, desde cuándo está en Lisboa y cómo nació RIKIKÍ",d_f1:"Recetas venezolanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 en Google",n5:"La dueña",n1:"Carta",n2:"La casa",n3:"Visítanos",n4:"Pedir",h_eye:"Comida callejera venezolana · Saldanha",h1:"El placer",h1b:"de comer",
+es:{n0:"Arepas",co_eye:"La carta de la casa",co_t:"Nuestro menú,",co_tb:"diseñado por nosotros.",co_hand:"para ver, guardar y compartir ♡",co_pdf:"Descargar PDF",co_view:"Abrir el menú",r_hint:"y quien ya lo probó, lo cuenta así ↓",sw:"desliza para ver más",d_eye:"Quién está detrás",d_t:"El alma de",todo_dona_n:"Nombre de la dueña",d_p1:"Está todos los días en la barra y en la plancha, recibiendo a cada cliente como visita en casa.",d_p2:"Empezó en 2021 como El Placer de Comer. Desde mayo de 2026, RIKIKÍ tiene casa nueva en Saldanha.",todo_dona:"Confirmar con ella: nombre, de qué ciudad de Venezuela viene, desde cuándo está en Lisboa y cómo nació RIKIKÍ",d_f1:"Recetas venezolanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 en Google",n5:"La dueña",n1:"Carta",n2:"La casa",n3:"Visítanos",n4:"Pedir",h_eye:"Comida callejera venezolana · Saldanha",h1:"El placer",h1b:"de comer",
  h_p:"Arepas, cachapas y empanadas hechas al momento. Un rinconcito de Venezuela en Lisboa.",h_b1:"Ver las arepas",h_b2:"Cómo llegar",
  h_mode:"Comer · Llevar · Delivery",h_mode2:"Pide en la barra",h_cap:"la Reina Pepiada",h_cap2:"la arepa más pedida",
  p1:"260 opiniones en Google",p2:"Maíz, sin gluten",p3:"Tu arepa en ~15 minutos",
@@ -865,7 +901,7 @@ es:{n0:"Arepas",snd_on:"Activar sonido",sw:"desliza para ver más",d_eye:"Quién
  open:"Abierto ahora",until:"hasta las ",closed:"Cerrado ahora",opens:"Abre ",at:" a las ",today:"hoy",
  days:["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],closedDay:"Cerrado",
  tabs:{arepas:"Arepas",cachapas:"Cachapas",empanadas:"Empanadas",picar:"Para picar",beber:"Bebidas"}},
-en:{n0:"Arepas",snd_on:"Sound on",sw:"swipe to see more",d_eye:"Behind the counter",d_t:"The heart of",todo_dona_n:"Owner's name",d_p1:"She's at the counter and on the grill every day, welcoming each guest like family.",d_p2:"It started in 2021 as El Placer de Comer. Since May 2026, RIKIKÍ has a new home in Saldanha.",todo_dona:"Confirm with her: name, which Venezuelan city she's from, how long she's been in Lisbon and how RIKIKÍ started",d_f1:"Venezuelan recipes",d_f2:"Since 2021 · El Placer de Comer",d_f3:"4.9 on Google",n5:"The owner",n1:"Menu",n2:"Our place",n3:"Visit",n4:"Order",h_eye:"Venezuelan street food · Saldanha",h1:"The pleasure",h1b:"of eating",
+en:{n0:"Arepas",co_eye:"Our printed menu",co_t:"Our menu,",co_tb:"designed by us.",co_hand:"to view, save and share ♡",co_pdf:"Download PDF",co_view:"Open the menu",r_hint:"and here's what our guests say ↓",sw:"swipe to see more",d_eye:"Behind the counter",d_t:"The heart of",todo_dona_n:"Owner's name",d_p1:"She's at the counter and on the grill every day, welcoming each guest like family.",d_p2:"It started in 2021 as El Placer de Comer. Since May 2026, RIKIKÍ has a new home in Saldanha.",todo_dona:"Confirm with her: name, which Venezuelan city she's from, how long she's been in Lisbon and how RIKIKÍ started",d_f1:"Venezuelan recipes",d_f2:"Since 2021 · El Placer de Comer",d_f3:"4.9 on Google",n5:"The owner",n1:"Menu",n2:"Our place",n3:"Visit",n4:"Order",h_eye:"Venezuelan street food · Saldanha",h1:"The pleasure",h1b:"of eating",
  h_p:"Arepas, cachapas and empanadas made to order. A little corner of Venezuela in Lisbon.",h_b1:"See the arepas",h_b2:"Get directions",
  h_mode:"Eat in · Pickup · Delivery",h_mode2:"Order at the counter",h_cap:"the Reina Pepiada",h_cap2:"our most-ordered arepa",
  p1:"260 Google reviews",p2:"Corn, gluten-free",p3:"Your arepa in ~15 minutes",
@@ -994,20 +1030,15 @@ if(!still&&par.length){let tick=false;const run=()=>{const vh=innerHeight;par.fo
   sky.innerHTML=h})();
 
 // Vídeo de la orquídea: se carga solo al acercarse y se pausa fuera de pantalla
-// Vídeo de la orquídea: se reproduce solo al verlo (sin sonido); si el teléfono lo bloquea, sale un botón ▶
-(function(){const vs=["vbg","vreel"].map(i=>document.getElementById(i)).filter(Boolean);if(!vs.length)return;
-  const reel=document.querySelector(".reel");
-  const go=v=>{if(!v.src){v.src=v.dataset.src;v.load()}v.muted=true;v.defaultMuted=true;const p=v.play();if(p)p.then(()=>reel.classList.remove("paused")).catch(()=>{if(v.id==="vreel")reel.classList.add("paused")})};
-  const io2=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)go(v);else v.pause()}),{rootMargin:"300px 0px"});vs.forEach(v=>io2.observe(v));
-  reel.addEventListener("click",e=>{if(e.target.closest(".snd"))return;const vr=document.getElementById("vreel");if(vr.paused)vs.forEach(go);else MUS.toggle()});
-})();
+// Reels de clientes: al tocar uno (el iframe toma el foco), la música de la web se pausa para oír el reel
+addEventListener("blur",()=>{setTimeout(()=>{const f=document.activeElement;if(f&&f.tagName==="IFRAME"&&f.closest(".reels"))MUS.pause()},0)});
 
 // Música de la casa (el audio del reel). Suena al entrar; si el navegador no deja sonar sin tocar,
 // arranca con el primer toque en cualquier parte. Botón flotante para silenciarla.
 const MUS=(function(){const a=new Audio("img/musica.m4a");a.loop=true;a.preload="auto";a.volume=.55;
   let want=localStorage.getItem("rk-mus")!=="off";
-  const btns=[...document.querySelectorAll(".musbtn,.reel .snd")];
-  const ui=()=>{const on=!a.paused;btns.forEach(b=>{b.classList.toggle("on",on);const ic=b.querySelector(".ic");if(ic)ic.textContent=on?"🔊":"🔇";b.setAttribute("aria-label",on?"Silenciar música":"Ativar música")});document.querySelector(".reel")?.classList.toggle("sound",on)};
+  const btns=[...document.querySelectorAll(".musbtn")];
+  const ui=()=>{const on=!a.paused;btns.forEach(b=>{b.classList.toggle("on",on);const ic=b.querySelector(".ic");if(ic)ic.textContent=on?"🔊":"🔇";b.setAttribute("aria-label",on?"Silenciar música":"Ativar música")})};
   const play=()=>a.play().then(ui).catch(ui);
   const stop=()=>{a.pause();ui()};
   const first=()=>{["pointerdown","touchstart","keydown"].forEach(t=>removeEventListener(t,first,true));if(want&&a.paused)play()};
@@ -1016,7 +1047,7 @@ const MUS=(function(){const a=new Audio("img/musica.m4a");a.loop=true;a.preload=
   const toggle=()=>{if(a.paused){want=true;localStorage.setItem("rk-mus","on");play()}else{want=false;localStorage.setItem("rk-mus","off");stop()}};
   btns.forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();e.preventDefault();first.done=1;["pointerdown","touchstart","keydown"].forEach(t=>removeEventListener(t,first,true));toggle()}));
   a.addEventListener("play",ui);a.addEventListener("pause",ui);ui();
-  return{toggle,audio:a}})();
+  return{toggle,pause:stop,audio:a}})();
 
 // Puntitos de los carruseles del móvil
 document.querySelectorAll(".sdots").forEach(d=>{const r=document.getElementById(d.dataset.for);if(!r)return;const n=r.children.length;d.innerHTML="<i></i>".repeat(n);const dots=[...d.children];
