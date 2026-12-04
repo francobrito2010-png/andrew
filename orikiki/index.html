@@ -382,6 +382,8 @@
     body{padding-bottom:76px}
     .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(247,241,230,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linea);transform:translateY(110%);transition:transform .45s var(--ease)}
     .mbar.show{transform:none}
+    .musbtn{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:40px;padding:0 12px}
+    body:has(.mbar.show) .musbtn{bottom:calc(78px + env(safe-area-inset-bottom))}
     .mbar a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--bosque);border:1px solid rgba(31,51,39,.22)}
     .mbar a.main{background:var(--bosque);border-color:var(--bosque);color:var(--nata)}
   }
@@ -397,6 +399,12 @@
   .reel.sound .snd{animation:none;padding:7px 9px}
   .reel.sound .snd .tx{display:none}
   @keyframes sndpulse{0%,100%{box-shadow:0 0 0 0 rgba(247,241,230,.7)}50%{box-shadow:0 0 0 8px rgba(247,241,230,0)}}
+  .musbtn{position:fixed;left:18px;bottom:18px;z-index:80;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid var(--linea);border-radius:999px;background:rgba(247,241,230,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--bosque);font-size:15px;cursor:pointer;box-shadow:0 10px 26px -16px rgba(31,51,39,.55);transition:bottom .45s var(--ease)}
+  .musbtn .eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+  .musbtn .eq i{width:3px;height:4px;border-radius:2px;background:var(--salvia)}
+  .musbtn.on .eq i{animation:eq .9s ease-in-out infinite}
+  .musbtn.on .eq i:nth-child(2){animation-delay:.2s}.musbtn.on .eq i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:4px}50%{height:14px}}
   .swipe{display:none}
   @media (max-width:620px){
     /* EDICIÓN TELÉFONO: secciones más compactas y carruseles que se deslizan con el dedo */
@@ -694,7 +702,7 @@
       </div>
       <div class="mlist" id="items" role="tabpanel"></div>
     </div>
-    <p class="note"><span data-i="m_note">Preços do Uber Eats; ao balcão podem variar.</span> <a href="https://www.ubereats.com/pt-en/store/rikiki/vfYoeWM6SjSlcr6A1utdkQ" target="_blank" rel="noopener" data-i="m_ue">Pedir no Uber Eats</a><br><span class="todo" data-i="todo_menu">Confirmar preços de balcão e os que faltam (cachapas, Boom, Pío Pío)</span></p>
+    <p class="note"><span data-i="m_note">Preços ao balcão, IVA incluído. No Uber Eats os preços são outros.</span> <a href="https://www.ubereats.com/pt-en/store/rikiki/vfYoeWM6SjSlcr6A1utdkQ" target="_blank" rel="noopener" data-i="m_ue">Pedir no Uber Eats</a></p>
   </div>
 </section>
 
@@ -724,7 +732,7 @@
       <blockquote data-i="q">“Comida feita com amor e boa gente.”</blockquote>
       <cite data-i="q_c">Jonathan F. · Opinião no Google</cite>
     </div>
-    <div class="reel rv d1"><video id="vreel" muted autoplay loop playsinline webkit-playsinline preload="metadata" poster="img/orquidea-poster.webp" data-src="img/orquidea-sonido.mp4" aria-label="Vídeo: orquídea e copo RIKIKÍ"></video><span class="lbl hand">@orikiki.lx ✦</span><button class="play" type="button" aria-label="Ver vídeo">▶</button><button class="snd" type="button" aria-label="Ativar som"><span class="ic">🔇</span><span class="tx" data-i="snd_on">Ativar som</span></button></div>
+    <div class="reel rv d1"><video id="vreel" muted autoplay loop playsinline webkit-playsinline preload="metadata" poster="img/orquidea-poster.webp" data-src="img/orquidea.mp4" aria-label="Vídeo: orquídea e copo RIKIKÍ"></video><span class="lbl hand">@orikiki.lx ✦</span><button class="play" type="button" aria-label="Ver vídeo">▶</button><button class="snd" type="button" aria-label="Ativar som"><span class="ic">🔇</span><span class="tx" data-i="snd_on">Ativar som</span></button></div>
   </div>
 </section>
 
@@ -746,7 +754,7 @@
             <a class="btn btn-ghost" href="https://www.ubereats.com/pt-en/store/rikiki/vfYoeWM6SjSlcr6A1utdkQ" target="_blank" rel="noopener">Uber Eats</a>
             <a class="btn btn-ghost" href="#" title="Falta o link">Glovo</a>
           </div>
-          <p class="direct"><span data-i="v_direct">Para levar? Liga-nos e passa a buscar, sem taxas.</span> <span class="todo" data-i="todo_links">Confirmar WhatsApp e link do Glovo</span></p>
+          <p class="direct"><span data-i="v_direct">Para levar? Liga-nos e passa a buscar, sem taxas.</span> <span class="todo" data-i="todo_links">Confirmar link do Glovo</span></p>
         </div>
       </div>
     </div>
@@ -781,6 +789,8 @@
   </div>
 </footer>
 
+<button class="musbtn" type="button" aria-label="Ativar música"><span class="ic">🔇</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+
 <div class="mbar" id="mbar">
   <a href="tel:+351937825897" data-i="mb1">Ligar</a>
   <a href="https://www.google.com/maps/dir/?api=1&destination=RIKIKI%2C%20Av.%20Praia%20da%20Vit%C3%B3ria%2047%2C%201000-139%20Lisboa" target="_blank" rel="noopener" data-i="mb2">Chegar</a>
@@ -806,8 +816,8 @@ pt:{n0:"Arepas",snd_on:"Ativar som",sw:"desliza para ver mais",d_eye:"Quem está
  c1:"Só queijo. Só perfeição.",c2:"Queijo fresco e torresmo estaladiço.",c3:"Feijão preto, carne, queijo e banana frita.",c4:"Carne, banana frita, queijo e nata.",
  o_eye:"Para aproveitar",o_t:"Combos da",o_tb:"casa.",o_p:"Os favoritos da casa. Também no Uber Eats.",
  o1:"A tua arepa favorita com uma bebida fresca.",o1w:"O mais pedido ★",o2t:"Combo RIKIKI para 2",o2:"Duas arepas e duas bebidas, à tua escolha.",o2w:"Para partilhar ♡",o3t:"Combo Empanada + Bebida",o3:"Uma empanada dourada e uma bebida.",o3w:"Lanche rápido",
- m_tb:"carta.",m_hand:"feito na hora, ao balcão ♡",m_note:"Preços do Uber Eats; ao balcão podem variar.",m_ue:"Pedir no Uber Eats",ask:"Pergunta",items:"opções",
- cap:{arepas:"arepas fritas, recheadas até cima",cachapas:"milho doce e queijo a derreter",picar:"para picar e partilhar",beber:"sumos e bebidas da terra"},
+ m_tb:"carta.",m_hand:"feito na hora, ao balcão ♡",m_note:"Preços ao balcão, IVA incluído. No Uber Eats os preços são outros.",m_ue:"Pedir no Uber Eats",ask:"Pergunta",items:"opções",
+ cap:{arepas:"sem glúten, recheadas até cima",cachapas:"milho doce e queijo a derreter",empanadas:"douradas e estaladiças",picar:"para picar e partilhar",beber:"sumos e bebidas da terra"},
  ft1:"Até já,",ft2:"vem provar!",ft_hand:"a tua arepa está à tua espera em Saldanha ✦",ft_b1:"Como chegar",ft_c:"Contacto",
  i_eye:"A casa",i_t:"Um cantinho da Venezuela",i_tb:"em Saldanha.",
  i_p1:"Cozinhamos como em casa: massa de milho feita no dia, carne a fogo lento e banana-pão frita.",
@@ -816,12 +826,12 @@ pt:{n0:"Arepas",snd_on:"Ativar som",sw:"desliza para ver mais",d_eye:"Quem está
  m_eye:"Menu",m_t:"A nossa",todo_menu:"Confirmar preços de balcão e os que faltam (cachapas, Boom, Pío Pío)",
  g_b:"Seguir",q:"“Comida feita com amor e boa gente.”",q_c:"Jonathan F. · Opinião no Google",
  v_eye:"Visitar",v_t:"Esperamos por ti!",v_where:"Morada",v_dir:"Direções",v_hours:"Horário",v_order:"Pedidos",v_call:"Ligar",
- v_direct:"Para levar? Liga-nos e passa a buscar, sem taxas.",todo_links:"Confirmar WhatsApp e link do Glovo",
+ v_direct:"Para levar? Liga-nos e passa a buscar, sem taxas.",todo_links:"Confirmar link do Glovo",
  f1:"Comida de rua venezuelana em Lisboa.",f_h1:"Ter – Sex · 12:00 – 19:30",f_h2:"Sáb · 12:00 – 15:30",f_h3:"Dom e Seg · Encerrado",f_b:"Feito com milho, queijo e saudade.",
  mb1:"Ligar",mb2:"Chegar",mb3:"Pedir agora",
  open:"Aberto agora",until:"até às ",closed:"Fechado agora",opens:"Abre ",at:" às ",today:"hoje",
  days:["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"],closedDay:"Encerrado",
- tabs:{arepas:"Arepas",cachapas:"Cachapas",picar:"Para petiscar",beber:"Sumos & bebidas"}},
+ tabs:{arepas:"Arepas",cachapas:"Cachapas",empanadas:"Empanadas",picar:"Petiscos",beber:"Bebidas"}},
 es:{n0:"Arepas",snd_on:"Activar sonido",sw:"desliza para ver más",d_eye:"Quién está detrás",d_t:"El alma de",todo_dona_n:"Nombre de la dueña",d_p1:"Está todos los días en la barra y en la plancha, recibiendo a cada cliente como visita en casa.",d_p2:"Empezó en 2021 como El Placer de Comer. Desde mayo de 2026, RIKIKÍ tiene casa nueva en Saldanha.",todo_dona:"Confirmar con ella: nombre, de qué ciudad de Venezuela viene, desde cuándo está en Lisboa y cómo nació RIKIKÍ",d_f1:"Recetas venezolanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 en Google",n5:"La dueña",n1:"Carta",n2:"La casa",n3:"Visítanos",n4:"Pedir",h_eye:"Comida callejera venezolana · Saldanha",h1:"El placer",h1b:"de comer",
  h_p:"Arepas, cachapas y empanadas hechas al momento. Un rinconcito de Venezuela en Lisboa.",h_b1:"Ver las arepas",h_b2:"Cómo llegar",
  h_mode:"Comer · Llevar · Delivery",h_mode2:"Pide en la barra",h_cap:"la Reina Pepiada",h_cap2:"la arepa más pedida",
@@ -839,8 +849,8 @@ es:{n0:"Arepas",snd_on:"Activar sonido",sw:"desliza para ver más",d_eye:"Quién
  c1:"Solo queso. Pura perfección.",c2:"Queso fresco y chicharrón crujiente.",c3:"Caraotas, carne, queso y tajadas.",c4:"Carne, tajadas, queso y nata.",
  o_eye:"Para aprovechar",o_t:"Combos de la",o_tb:"casa.",o_p:"Los favoritos de la casa. También en Uber Eats.",
  o1:"Tu arepa favorita con una bebida fría.",o1w:"El más pedido ★",o2t:"Combo RIKIKI para 2",o2:"Dos arepas y dos bebidas, a tu gusto.",o2w:"Para compartir ♡",o3t:"Combo Empanada + Bebida",o3:"Una empanada doradita y una bebida.",o3w:"Merienda rápida",
- m_tb:"carta.",m_hand:"hecho al momento, en la barra ♡",m_note:"Precios de Uber Eats; en la barra pueden variar.",m_ue:"Pedir en Uber Eats",ask:"Pregunta",items:"opciones",
- cap:{arepas:"arepas fritas, rellenas hasta arriba",cachapas:"maíz tierno y queso derretido",picar:"para picar y compartir",beber:"jugos y bebidas de la tierra"},
+ m_tb:"carta.",m_hand:"hecho al momento, en la barra ♡",m_note:"Precios en la barra, IVA incluido. En Uber Eats los precios son otros.",m_ue:"Pedir en Uber Eats",ask:"Pregunta",items:"opciones",
+ cap:{arepas:"sin gluten, rellenas hasta arriba",cachapas:"maíz tierno y queso derretido",empanadas:"doraditas y crujientes",picar:"para picar y compartir",beber:"jugos y bebidas de la tierra"},
  ft1:"¡Hasta pronto,",ft2:"ven a probar!",ft_hand:"tu arepa te espera en Saldanha ✦",ft_b1:"Cómo llegar",ft_c:"Contacto",
  i_eye:"La casa",i_t:"Un rinconcito de Venezuela",i_tb:"en Saldanha.",
  i_p1:"Cocinamos como en casa: masa de maíz del día, carne a fuego lento y tajadas.",
@@ -849,12 +859,12 @@ es:{n0:"Arepas",snd_on:"Activar sonido",sw:"desliza para ver más",d_eye:"Quién
  m_eye:"Carta",m_t:"Nuestra",todo_menu:"Confirmar precios de barra y los que faltan (cachapas, Boom, Pío Pío)",
  g_b:"Seguir",q:"“Comida hecha con amor y buena gente.”",q_c:"Jonathan F. · Opinión en Google",
  v_eye:"Visítanos",v_t:"¡Te esperamos!",v_where:"Dirección",v_dir:"Cómo llegar",v_hours:"Horario",v_order:"Pedidos",v_call:"Llamar",
- v_direct:"¿Para llevar? Llámanos y pásate a buscarlo, sin comisiones.",todo_links:"Confirmar WhatsApp y enlace de Glovo",
+ v_direct:"¿Para llevar? Llámanos y pásate a buscarlo, sin comisiones.",todo_links:"Confirmar enlace de Glovo",
  f1:"Comida callejera venezolana en Lisboa.",f_h1:"Mar – Vie · 12:00 – 19:30",f_h2:"Sáb · 12:00 – 15:30",f_h3:"Dom y Lun · Cerrado",f_b:"Hecho con maíz, queso y nostalgia.",
  mb1:"Llamar",mb2:"Llegar",mb3:"Pedir ahora",
  open:"Abierto ahora",until:"hasta las ",closed:"Cerrado ahora",opens:"Abre ",at:" a las ",today:"hoy",
  days:["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],closedDay:"Cerrado",
- tabs:{arepas:"Arepas",cachapas:"Cachapas",picar:"Para picar",beber:"Jugos y bebidas"}},
+ tabs:{arepas:"Arepas",cachapas:"Cachapas",empanadas:"Empanadas",picar:"Para picar",beber:"Bebidas"}},
 en:{n0:"Arepas",snd_on:"Sound on",sw:"swipe to see more",d_eye:"Behind the counter",d_t:"The heart of",todo_dona_n:"Owner's name",d_p1:"She's at the counter and on the grill every day, welcoming each guest like family.",d_p2:"It started in 2021 as El Placer de Comer. Since May 2026, RIKIKÍ has a new home in Saldanha.",todo_dona:"Confirm with her: name, which Venezuelan city she's from, how long she's been in Lisbon and how RIKIKÍ started",d_f1:"Venezuelan recipes",d_f2:"Since 2021 · El Placer de Comer",d_f3:"4.9 on Google",n5:"The owner",n1:"Menu",n2:"Our place",n3:"Visit",n4:"Order",h_eye:"Venezuelan street food · Saldanha",h1:"The pleasure",h1b:"of eating",
  h_p:"Arepas, cachapas and empanadas made to order. A little corner of Venezuela in Lisbon.",h_b1:"See the arepas",h_b2:"Get directions",
  h_mode:"Eat in · Pickup · Delivery",h_mode2:"Order at the counter",h_cap:"the Reina Pepiada",h_cap2:"our most-ordered arepa",
@@ -872,8 +882,8 @@ en:{n0:"Arepas",snd_on:"Sound on",sw:"swipe to see more",d_eye:"Behind the count
  c1:"Just cheese. Just perfect.",c2:"Fresh cheese and crispy pork crackling.",c3:"Black beans, beef, cheese and plantain.",c4:"Beef, plantain, cheese and cream.",
  o_eye:"Good deals",o_t:"House",o_tb:"combos.",o_p:"House favourites. Also on Uber Eats.",
  o1:"Your favourite arepa with a cold drink.",o1w:"Most ordered ★",o2t:"RIKIKI combo for 2",o2:"Two arepas and two drinks of your choice.",o2w:"To share ♡",o3t:"Empanada + drink combo",o3:"A golden empanada and a drink.",o3w:"Quick snack",
- m_tb:"menu.",m_hand:"made to order, at the counter ♡",m_note:"Uber Eats prices; counter prices may vary.",m_ue:"Order on Uber Eats",ask:"Ask us",items:"options",
- cap:{arepas:"fried arepas, filled to the top",cachapas:"sweet corn, melting cheese",picar:"to pick at and share",beber:"juices and drinks from home"},
+ m_tb:"menu.",m_hand:"made to order, at the counter ♡",m_note:"Counter prices, VAT included. Uber Eats prices differ.",m_ue:"Order on Uber Eats",ask:"Ask us",items:"options",
+ cap:{arepas:"gluten-free, filled to the top",cachapas:"sweet corn, melting cheese",empanadas:"golden and crispy",picar:"to pick at and share",beber:"juices and drinks from home"},
  ft1:"See you soon,",ft2:"come taste it!",ft_hand:"your arepa is waiting for you in Saldanha ✦",ft_b1:"Get directions",ft_c:"Contact",
  i_eye:"Our place",i_t:"A little corner of Venezuela",i_tb:"in Saldanha.",
  i_p1:"We cook the way we do at home: corn dough made daily, slow-cooked beef and fried plantain.",
@@ -882,43 +892,50 @@ en:{n0:"Arepas",snd_on:"Sound on",sw:"swipe to see more",d_eye:"Behind the count
  m_eye:"Menu",m_t:"Our",todo_menu:"Confirm counter prices and the missing ones (cachapas, Boom, Pío Pío)",
  g_b:"Follow",q:"“Food made with love, by good people.”",q_c:"Jonathan F. · Google review",
  v_eye:"Visit",v_t:"Come and see us!",v_where:"Address",v_dir:"Directions",v_hours:"Opening hours",v_order:"Orders",v_call:"Call",
- v_direct:"Taking it away? Call us and pick it up, no fees.",todo_links:"Confirm WhatsApp and Glovo link",
+ v_direct:"Taking it away? Call us and pick it up, no fees.",todo_links:"Confirm Glovo link",
  f1:"Venezuelan street food in Lisbon.",f_h1:"Tue – Fri · 12:00 – 19:30",f_h2:"Sat · 12:00 – 15:30",f_h3:"Sun & Mon · Closed",f_b:"Made with corn, cheese and saudade.",
  mb1:"Call",mb2:"Directions",mb3:"Order now",
  open:"Open now",until:"until ",closed:"Closed now",opens:"Opens ",at:" at ",today:"today",
  days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],closedDay:"Closed",
- tabs:{arepas:"Arepas",cachapas:"Cachapas",picar:"To share",beber:"Juices & drinks"}}
+ tabs:{arepas:"Arepas",cachapas:"Cachapas",empanadas:"Empanadas",picar:"To share",beber:"Drinks"}}
 };
-// Carta según la destacada "menu" de @orikiki.lx; precios de su tienda en Uber Eats (dic. 2026).
-// p:null = sin precio publicado (muestra "Pergunta").
+// Carta oficial de RIKIKÍ (menú impreso que comparten por WhatsApp, dic. 2026). Precios de balcão, IVA incluído.
+// t:1 = marcado con ★ en su menú.
+const D=(pt,es,en)=>({pt,es,en});
 const MENU=[
- {c:"arepas",n:"Reina Pepiada",p:"12,35",t:1,d:{pt:"Frango cremoso desfiado com abacate e maionese.",es:"Pollo mechado cremoso con aguacate y mayonesa.",en:"Creamy shredded chicken with avocado and mayo."}},
- {c:"arepas",n:"Pabellón",p:"13,65",d:{pt:"Carne de vaca desfiada, feijão preto, banana-pão e queijo.",es:"Carne mechada, caraotas negras, tajadas y queso.",en:"Shredded beef, black beans, plantain and cheese."}},
- {c:"arepas",n:"Pelúa",p:"13,00",d:{pt:"Carne desfiada com queijo amarelo derretido.",es:"Carne mechada con queso amarillo fundido.",en:"Shredded beef with melted yellow cheese."}},
- {c:"arepas",n:"Catira",p:"13,00",d:{pt:"Frango desfiado num refogado de pimentos, cebola e especiarias, com queijo amarelo.",es:"Pollo mechado en sofrito de pimentón, cebolla y especias, con queso amarillo.",en:"Chicken slow-cooked with peppers, onion and Latin spices, with yellow cheese."}},
- {c:"arepas",n:"3 de Enero",p:"15,60",d:{pt:"Porco grelhado, abacate, banana-pão e queijo grelhado.",es:"Cochino a la plancha, aguacate, tajadas y queso a la plancha.",en:"Grilled pork, avocado, plantain and grilled cheese."}},
- {c:"arepas",n:"Boom!",p:null,nw:1,d:{pt:"Carne desfiada, porco frito, abacate, banana frita e guasacaca.",es:"Carne mechada, cochino frito, aguacate, tajadas y guasacaca.",en:"Shredded beef, fried pork, avocado, plantain and guasacaca."}},
- {c:"arepas",n:"Pío Pío",p:null,v:1,d:{pt:"Ovos mexidos com cebola e pimentos.",es:"Huevos revueltos con cebolla y pimentón.",en:"Scrambled eggs with onion and peppers."}},
- {c:"cachapas",n:"Sifrina",p:null,v:1,t:1,d:{pt:"Só queijo. Só perfeição.",es:"Solo queso. Pura perfección.",en:"Just cheese. Just perfect."}},
- {c:"cachapas",n:"Junkito",p:null,d:{pt:"Queijo fresco e torresmo estaladiço.",es:"Queso fresco y chicharrón crujiente.",en:"Fresh cheese and crispy pork crackling."}},
- {c:"cachapas",n:"Veneka",p:null,t:1,d:{pt:"Feijão preto, carne desfiada, queijo e banana frita.",es:"Caraotas, carne mechada, queso y tajadas.",en:"Black beans, shredded beef, cheese and fried plantain."}},
- {c:"cachapas",n:"Machado",p:null,d:{pt:"Carne desfiada, banana frita, queijo e nata.",es:"Carne mechada, tajadas, queso y nata.",en:"Shredded beef, fried plantain, cheese and cream."}},
- {c:"cachapas",n:"Parrikachapa",p:null,d:{pt:"Carne grelhada, queijo fresco e amor.",es:"Carne a la parrilla, queso fresco y amor.",en:"Grilled meat, fresh cheese and love."}},
- {c:"picar",n:"Tequeños",p:"8,60",v:1,t:1,d:{pt:"5 palitos venezuelanos recheados de queijo.",es:"5 tequeños rellenos de queso.",en:"5 Venezuelan cheese sticks."}},
- {c:"picar",n:"Empanada Clássica",p:"5,60",d:{pt:"Massa de milho frita com 1 recheio à escolha.",es:"Masa de maíz frita con 1 relleno a elegir.",en:"Fried corn turnover, 1 filling of your choice."}},
- {c:"picar",n:"Empanada Plus",p:"6,20",d:{pt:"A mesma empanada dourada, com 2 recheios.",es:"La misma empanada doradita, con 2 rellenos.",en:"The same golden empanada, with 2 fillings."}},
- {c:"picar",n:"Empanada Pabellón",p:"7,80",d:{pt:"Carne desfiada suculenta, feijão preto, banana-pão dourada e queijo.",es:"Carne mechada jugosa, caraotas, tajadas doradas y queso.",en:"Juicy shredded beef, black beans, golden plantain and cheese."}},
- {c:"beber",n:"Chicha",p:"6,50",t:1,d:{pt:"Bebida-sobremesa de arroz, leite, leite condensado e canela.",es:"Chicha de arroz, leche, leche condensada y canela.",en:"Creamy rice drink with milk, condensed milk and cinnamon."}},
- {c:"beber",n:"Papelón con limón",p:"5,20",d:{pt:"Rapadura com limão, bem gelado.",es:"Papelón con limón bien frío.",en:"Cane sugar lemonade, ice cold."}},
- {c:"beber",n:"Sumo de maracujá",p:"5,20",d:{pt:"Sumo natural de maracujá.",es:"Jugo natural de parchita.",en:"Fresh passion fruit juice."}},
- {c:"beber",n:"Polarcita",p:"4,65",d:{pt:"A cerveja venezuelana, bem fresquinha.",es:"La cervecita venezolana, bien fría.",en:"The Venezuelan beer, ice cold."}},
- {c:"beber",n:"Frescolita",p:"3,90",d:{pt:"O refrigerante de cola-champanhe da Venezuela.",es:"La Frescolita de siempre.",en:"Venezuela's cream soda."}},
- {c:"beber",n:"Malta Polar",p:"3,90",d:{pt:"Refrigerante de malte, bem fresca.",es:"Malta bien fría.",en:"Malt soda, ice cold."}}
+ {c:"arepas",n:"Reina Pepiada",p:"9,50",d:D("Frango desfiado com pasta de maionese e abacate.","Pollo mechado con mayonesa y aguacate.","Shredded chicken with mayonnaise and avocado.")},
+ {c:"arepas",n:"Pabellón",p:"10,50",t:1,d:D("Carne desfiada, feijão preto, queijo e banana frita.","Carne mechada, caraotas, queso y tajadas.","Shredded beef, black beans, cheese and fried plantain.")},
+ {c:"arepas",n:"Pelúa",p:"10,00",d:D("Carne de vaca desfiada e queijo amarelo.","Carne mechada y queso amarillo.","Shredded beef with cheddar cheese.")},
+ {c:"arepas",n:"Catira",p:"10,00",d:D("Frango desfiado e queijo amarelo.","Pollo mechado y queso amarillo.","Shredded chicken and cheddar cheese.")},
+ {c:"arepas",n:"3 de Enero",p:"12,00",d:D("Banana frita, queijo grelhado, abacate e carne de porco.","Tajadas, queso a la plancha, aguacate y cochino.","Fried plantain, grilled cheese, avocado and pork.")},
+ {c:"cachapas",n:"Sifrina",p:"12,00",t:1,v:1,d:D("Cachapa com queijo fresco latino.","Cachapa con queso de mano.","Sweet corn pancake with fresh white cheese.")},
+ {c:"cachapas",n:"Junkito",p:"16,00",d:D("Queijo de mão e carne de porco frita à moda venezuelana.","Queso de mano y cochino frito a la venezolana.","Fresh cheese and Venezuelan-style fried pork.")},
+ {c:"cachapas",n:"Veneka",p:"16,00",t:1,d:D("Feijão preto, carne desfiada, queijo e banana frita.","Caraotas, carne mechada, queso y tajadas.","Black beans, shredded beef, cheese and fried plantain.")},
+ {c:"empanadas",n:"Mechada",p:"4,50",d:D("Carne desfiada.","Carne mechada.","Shredded beef.")},
+ {c:"empanadas",n:"Pollo",p:"4,50",d:D("Frango guisado.","Pollo guisado.","Stewed chicken.")},
+ {c:"empanadas",n:"Queso",p:"4,50",t:1,v:1,d:D("Queijo branco fresco.","Queso blanco fresco.","Fresh white cheese.")},
+ {c:"empanadas",n:"Tajadas con queso",p:"5,00",t:1,v:1,d:D("Banana-pão frita com queijo.","Tajadas con queso.","Fried sweet plantain with cheese.")},
+ {c:"empanadas",n:"Catira",p:"5,00",d:D("Frango guisado com queijo.","Pollo guisado con queso.","Stewed chicken with cheese.")},
+ {c:"empanadas",n:"Pelúa",p:"5,00",d:D("Carne desfiada com queijo.","Carne mechada con queso.","Shredded beef with cheese.")},
+ {c:"empanadas",n:"Pabellón",p:"6,00",t:1,d:D("Carne desfiada, feijão preto, queijo e banana frita.","Carne mechada, caraotas, queso y tajadas.","Shredded beef, black beans, cheese and fried plantain.")},
+ {c:"picar",n:"Tequeños (5 un.)",p:"6,50",t:1,v:1,d:D("Palitos de queijo fritos.","Palitos de queso fritos.","Fried cheese sticks.")},
+ {c:"picar",n:"Tajadas con queso",p:"6,00",t:1,v:1,d:D("Banana-pão doce frita com queijo branco fresco ralado.","Tajadas con queso blanco rallado.","Sweet fried plantain with grated fresh cheese.")},
+ {c:"picar",n:"Molho pequeno",p:"0,50",d:D("Guasacaca, alho ou picante.","Guasacaca, ajo o picante.","Guasacaca, garlic or spicy.")},
+ {c:"picar",n:"Molho grande",p:"1,00",d:D("Guasacaca, alho ou picante.","Guasacaca, ajo o picante.","Guasacaca, garlic or spicy.")},
+ {c:"beber",n:"Jugo de parchita",p:"4,00",d:D("Sumo de maracujá.","Jugo de parchita.","Passion fruit juice.")},
+ {c:"beber",n:"Papelón con limón",p:"4,00",d:D("Bebida de cana-de-açúcar com lima.","Papelón con limón.","Sugar cane and lime drink.")},
+ {c:"beber",n:"Chicha",p:"5,00",t:1,d:D("Bebida de arroz, leite e leite condensado.","Chicha de arroz, leche y leche condensada.","Rice, milk and condensed milk drink.")},
+ {c:"beber",n:"Malta",p:"3,00",d:D("Bebida venezuelana de malte.","Malta venezolana.","Venezuelan malt drink.")},
+ {c:"beber",n:"Frescolita",p:"3,00",d:D("Refrigerante venezuelano.","El refresco venezolano.","Venezuelan soft drink.")},
+ {c:"beber",n:"Polarcita",p:"3,50",d:D("Cerveja venezuelana.","Cerveza venezolana.","Venezuelan beer.")},
+ {c:"beber",n:"Refrigerantes",p:"2,00",d:D("Refrigerantes portugueses.","Refrescos portugueses.","Portuguese soft drinks.")},
+ {c:"beber",n:"Água",p:"1,80",d:D("Água mineral.","Agua mineral.","Mineral water.")},
+ {c:"beber",n:"Pedras",p:"2,00",d:D("Água com gás.","Agua con gas.","Sparkling water.")}
 ];
-const MIMG={arepas:["img/arepa-reina.webp","Arepa Reina Pepiada"],cachapas:["img/cachapa-sifrina.webp","Cachapa Sifrina"],picar:["img/entradas.webp","Tequeños e entradas"],beber:["img/chicha.webp","Chicha venezuelana"]};
-const TICO={arepas:"✦",cachapas:"♡",picar:"✺",beber:"☼"};
-const TABC={arepas:"var(--aqua)",cachapas:"var(--melo)",picar:"var(--rosa)",beber:"var(--lila)"};
-const TBG={arepas:"var(--aqua-2)",cachapas:"var(--melo-2)",picar:"var(--rosa-2)",beber:"var(--lila-2)"};
+const MIMG={arepas:["img/arepa-reina.webp","Arepa Reina Pepiada"],cachapas:["img/cachapa-sifrina.webp","Cachapa Sifrina"],empanadas:["img/empanadas.webp","Empanadas douradas"],picar:["img/entradas.webp","Tequeños e tajadas"],beber:["img/chicha.webp","Chicha venezuelana"]};
+const TICO={arepas:"✦",cachapas:"♡",empanadas:"◐",picar:"✺",beber:"☼"};
+const TABC={arepas:"var(--aqua)",cachapas:"var(--melo)",empanadas:"var(--pista)",picar:"var(--rosa)",beber:"var(--lila)"};
+const TBG={arepas:"var(--aqua-2)",cachapas:"var(--melo-2)",empanadas:"#EEF0DA",picar:"var(--rosa-2)",beber:"var(--lila-2)"};
 // Horario real (Google Maps, dic. 2026). Índice 0 = lunes.
 const HOURS=[null,["12:00","19:30"],["12:00","19:30"],["12:00","19:30"],["12:00","19:30"],["12:00","15:30"],null];
 let L="pt",cat="arepas";
@@ -942,7 +959,7 @@ function tabs(){const t=document.getElementById("tabs");t.innerHTML="";
 function items(){const list=MENU.filter(x=>x.c===cat),sec=document.getElementById("menu");
   sec.style.background=TBG[cat];sec.style.setProperty("--pc",TABC[cat]);
   document.getElementById("items").innerHTML=list.map((x,i)=>
-  `<div class="item" style="animation-delay:${i*55}ms"><h3>${x.n}${x.t?`<span class="tag fav">★ ${T[L].chip_fav}</span>`:''}${x.nw?`<span class="tag new">${T[L].chip_new}</span>`:''}${x.v?'<span class="tag">Veg</span>':''}</h3><p>${x.d[L]}</p>${x.p?`<span class="price">€${x.p}</span>`:`<span class="price ask">${T[L].ask}</span>`}</div>`).join("");
+  `<div class="item" style="animation-delay:${i*55}ms"><h3>${x.n}${x.t?`<span class="tag fav" title="${T[L].chip_fav}">★</span>`:''}${x.nw?`<span class="tag new">${T[L].chip_new}</span>`:''}${x.v?'<span class="tag">Veg</span>':''}</h3><p>${x.d[L]}</p>${x.p?`<span class="price">€${x.p}</span>`:`<span class="price ask">${T[L].ask}</span>`}</div>`).join("");
   const im=document.getElementById("mimg"),[src,alt]=MIMG[cat];
   if(!im.src.endsWith(src)){im.classList.add("fade");setTimeout(()=>{im.src=src;im.alt=alt;im.onload=()=>im.classList.remove("fade")},250)}else im.alt=alt;
   document.getElementById("mcap").textContent=T[L].cap[cat];document.getElementById("mcount").textContent=list.length+" "+T[L].items}
@@ -977,17 +994,29 @@ if(!still&&par.length){let tick=false;const run=()=>{const vh=innerHeight;par.fo
   sky.innerHTML=h})();
 
 // Vídeo de la orquídea: se carga solo al acercarse y se pausa fuera de pantalla
-// Vídeo de la orquídea: se reproduce solo al verlo; si el teléfono lo bloquea (modo ahorro), sale un botón ▶
+// Vídeo de la orquídea: se reproduce solo al verlo (sin sonido); si el teléfono lo bloquea, sale un botón ▶
 (function(){const vs=["vbg","vreel"].map(i=>document.getElementById(i)).filter(Boolean);if(!vs.length)return;
   const reel=document.querySelector(".reel");
-  const go=v=>{if(!v.src){v.src=v.dataset.src;v.load()}if(!(v.id==="vreel"&&reel.classList.contains("sound"))){v.muted=true;v.defaultMuted=true}const p=v.play();if(p)p.then(()=>reel.classList.remove("paused")).catch(()=>{if(v.id==="vreel")reel.classList.add("paused")})};
+  const go=v=>{if(!v.src){v.src=v.dataset.src;v.load()}v.muted=true;v.defaultMuted=true;const p=v.play();if(p)p.then(()=>reel.classList.remove("paused")).catch(()=>{if(v.id==="vreel")reel.classList.add("paused")})};
   const io2=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)go(v);else v.pause()}),{rootMargin:"300px 0px"});vs.forEach(v=>io2.observe(v));
-  const vr=vs.find(x=>x.id==="vreel"),snd=reel.querySelector(".snd");
-  const setSnd=on=>{vr.muted=!on;reel.classList.toggle("sound",on);snd.querySelector(".ic").textContent=on?"🔊":"🔇";snd.setAttribute("aria-label",on?"Silenciar":"Ativar som")};
-  // Tocar el vídeo: si está parado arranca; si ya va, activa o quita el sonido
-  reel.addEventListener("click",()=>{if(vr.paused){vs.forEach(go);return}setSnd(vr.muted)});
-  snd.addEventListener("click",e=>{e.stopPropagation();if(vr.paused)vs.forEach(go);setSnd(vr.muted);vr.play().catch(()=>{})});
+  reel.addEventListener("click",e=>{if(e.target.closest(".snd"))return;const vr=document.getElementById("vreel");if(vr.paused)vs.forEach(go);else MUS.toggle()});
 })();
+
+// Música de la casa (el audio del reel). Suena al entrar; si el navegador no deja sonar sin tocar,
+// arranca con el primer toque en cualquier parte. Botón flotante para silenciarla.
+const MUS=(function(){const a=new Audio("img/musica.m4a");a.loop=true;a.preload="auto";a.volume=.55;
+  let want=localStorage.getItem("rk-mus")!=="off";
+  const btns=[...document.querySelectorAll(".musbtn,.reel .snd")];
+  const ui=()=>{const on=!a.paused;btns.forEach(b=>{b.classList.toggle("on",on);const ic=b.querySelector(".ic");if(ic)ic.textContent=on?"🔊":"🔇";b.setAttribute("aria-label",on?"Silenciar música":"Ativar música")});document.querySelector(".reel")?.classList.toggle("sound",on)};
+  const play=()=>a.play().then(ui).catch(ui);
+  const stop=()=>{a.pause();ui()};
+  const first=()=>{["pointerdown","touchstart","keydown"].forEach(t=>removeEventListener(t,first,true));if(want&&a.paused)play()};
+  if(want){play();["pointerdown","touchstart","keydown"].forEach(t=>addEventListener(t,first,{capture:true,passive:true}))}
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)a.pause();else if(want&&btns.length)play()});
+  const toggle=()=>{if(a.paused){want=true;localStorage.setItem("rk-mus","on");play()}else{want=false;localStorage.setItem("rk-mus","off");stop()}};
+  btns.forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();e.preventDefault();first.done=1;["pointerdown","touchstart","keydown"].forEach(t=>removeEventListener(t,first,true));toggle()}));
+  a.addEventListener("play",ui);a.addEventListener("pause",ui);ui();
+  return{toggle,audio:a}})();
 
 // Puntitos de los carruseles del móvil
 document.querySelectorAll(".sdots").forEach(d=>{const r=document.getElementById(d.dataset.for);if(!r)return;const n=r.children.length;d.innerHTML="<i></i>".repeat(n);const dots=[...d.children];
