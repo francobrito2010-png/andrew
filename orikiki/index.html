@@ -4,27 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RIKIKÍ · Comida de rua venezuelana em Saldanha, Lisboa</title>
-<meta name="description" content="Arepas, empanadas, cachapas e tequeños feitos na hora. RIKIKÍ, o prazer de comer venezuelano na Av. Praia da Vitória 47, Saldanha, Lisboa. Comer no local, take-away e entrega.">
-<meta name="theme-color" content="#1E3528">
+<meta name="description" content="Arepas, cachapas, empanadas e tequeños feitos na hora. RIKIKÍ, o prazer de comer venezuelano na Av. Praia da Vitória 47, Saldanha, Lisboa. Comer no local, take-away e entrega.">
+<meta name="theme-color" content="#F7F1E6">
 <link rel="canonical" href="https://orikiki.com/">
 <meta property="og:type" content="restaurant">
 <meta property="og:title" content="RIKIKÍ · O prazer de comer venezuelano em Lisboa">
-<meta property="og:description" content="Arepas, empanadas e cachapas feitas na hora. Av. Praia da Vitória 47, Saldanha.">
+<meta property="og:description" content="Arepas, cachapas e empanadas feitas na hora. Av. Praia da Vitória 47, Saldanha.">
 <meta property="og:image" content="img/og.jpg">
 <meta property="og:locale" content="pt_PT">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/veneka.webp">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/arepa-reina.webp">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"Restaurant",
   "name":"RIKIKÍ",
   "alternateName":"O Prazer de Comer RIKIKÍ",
-  "description":"Comida de rua venezuelana em Lisboa: arepas, empanadas, cachapas e tequeños.",
+  "description":"Comida de rua venezuelana em Lisboa: arepas, cachapas, empanadas e tequeños.",
   "url":"https://orikiki.com/",
   "image":"https://orikiki.com/img/og.jpg",
   "logo":"https://orikiki.com/img/logo.webp",
@@ -32,6 +32,7 @@
   "servesCuisine":["Venezuelan","Latin American","Street food"],
   "priceRange":"€",
   "acceptsReservations":false,
+  "hasMenu":"https://orikiki.com/#menu",
   "address":{"@type":"PostalAddress","streetAddress":"Av. Praia da Vitória 47","postalCode":"1000-139","addressLocality":"Lisboa","addressCountry":"PT"},
   "geo":{"@type":"GeoCoordinates","latitude":38.7338229,"longitude":-9.1437059},
   "hasMap":"https://www.google.com/maps/search/?api=1&query=RIKIKI%2C%20Av.%20Praia%20da%20Vit%C3%B3ria%2047%2C%20Lisboa",
@@ -39,157 +40,209 @@
     {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"12:00","closes":"19:30"},
     {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"12:00","closes":"15:30"}
   ],
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"260"},
   "sameAs":["https://www.instagram.com/orikiki.lx"]
 }
 </script>
 <style>
   :root{
-    /* Paleta tomada del logo real de RIKIKÍ (verde #47704C, salvia, lima y orquídea),
-       llevada a tonos sobrios: el verde oscuro manda y la lima / orquídea son solo acentos. */
-    --bosque:#1E3528;
-    --bosque-2:#27432F;
-    --verde:#47704C;
-    --salvia:#8ABA94;
-    --lima:#D3ED9C;
-    --orquidea:#D98A95;
-    --crema:#F4F0E6;
-    --crema-2:#E9E3D4;
-    --tinta:#18211B;
-    --gris:#5F655E;
-    --linea:#D6CFBE;
+    /* Paleta sacada de las publicaciones e historias de @orikiki.lx:
+       fondos pastel apagados (aguamarina, menta, lila, rosa orquídea, melocotón, pistacho)
+       sobre crema, con el verde de la marca para el texto. */
+    --nata:#F7F1E6;        /* crema base */
+    --nata-2:#EFE6D6;
+    --aqua:#A8CFD0;        /* fondo de la Reina Pepiada */
+    --aqua-2:#CFE4E2;
+    --menta:#CCDAC3;       /* fondo de la orquídea */
+    --menta-2:#E2EADC;
+    --lila:#D9C3DA;        /* fondo de la chicha */
+    --lila-2:#EBDFEB;
+    --rosa:#F1C4C8;        /* orquídea */
+    --rosa-2:#F7E0E1;
+    --melo:#F5CFAF;        /* melocotón */
+    --melo-2:#F8E4D2;
+    --pista:#DDE0BC;       /* pistacho de la sifrina */
+    --lima:#D3ED9C;        /* lima del logo, solo acento */
+    --salvia:#5E8466;      /* verde salvia de la "wiki-arepa" */
+    --verde:#47704C;       /* verde del logo */
+    --bosque:#1F3327;      /* texto y contraste */
+    --gris:#5D625B;
+    --linea:#DCD2C1;
     --ease:cubic-bezier(.2,.7,.1,1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   html,body{overflow-x:clip;max-width:100%}
-  body{font-family:Inter,system-ui,sans-serif;background:var(--crema);color:var(--tinta);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--nata);color:var(--bosque);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
   h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.015em}
   em{font-style:italic}
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
-  .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(22px,5vw,64px)}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(22px,5vw,64px);position:relative}
   .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--verde);font-weight:600}
   .eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
-  .todo{background:#f1e3b3;color:#5b4a12;padding:1px 6px;font-size:.82em;border-radius:2px}
-  section{padding:clamp(90px,12vw,150px) 0}
+  .hand{font-family:Caveat,cursive;font-weight:500;letter-spacing:0;line-height:1.1}
+  .todo{background:#f1e3b3;color:#5b4a12;padding:1px 6px;font-size:.82em;border-radius:2px;font-family:Inter,sans-serif}
+  section{padding:clamp(90px,12vw,150px) 0;position:relative}
 
-  /* Fotos: marco con nombre del archivo si falta */
-  .ph{position:relative;overflow:hidden;background:var(--crema-2)}
+  /* Fotos */
+  .ph{position:relative;overflow:hidden;background:var(--nata-2)}
   .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
   .ph.missing img{display:none}
   .ph.missing::after{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font:500 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);border:1px dashed var(--linea)}
   @media (hover:hover){.ph:hover img{transform:scale(1.04)}}
 
-  /* Aparición: las fotos se descubren con una cortina suave; los textos suben un poco */
+  /* Detalles dibujados de la marca: destellos, rayitas, corazones, flechas y puntitos.
+     Trazo fino, colores suaves, movimiento muy lento. */
+  .doo{position:absolute;pointer-events:none;color:#fff;z-index:2}
+  .doo svg{display:block;width:100%;height:100%;overflow:visible}
+  .doo.ink{color:var(--verde)}
+  .doo.pink{color:#C9798A}
+  .doo.lilac{color:#A783A9}
+  .tw{animation:twinkle 3.6s ease-in-out infinite}
+  .tw.s2{animation-delay:-1.2s}.tw.s3{animation-delay:-2.3s}
+  .fl{animation:float 7s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.72) rotate(12deg);opacity:.55}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .dots-bg{position:absolute;pointer-events:none;background-image:radial-gradient(currentColor 1.3px,transparent 1.6px);background-size:16px 16px;opacity:.35}
+
+  /* Aparición */
   .rv{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
   .rv.in{opacity:1;transform:none}
-  .wipe{clip-path:inset(12% 0 12% 0);opacity:.001;transition:clip-path 1.3s var(--ease),opacity .6s ease}
-  .wipe.in{clip-path:inset(0 0 0 0);opacity:1}
+  .wipe{clip-path:inset(12% 0 12% 0 round 22px);opacity:.001;transition:clip-path 1.3s var(--ease),opacity .6s ease}
+  .wipe.in{clip-path:inset(0 0 0 0 round 22px);opacity:1}
   .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
 
   /* Botones */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;border:1px solid currentColor;border-radius:999px;transition:background .3s,color .3s,border-color .3s;white-space:nowrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;border:1px solid currentColor;border-radius:999px;transition:background .3s,color .3s,border-color .3s,transform .3s var(--ease);white-space:nowrap}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-dark{background:var(--bosque);border-color:var(--bosque);color:var(--nata)}
+  .btn-dark:hover{background:var(--verde);border-color:var(--verde)}
+  .btn-ghost{color:var(--bosque);border-color:rgba(31,51,39,.25)}
+  .btn-ghost:hover{border-color:var(--bosque);background:rgba(255,255,255,.4)}
   .btn-lima{background:var(--lima);border-color:var(--lima);color:var(--bosque)}
   .btn-lima:hover{background:#fff;border-color:#fff}
-  .btn-line{color:var(--crema)}
-  .btn-line:hover{background:var(--crema);color:var(--bosque)}
-  .btn-dark{background:var(--bosque);border-color:var(--bosque);color:var(--crema)}
-  .btn-dark:hover{background:var(--verde);border-color:var(--verde)}
-  .btn-ghost{color:var(--bosque);border-color:var(--linea)}
-  .btn-ghost:hover{border-color:var(--bosque)}
   .arrow{display:inline-block;transition:transform .3s var(--ease)}
   .btn:hover .arrow{transform:translateX(4px)}
 
   /* NAV */
-  nav{position:fixed;inset:0 0 auto;z-index:60;transition:background .4s,border-color .4s,transform .4s var(--ease);border-bottom:1px solid transparent}
+  nav{position:fixed;inset:0 0 auto;z-index:60;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
-  nav.solid{background:rgba(244,240,230,.94);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-color:var(--linea)}
-  .brand{display:block;height:44px;position:relative;flex:none}
-  .brand img{height:44px;width:auto;transition:opacity .4s}
-  .brand .dark{position:absolute;inset:0;opacity:0}
-  nav.solid .brand .light{opacity:0}
-  nav.solid .brand .dark{opacity:1}
-  .links{display:flex;gap:30px;align-items:center;font-size:14px;color:var(--crema);transition:color .4s}
-  nav.solid .links{color:var(--tinta)}
-  .links a.l{position:relative;opacity:.85}
+  nav.solid{background:rgba(247,241,230,.94);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-color:var(--linea)}
+  .brand{display:block;height:46px;flex:none}
+  .brand img{height:46px;width:auto}
+  .links{display:flex;gap:28px;align-items:center;font-size:14px}
+  .links a.l{position:relative;opacity:.8}
   .links a.l::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:currentColor;transition:right .35s var(--ease)}
   .links a.l:hover{opacity:1}.links a.l:hover::after{right:0}
   .lang{display:flex;gap:2px;font-size:11px;letter-spacing:.12em}
   .lang button{background:none;border:0;color:inherit;cursor:pointer;opacity:.5;font:inherit;padding:8px 6px;min-width:32px}
   .lang button.on{opacity:1;text-decoration:underline;text-underline-offset:5px}
   nav .btn{min-height:40px;padding:0 20px;font-size:11px}
-  nav.solid .btn-lima{background:var(--bosque);border-color:var(--bosque);color:var(--crema)}
 
-  /* HERO: editorial, foto real enmarcada y la información útil en la primera pantalla */
-  .hero{position:relative;min-height:100vh;min-height:100svh;background:var(--bosque);color:var(--crema);display:flex;align-items:center;padding:120px 0 70px;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 85% 30%,rgba(138,186,148,.16),transparent 70%);pointer-events:none}
-  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,80px);align-items:center;width:100%}
-  .hero .eyebrow{color:var(--salvia)}
-  .hero h1{font-size:clamp(50px,7.4vw,112px);font-weight:300;margin:26px 0 26px}
-  .hero h1 em{color:var(--lima);font-weight:300}
-  .hero .lead{max-width:470px;font-size:18px;color:#dfe3d9;margin-bottom:36px}
+  /* HERO: crema, con la Reina Pepiada sobre su propio aguamarina */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;width:100%}
+  .hero h1{font-size:clamp(52px,7.6vw,116px);font-weight:300;margin:24px 0 24px;color:var(--bosque)}
+  .hero h1 em{color:var(--salvia);font-weight:300}
+  .hero h1 .bang{position:relative;display:inline-block}
+  .hero .lead{max-width:470px;font-size:18px;color:#3d4a40;margin-bottom:34px}
   .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
-  .facts{display:flex;flex-wrap:wrap;gap:16px 36px;margin-top:54px;padding-top:26px;border-top:1px solid rgba(244,240,230,.16);font-size:14px;color:#cfd6cb}
-  .facts b{display:block;font-weight:500;color:var(--crema);font-size:15px}
-  .facts .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--salvia);margin-right:8px;vertical-align:1px}
-  .facts .dot.off{background:var(--orquidea)}
-  .stack{position:relative;height:min(74vh,680px)}
-  .stack .ph{position:absolute;background:var(--bosque-2)}
-  .stack .a{right:0;top:0;width:78%;height:82%;border-radius:2px}
-  .stack .b{left:0;bottom:0;width:44%;height:46%;border:8px solid var(--bosque);border-radius:2px}
-  .stack .cap{position:absolute;right:0;bottom:2%;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--salvia)}
-  .scroll-cue{position:absolute;left:50%;bottom:26px;width:1px;height:46px;background:rgba(244,240,230,.25);overflow:hidden}
-  .scroll-cue::after{content:"";position:absolute;left:0;top:-46px;width:1px;height:46px;background:var(--lima);animation:cue 2.4s var(--ease) infinite}
-  @keyframes cue{to{top:46px}}
+  .facts{display:flex;flex-wrap:wrap;gap:16px 36px;margin-top:50px;padding-top:24px;border-top:1px solid var(--linea);font-size:14px;color:var(--gris)}
+  .facts b{display:block;font-weight:500;color:var(--bosque);font-size:15px}
+  .facts .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7DB38A;margin-right:8px;vertical-align:1px;box-shadow:0 0 0 4px rgba(125,179,138,.2)}
+  .facts .dot.off{background:#D58C98;box-shadow:0 0 0 4px rgba(213,140,152,.2)}
+  .stage{position:relative;height:min(76vh,700px)}
+  .stage .blob{position:absolute;inset:4% 0 6% 10%;background:var(--aqua);border-radius:46% 54% 42% 58%/52% 44% 56% 48%;animation:morph 16s ease-in-out infinite}
+  @keyframes morph{50%{border-radius:56% 44% 54% 46%/44% 56% 44% 56%}}
+  .stage .ph{position:absolute;border-radius:22px;box-shadow:0 30px 60px -30px rgba(31,51,39,.35)}
+  .stage .a{right:4%;top:12%;width:74%;height:64%}
+  .stage .b{left:0;bottom:4%;width:42%;height:34%;border:7px solid var(--nata)}
+  .stage .tag-hand{position:absolute;right:2%;bottom:7%;font-size:26px;color:var(--bosque);transform:none}
+  .stage .tag-hand small{display:block;font-family:Inter;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);margin-top:4px}
 
-  /* Cinta de datos */
-  .proof{background:var(--crema-2);padding:34px 0}
+  /* Cinta de datos (lila, como la chicha) */
+  .proof{background:var(--lila-2);padding:34px 0}
   .proof .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap}
   .proof .stat{display:flex;align-items:baseline;gap:12px}
   .proof .num{font-family:Fraunces,serif;font-size:40px;color:var(--bosque);line-height:1}
-  .proof .lbl{font-size:13px;color:var(--gris);max-width:200px;line-height:1.4}
-  .stars{color:var(--verde);letter-spacing:3px;font-size:13px}
+  .proof .lbl{font-size:13px;color:var(--gris);max-width:210px;line-height:1.4}
+  .stars{color:#B0708A;letter-spacing:3px;font-size:13px}
 
   /* HISTORIA */
   .story .grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(40px,7vw,110px);align-items:center}
   .story .pics{position:relative;aspect-ratio:4/5}
-  .story .pics .ph{position:absolute}
-  .story .pics .p1{inset:0 22% 18% 0}
-  .story .pics .p2{right:0;bottom:0;width:48%;aspect-ratio:1;border:8px solid var(--crema)}
-  .story h2{font-size:clamp(38px,4.6vw,64px);color:var(--bosque);margin:22px 0 28px}
-  .story h2 em{color:var(--verde)}
-  .story p{color:#3b423c;font-size:17px;margin-bottom:16px;max-width:520px}
-  .sign{margin-top:30px;font-family:Fraunces,serif;font-style:italic;font-size:22px;color:var(--verde)}
+  .story .pics .ph{position:absolute;border-radius:22px}
+  .story .pics .p1{inset:0 20% 16% 0}
+  .story .pics .p2{right:0;bottom:0;width:46%;aspect-ratio:640/943;height:auto;border:7px solid var(--nata)}
+  .story h2{font-size:clamp(38px,4.6vw,64px);margin:22px 0 28px}
+  .story h2 em{color:var(--salvia)}
+  .story p{color:#3d4a40;font-size:17px;margin-bottom:16px;max-width:520px}
+  .sign{margin-top:26px;font-size:30px;color:var(--salvia)}
 
-  /* CLÁSICOS */
-  .classics{background:var(--bosque);color:var(--crema)}
-  .classics .eyebrow{color:var(--salvia)}
-  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:64px;flex-wrap:wrap}
-  .head h2{font-size:clamp(38px,4.6vw,64px);margin-top:18px}
-  .head p{max-width:390px;opacity:.75}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,34px)}
-  .card .ph{aspect-ratio:4/5;background:var(--bosque-2)}
-  .card:nth-child(2){margin-top:70px}
-  .card .num{display:block;margin:24px 0 6px;font-size:11px;letter-spacing:.22em;color:var(--salvia)}
-  .card h3{font-size:30px}
-  .card p{opacity:.72;font-size:15px;margin-top:8px;max-width:330px}
+  /* SÓ AREPAS */
+  .arepas{background:var(--menta-2)}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:60px;flex-wrap:wrap}
+  .head h2{font-size:clamp(40px,5vw,72px);margin-top:18px}
+  .head h2 em{color:var(--salvia)}
+  .head p{max-width:400px;color:#3d4a40}
+  .agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+  .acard{border-radius:26px;overflow:hidden;background:var(--c,#fff);position:relative;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+  .acard:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(31,51,39,.4)}
+  .acard .ph{aspect-ratio:4/3;background:transparent}
+  .acard .body{padding:22px 24px 26px;position:relative}
+  .acard h3{font-size:30px;padding-right:34px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .acard p{font-size:15px;color:#3d4a40;margin-top:8px}
+  .acard .chip{font:600 10px Inter;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.65);color:var(--verde)}
+  .acard .n{position:absolute;right:22px;top:24px;font-size:24px;color:rgba(31,51,39,.4)}
+  /* Wiki-arepa: la ficha de sus historias */
+  .wiki{margin-top:clamp(40px,5vw,64px);background:var(--salvia);color:var(--nata);border-radius:30px;padding:clamp(30px,4.5vw,64px);display:grid;grid-template-columns:1.1fr 1fr auto;gap:clamp(24px,4vw,60px);align-items:center;position:relative;overflow:hidden}
+  .wiki h3{font-size:clamp(34px,4vw,54px);font-weight:300}
+  .wiki h3 em{color:var(--lima)}
+  .wiki .hand{font-size:24px;color:var(--rosa);margin-top:10px}
+  .wiki ul{list-style:none;display:grid;gap:10px;font-size:16px}
+  .wiki li{display:flex;gap:12px;align-items:baseline}
+  .wiki li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--lima);transform:translateY(-1px)}
+  .gf{width:150px;height:150px;border-radius:50%;background:var(--lima);color:var(--bosque);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:Fraunces,serif;font-size:26px;line-height:1;transform:rotate(0);box-shadow:inset 0 0 0 6px var(--lima),inset 0 0 0 8px rgba(31,51,39,.25)}
+  .gf small{font:600 10px Inter;letter-spacing:.18em;text-transform:uppercase;margin-top:8px}
+
+  /* CACHAPAS: carrusel con scroll propio (la página nunca se mueve de lado) */
+  .cachapas{background:var(--melo-2)}
+  .rail{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,26px)}
+  .rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-thumb{background:rgba(31,51,39,.2);border-radius:9px}
+  .ccard{scroll-snap-align:start}
+  .ccard .ph{aspect-ratio:1/1;border-radius:24px}
+  .ccard h3{font-size:28px;margin-top:18px}
+  .ccard p{font-size:15px;color:#3d4a40;margin-top:6px;max-width:300px}
+
+  /* PROMOS */
+  .promos .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+  .promo{border-radius:26px;overflow:hidden;background:var(--c);display:flex;flex-direction:column}
+  .promo .ph{aspect-ratio:16/10;background:transparent}
+  .promo .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .promo .price{font-family:Fraunces,serif;font-size:44px;line-height:1;color:var(--bosque)}
+  .promo .price small{font-size:16px;color:var(--gris);font-family:Inter;margin-left:6px}
+  .promo h3{font-size:26px}
+  .promo p{font-size:15px;color:#3d4a40}
+  .promo .when{font:600 10px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--verde);margin-top:auto;padding-top:10px}
 
   /* CARTA */
-  .menu .top{text-align:center;margin-bottom:56px}
+  .menu .top{text-align:center;margin-bottom:50px}
   .menu .top .eyebrow{justify-content:center}
-  .menu h2{font-size:clamp(38px,4.6vw,64px);color:var(--bosque);margin-top:18px}
-  .tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:56px}
-  .tab{background:none;border:1px solid var(--linea);border-radius:999px;padding:11px 20px;font:500 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);cursor:pointer;transition:all .3s}
+  .menu h2{font-size:clamp(38px,4.6vw,64px);margin-top:18px}
+  .tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:50px}
+  .tab{background:#fff;border:1px solid var(--linea);border-radius:999px;padding:11px 20px;font:500 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);cursor:pointer;transition:all .3s}
   .tab:hover{border-color:var(--bosque);color:var(--bosque)}
-  .tab.on{background:var(--bosque);border-color:var(--bosque);color:var(--crema)}
+  .tab.on{background:var(--tc,var(--aqua));border-color:var(--tc,var(--aqua));color:var(--bosque)}
   .items{display:grid;grid-template-columns:1fr 1fr;gap:6px 80px;max-width:1000px;margin:0 auto}
-  .item{padding:22px 0;border-bottom:1px solid var(--linea);animation:fadeup .6s var(--ease) both}
+  .item{padding:22px 0;border-bottom:1px dashed var(--linea);animation:fadeup .6s var(--ease) both}
   .item .row{display:flex;align-items:baseline;gap:12px}
-  .item h3{font-size:24px;color:var(--bosque)}
+  .item h3{font-size:24px}
   .item .dots{flex:1;border-bottom:1px dotted #b6ad98;transform:translateY(-5px);min-width:20px}
   .item .price{font-family:Fraunces,serif;font-size:20px;color:var(--verde)}
   .item p{color:var(--gris);font-size:15px;margin-top:4px}
-  .tag{display:inline-block;margin-left:10px;font:600 10px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--verde);border:1px solid var(--salvia);border-radius:99px;padding:2px 8px;vertical-align:4px}
+  .tag{display:inline-block;margin-left:10px;font:600 10px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--verde);background:var(--menta);border-radius:99px;padding:3px 8px;vertical-align:4px}
+  .tag.new{background:var(--rosa);color:#7a3c4a}
   .menu .note{text-align:center;color:var(--gris);font-size:14px;margin-top:46px}
   @keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
@@ -197,57 +250,53 @@
   .gallery{padding:0}
   .gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(160px,22vw,330px)}
   .gal .ph{border-radius:0}
+  .gal .wipe{clip-path:inset(12% 0 12% 0)}.gal .wipe.in{clip-path:inset(0)}
   .gal .w2{grid-column:span 2}.gal .h2{grid-row:span 2}
-  .gal-cta{background:var(--crema-2);display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,3vw,44px);gap:16px}
-  .gal-cta h2{font-size:clamp(26px,2.6vw,40px);color:var(--bosque)}
+  .gal-cta{background:var(--rosa-2);display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,3vw,44px);gap:14px;position:relative;overflow:hidden}
+  .gal-cta h2{font-size:clamp(26px,2.6vw,40px)}
 
   /* CITA */
-  .quote{text-align:center}
-  .quote .stars{font-size:15px}
-  .quote blockquote{font-family:Fraunces,serif;font-weight:300;font-style:italic;font-size:clamp(30px,4vw,54px);color:var(--bosque);max-width:880px;margin:24px auto 0;line-height:1.2}
+  .quote{text-align:center;background:var(--aqua-2);overflow:hidden}
+  .quote blockquote{font-family:Fraunces,serif;font-weight:300;font-style:italic;font-size:clamp(30px,4vw,54px);max-width:880px;margin:24px auto 0;line-height:1.2}
   .quote cite{display:block;margin-top:28px;font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
 
   /* VISITA */
-  .visit{background:var(--crema-2)}
   .visit .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,6vw,90px);align-items:stretch}
-  .visit h2{font-size:clamp(38px,4.6vw,64px);color:var(--bosque);margin:18px 0 10px}
+  .visit h2{font-size:clamp(38px,4.6vw,64px);margin:18px 0 10px}
   .info{margin-top:34px;display:grid;gap:30px}
   .info h4{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--verde);font-weight:600;margin-bottom:10px}
-  .info address{font-style:normal;font-size:17px;color:var(--tinta)}
-  .hours div{display:flex;justify-content:space-between;max-width:360px;padding:6px 0;color:#3b423c;font-size:15px;border-bottom:1px solid rgba(0,0,0,.05)}
-  .hours div.today{color:var(--bosque);font-weight:600}
-  .hours div.today span:first-child::after{content:" ·";color:var(--verde)}
+  .info address{font-style:normal;font-size:17px}
+  .hours div{display:flex;justify-content:space-between;max-width:360px;padding:6px 10px;margin:0 -10px;color:#3d4a40;font-size:15px;border-radius:8px}
+  .hours div.today{background:var(--menta);color:var(--bosque);font-weight:600}
   .order{display:flex;gap:10px;flex-wrap:wrap}
   .order .btn{min-height:44px;font-size:11px;padding:0 20px}
   .direct{font-size:13px;color:var(--gris);margin-top:12px}
-  .map{min-height:480px;position:relative;overflow:hidden;border-radius:2px}
-  .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.9) sepia(.15) contrast(.95)}
+  .map{min-height:480px;position:relative;overflow:hidden;border-radius:26px}
+  .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.6) sepia(.15) contrast(.95)}
 
-  footer{background:var(--bosque);color:#c9d0c4;padding:80px 0 40px;font-size:14px}
+  footer{background:var(--bosque);color:#c9d0c4;padding:80px 0 40px;font-size:14px;position:relative;overflow:hidden}
   footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
   footer img{height:64px;width:auto}
-  footer h4{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--salvia);font-weight:600;margin-bottom:14px}
+  footer h4{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--lima);font-weight:600;margin-bottom:14px}
   footer p{margin-bottom:6px}
   footer a:hover{color:var(--lima)}
   footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:60px;padding-top:24px;display:flex;justify-content:space-between;font-size:12px;opacity:.6;flex-wrap:wrap;gap:10px}
 
-  /* Barra fija en móvil: pedir siempre a mano */
   .mbar{display:none}
 
   @media (max-width:960px){
     .links a.l{display:none}
-    .hero{align-items:flex-start;padding:100px 0 60px}
-    .hero .wrap{grid-template-columns:1fr;gap:34px}
-    .stack{order:-1;height:auto;aspect-ratio:1/1.02}
-    .stack .a{width:82%;height:84%}
-    .stack .b{width:46%;height:44%;border-width:6px}
-    .stack .cap{display:none}
-    .hero h1{margin:18px 0 18px}
-    .facts{margin-top:36px}
-    .scroll-cue{display:none}
+    .hero{align-items:flex-start;padding:96px 0 56px}
+    .hero .wrap{grid-template-columns:1fr;gap:26px}
+    .stage{order:-1;height:auto;aspect-ratio:1/.92}
+    .stage .tag-hand{font-size:22px}
+    .hero h1{margin:16px 0 16px}
+    .facts{margin-top:34px}
     .story .grid,.visit .grid{grid-template-columns:1fr}
-    .cards{grid-template-columns:1fr;gap:46px}
-    .card:nth-child(2){margin-top:0}
+    .agrid,.promos .grid{grid-template-columns:1fr 1fr}
+    .wiki{grid-template-columns:1fr}
+    .gf{width:124px;height:124px;font-size:22px}
+    .rail{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
     .items{grid-template-columns:1fr}
     .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:44vw}
     .gal .h2{grid-row:span 1}
@@ -255,16 +304,20 @@
     footer .grid{grid-template-columns:1fr}
     .map{min-height:360px}
     body{padding-bottom:76px}
-    .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(30,53,40,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.08);transform:translateY(110%);transition:transform .45s var(--ease)}
+    .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(247,241,230,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linea);transform:translateY(110%);transition:transform .45s var(--ease)}
     .mbar.show{transform:none}
-    .mbar a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--crema);border:1px solid rgba(244,240,230,.25)}
-    .mbar a.main{background:var(--lima);border-color:var(--lima);color:var(--bosque)}
+    .mbar a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--bosque);border:1px solid rgba(31,51,39,.22)}
+    .mbar a.main{background:var(--bosque);border-color:var(--bosque);color:var(--nata)}
+  }
+  @media (max-width:620px){
+    .agrid,.promos .grid{grid-template-columns:1fr}
+    .rail{grid-auto-columns:82%}
   }
   @media (max-width:520px){
     nav .btn{display:none}
-    .hero h1{font-size:clamp(44px,13vw,60px)}
+    .hero h1{font-size:clamp(46px,13.5vw,62px)}
     .proof .wrap{justify-content:flex-start}
-    .head{margin-bottom:44px}
+    .head{margin-bottom:40px}
     .item h3{font-size:21px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -275,31 +328,42 @@
 </head>
 <body>
 
+<!-- Dibujitos de la marca (trazo a mano, como en sus historias) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 1.5c.5 5.6 4.4 9.5 10.5 10.5-6.1 1-10 4.9-10.5 10.5C11.5 16.9 7.6 13 1.5 12 7.6 11 11.5 7.1 12 1.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="sparkf" viewBox="0 0 24 24"><path d="M12 1.5c.5 5.6 4.4 9.5 10.5 10.5-6.1 1-10 4.9-10.5 10.5C11.5 16.9 7.6 13 1.5 12 7.6 11 11.5 7.1 12 1.5Z" fill="currentColor"/></symbol>
+  <symbol id="rays" viewBox="0 0 40 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 20 2 9"/><path d="M14 17 13 3"/><path d="M22 17 25 4"/><path d="M30 20 37 11"/></g></symbol>
+  <symbol id="heart" viewBox="0 0 24 22"><path d="M12 20s-8.5-5.2-9.6-10.6C1.6 5.5 4.3 2.4 7.4 2.6c2 .1 3.6 1.4 4.6 3.2 1-1.8 2.6-3.1 4.6-3.2 3.1-.2 5.8 2.9 5 6.8C20.5 14.8 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="curl" viewBox="0 0 60 50"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c18 0 30 8 30 20 0 8-8 10-11 5-3-6 6-11 14-9 7 2 12 9 13 20"/><path d="M44 36l6 6 4-8"/></g></symbol>
+  <symbol id="swoosh" viewBox="0 0 40 30"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 26C9 17 18 11 34 8"/><path d="M8 20c3-3 7-5 13-6"/></g></symbol>
+  </svg>
+
 <nav id="nav" aria-label="Principal">
   <div class="wrap">
     <a href="#top" class="brand" aria-label="RIKIKÍ — início">
-      <img class="light" src="img/logo-claro.webp" alt="RIKIKÍ · O prazer de comer" width="67" height="44">
-      <img class="dark" src="img/logo.webp" alt="" width="67" height="44" aria-hidden="true">
+      <img src="img/logo.webp" alt="RIKIKÍ · O prazer de comer" width="70" height="46">
     </a>
     <div class="links">
+      <a class="l" href="#arepas" data-i="n0">Arepas</a>
       <a class="l" href="#menu" data-i="n1">Menu</a>
       <a class="l" href="#historia" data-i="n2">A casa</a>
       <a class="l" href="#visita" data-i="n3">Visitar</a>
       <div class="lang" role="group" aria-label="Idioma"><button data-l="pt" class="on">PT</button><button data-l="es">ES</button><button data-l="en">EN</button></div>
-      <a href="#visita" class="btn btn-lima" data-i="n4">Pedir</a>
+      <a href="#visita" class="btn btn-dark" data-i="n4">Pedir</a>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
+  <span class="dots-bg" style="left:-30px;top:120px;width:220px;height:160px;color:var(--salvia)" aria-hidden="true"></span>
   <div class="wrap">
     <div>
       <span class="eyebrow rv" data-i="h_eye">Comida de rua venezuelana · Saldanha</span>
-      <h1 class="rv d1"><span data-i="h1">O prazer</span><br><em data-i="h1b">de comer.</em></h1>
-      <p class="lead rv d2" data-i="h_p">Arepas, empanadas e cachapas feitas na hora, com a receita de casa. Um cantinho da Venezuela no coração de Lisboa.</p>
+      <h1 class="rv d1"><span data-i="h1">O prazer</span><br><em><span data-i="h1b">de comer</span><span class="bang">!<span class="doo ink tw" style="width:22px;height:22px;right:-30px;top:-6px" aria-hidden="true"><svg><use href="#sparkf"/></svg></span></span></em></h1>
+      <p class="lead rv d2" data-i="h_p">Arepas, cachapas e empanadas feitas na hora, com a receita de casa. Um cantinho da Venezuela no coração de Lisboa.</p>
       <div class="actions rv d3">
-        <a href="#menu" class="btn btn-lima"><span data-i="h_b1">Ver o menu</span><span class="arrow">→</span></a>
-        <a href="#visita" class="btn btn-line" data-i="h_b2">Como chegar</a>
+        <a href="#arepas" class="btn btn-dark"><span data-i="h_b1">Ver as arepas</span><span class="arrow">→</span></a>
+        <a href="#visita" class="btn btn-ghost" data-i="h_b2">Como chegar</a>
       </div>
       <div class="facts rv d3">
         <div><b id="status">—</b><span id="status2"></span></div>
@@ -307,64 +371,141 @@
         <div><b data-i="h_mode">Comer · Levar · Entrega</b><span data-i="h_mode2">Pede ao balcão</span></div>
       </div>
     </div>
-    <div class="stack" aria-hidden="false">
-      <figure class="ph a wipe" data-par="-0.06" data-label="img/veneka.webp"><img src="img/veneka.webp" alt="Cachapa Veneka com queijo de mão, carne desfiada, banana frita e feijão preto" width="527" height="505" fetchpriority="high"></figure>
-      <figure class="ph b wipe d2" data-par="0.05" data-label="img/reina.webp"><img src="img/reina.webp" alt="Arepa Reina Pepiada com frango e abacate" width="360" height="410"></figure>
-      <span class="cap" data-i="h_cap">A Veneka · cachapa da casa</span>
+    <div class="stage">
+      <div class="blob" aria-hidden="true"></div>
+      <figure class="ph a wipe" data-par="-0.05" data-label="img/arepa-reina.webp"><img src="img/arepa-reina.webp" alt="Arepa Reina Pepiada com frango, abacate e maionese, sobre fundo azul-água" width="1000" height="760" fetchpriority="high"></figure>
+      <figure class="ph b wipe d2" data-par="0.05" data-label="img/cachapa-sifrina.webp"><img src="img/cachapa-sifrina.webp" alt="Cachapa Sifrina com queijo branco ralado" width="1000" height="715"></figure>
+      <span class="doo tw" style="width:34px;height:34px;left:14%;top:6%" aria-hidden="true"><svg><use href="#spark"/></svg></span>
+      <span class="doo tw s2" style="width:18px;height:18px;left:21%;top:16%" aria-hidden="true"><svg><use href="#sparkf"/></svg></span>
+      <span class="doo fl" style="width:54px;height:32px;right:2%;top:2%" aria-hidden="true"><svg><use href="#rays"/></svg></span>
+      <span class="doo pink tw s3" style="width:26px;height:24px;right:6%;top:78%" aria-hidden="true"><svg><use href="#heart"/></svg></span>
+      <span class="doo ink fl" style="width:64px;height:52px;left:40%;bottom:-2%" aria-hidden="true"><svg><use href="#curl"/></svg></span>
+      <span class="tag-hand hand rv d3" style="bottom:0;right:6%"><span data-i="h_cap">a Reina Pepiada</span><small data-i="h_cap2">a arepa mais pedida</small></span>
     </div>
   </div>
-  <span class="scroll-cue" aria-hidden="true"></span>
 </header>
 
 <div class="proof">
   <div class="wrap">
     <div class="stat"><span class="num">4,9</span><span class="lbl"><span class="stars" aria-hidden="true">★★★★★</span><br><span data-i="p1">260 opiniões no Google</span></span></div>
     <div class="stat"><span class="num">100%</span><span class="lbl" data-i="p2">Massa de milho, naturalmente sem glúten</span></div>
-    <div class="stat"><span class="num" data-i="p3n">Na hora</span><span class="lbl" data-i="p3">Tudo preparado no momento, ao balcão</span></div>
+    <div class="stat"><span class="num">15′</span><span class="lbl" data-i="p3">A tua arepa pronta em cerca de 15 minutos</span></div>
   </div>
 </div>
 
-<section class="story" id="historia">
+<section class="arepas" id="arepas">
+  <span class="doo ink tw" style="width:26px;height:26px;right:8%;top:70px" aria-hidden="true"><svg><use href="#spark"/></svg></span>
+  <span class="doo lilac tw s2" style="width:16px;height:16px;right:11%;top:110px" aria-hidden="true"><svg><use href="#sparkf"/></svg></span>
+  <div class="wrap">
+    <div class="head">
+      <div class="rv"><span class="eyebrow" data-i="a_eye">Só arepas</span><h2><span data-i="a_t">Escolhe a tua</span> <em data-i="a_tb">arepa.</em></h2></div>
+      <p class="rv d1" data-i="a_p">Massa de milho grelhada na chapa, estaladiça por fora e macia por dentro, recheada até cima. Estas são as da casa.</p>
+    </div>
+    <div class="agrid">
+      <article class="acard rv" style="--c:var(--aqua-2)">
+        <figure class="ph"><img src="img/arepa-reina.webp" alt="Arepa Reina Pepiada" loading="lazy" width="1000" height="760"></figure>
+        <div class="body"><span class="n hand">01</span><h3>Reina Pepiada <span class="chip" data-i="chip_fav">A favorita</span></h3><p data-i="a1">Frango desfiado à moda venezuelana com abacate e maionese.</p></div>
+      </article>
+      <article class="acard rv d1" style="--c:var(--lila-2)">
+        <figure class="ph"><img src="img/arepa-pabellon.webp" alt="Arepa de Pabellón" loading="lazy" width="720" height="474"></figure>
+        <div class="body"><span class="n hand">02</span><h3>Pabellón</h3><p data-i="a2">A combinação mais icónica: carne desfiada lenta, feijão preto, queijo fresco e banana frita.</p></div>
+      </article>
+      <article class="acard rv d2" style="--c:var(--melo-2)">
+        <figure class="ph"><img src="img/arepa-pelua.webp" alt="Arepa Pelúa" loading="lazy" width="720" height="518"></figure>
+        <div class="body"><span class="n hand">03</span><h3>Pelúa</h3><p data-i="a3">Carne desfiada cozinhada devagar com queijo cheddar derretido.</p></div>
+      </article>
+      <article class="acard rv" style="--c:var(--rosa-2)">
+        <figure class="ph"><img src="img/arepa-catira.webp" alt="Arepa Catira" loading="lazy" width="720" height="538"></figure>
+        <div class="body"><span class="n hand">04</span><h3>Catira</h3><p data-i="a4">Frango desfiado à venezuelana com queijo cheddar.</p></div>
+      </article>
+      <article class="acard rv d1" style="--c:var(--pista)">
+        <figure class="ph"><img src="img/arepa-boom.webp" alt="Arepa Boom com carne, porco frito, abacate e guasacaca" loading="lazy" width="1000" height="812"></figure>
+        <div class="body"><span class="n hand">05</span><h3>Boom! <span class="chip" style="background:var(--rosa);color:#7a3c4a" data-i="chip_new">Nova</span></h3><p data-i="a5">Carne desfiada, porco frito, abacate, banana-pão frita e guasacaca. É mesmo uma bomba.</p></div>
+      </article>
+      <article class="acard rv d2" style="--c:var(--menta)">
+        <figure class="ph"><img src="img/arepa-simples.webp" alt="Arepa acabada de sair da chapa" loading="lazy" width="1000" height="850"></figure>
+        <div class="body"><span class="n hand">06</span><h3 data-i="a6t">Acabada de sair</h3><p data-i="a6">Dourada na chapa e aberta na hora: escolhe o recheio, da Reina à 3 de Enero.</p></div>
+      </article>
+    </div>
+
+    <div class="wiki rv">
+      <span class="doo tw" style="width:30px;height:30px;right:30px;top:26px" aria-hidden="true"><svg><use href="#spark"/></svg></span>
+      <span class="doo tw s3" style="width:14px;height:14px;right:66px;top:58px" aria-hidden="true"><svg><use href="#sparkf"/></svg></span>
+      <div>
+        <h3>Wiki-<em>arepa</em></h3>
+        <p class="hand" data-i="w_hand">o que é, afinal, uma arepa?</p>
+      </div>
+      <ul>
+        <li data-i="w1">Feita de farinha de milho pré-cozida</li>
+        <li data-i="w2">Grelhada na chapa ou frita</li>
+        <li data-i="w3">Estaladiça por fora, macia por dentro</li>
+        <li data-i="w4">Recheada com sabores incríveis</li>
+        <li data-i="w5">Pronta em cerca de 15 minutos</li>
+      </ul>
+      <div class="gf" aria-label="Sem glúten"><span data-i="gf1">Sem</span><span data-i="gf2">glúten</span><small>gluten free</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="cachapas">
+  <span class="doo pink tw" style="width:24px;height:22px;left:6%;top:80px" aria-hidden="true"><svg><use href="#heart"/></svg></span>
+  <div class="wrap">
+    <div class="head">
+      <div class="rv"><span class="eyebrow" data-i="c_eye">Cachapas</span><h2><span data-i="c_t">Milho doce,</span> <em data-i="c_tb">queijo a derreter.</em></h2></div>
+      <p class="rv d1" data-i="c_p">A panqueca de milho tenro da Venezuela, dourada na chapa e dobrada sobre o recheio.</p>
+    </div>
+    <div class="rail rv" tabindex="0" aria-label="Cachapas">
+      <article class="ccard"><figure class="ph"><img src="img/cachapa-sifrina.webp" alt="Cachapa Sifrina" loading="lazy" width="1000" height="715"></figure><h3>Sifrina</h3><p data-i="c1">Só queijo. Só perfeição.</p></article>
+      <article class="ccard"><figure class="ph"><img src="img/cachapa-junkito.webp" alt="Cachapa Junkito" loading="lazy" width="720" height="537"></figure><h3>Junkito</h3><p data-i="c2">Queijo fresco e torresmo estaladiço. Sem complicações.</p></article>
+      <article class="ccard"><figure class="ph"><img src="img/veneka.webp" alt="Cachapa Veneka" loading="lazy" width="527" height="505"></figure><h3>Veneka</h3><p data-i="c3">Feijão preto, carne desfiada, queijo e banana frita. A Venezuela em modo cachapa.</p></article>
+      <article class="ccard"><figure class="ph"><img src="img/cachapa-nata.webp" alt="Cachapa com nata por cima" loading="lazy" width="1000" height="600"></figure><h3>Machado</h3><p data-i="c4">Carne desfiada, banana frita e queijo, com nata por cima.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="promos">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv"><span class="eyebrow" data-i="o_eye">Para aproveitar</span><h2><span data-i="o_t">Menus da</span> <em data-i="o_tb">casa.</em></h2></div>
+      <p class="rv d1"><span class="todo" data-i="todo_promo">Preços tirados do Instagram; confirmar se continuam em vigor</span></p>
+    </div>
+    <div class="grid">
+      <article class="promo rv" style="--c:var(--aqua-2)">
+        <figure class="ph"><img src="img/combo.webp" alt="Arepa para levar com tequeños" loading="lazy" width="1100" height="550"></figure>
+        <div class="body"><span class="price">€13,50</span><h3>Riki Take</h3><p data-i="o1">A tua arepa favorita + 2 tequeños + 1 bebida.</p><span class="when" data-i="o1w">Só take-away</span></div>
+      </article>
+      <article class="promo rv d1" style="--c:var(--melo-2)">
+        <figure class="ph"><img src="img/pabellon-prato.webp" alt="Pabellón venezolano com ovo estrelado e banana frita" loading="lazy" width="1100" height="1100" style="object-position:50% 60%"></figure>
+        <div class="body"><span class="price">€15</span><h3>Pabellón Venezolano</h3><p data-i="o2">Prato de almoço com arroz, carne desfiada, feijão preto, banana frita e ovo + bebida nacional.</p><span class="when" data-i="o2w">Menu de almoço</span></div>
+      </article>
+      <article class="promo rv d2" style="--c:var(--lila-2)">
+        <figure class="ph"><img src="img/cachapa-sifrina.webp" alt="Mini sifrina" loading="lazy" width="1000" height="715"></figure>
+        <div class="body"><span class="price">€7</span><h3>Mini Sifrina</h3><p data-i="o3">A cachapa de queijo em versão lanche.</p><span class="when" data-i="o3w">Ter – Sex · 15h às 17h</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="historia" style="background:var(--nata)">
   <div class="wrap grid">
     <div class="pics">
-      <figure class="ph p1 wipe" data-par="-0.04" data-label="img/local.webp — interior do local"><img src="img/candela.webp" alt="Pequeno-almoço criollo com arepitas, carne desfiada, feijão preto, queijo e abacate" loading="lazy" width="512" height="570"></figure>
-      <figure class="ph p2 wipe d2" data-par="0.05" data-label="img/pabellon.webp"><img src="img/pabellon.webp" alt="Arepa de pabellón com carne desfiada, feijão preto e banana" loading="lazy" width="360" height="243"></figure>
+      <figure class="ph p1 wipe" data-par="-0.04" data-label="img/local.webp — interior"><img src="img/entradas.webp" alt="Tábua de entradas com tequeños, bolinhas de queijo e patacón" loading="lazy" width="1100" height="1100"></figure>
+      <figure class="ph p2 wipe d2" data-par="0.05" data-label="img/orquidea.webp"><img src="img/orquidea.webp" alt="Copo RIKIKÍ com uma orquídea, a flor da Venezuela" loading="lazy" width="640" height="943"></figure>
+      <span class="doo ink tw" style="width:28px;height:28px;left:-8px;top:-10px" aria-hidden="true"><svg><use href="#spark"/></svg></span>
+      <span class="doo pink fl" style="width:46px;height:28px;right:42%;bottom:6%" aria-hidden="true"><svg><use href="#swoosh"/></svg></span>
     </div>
     <div>
       <span class="eyebrow rv" data-i="i_eye">A casa</span>
       <h2 class="rv d1"><span data-i="i_t">Um cantinho da Venezuela</span> <em data-i="i_tb">em Saldanha.</em></h2>
       <p class="rv d2" data-i="i_p1">No RIKIKÍ cozinhamos como em casa: massa de milho feita no dia, carne desfiada a fogo lento, queijo de mão e banana-pão frita. Comida de rua venezuelana, sem pressa e com muito sabor.</p>
-      <p class="rv d2" data-i="i_p2">O espaço é pequeno e acolhedor. Pede ao balcão, senta-te se houver mesa ou leva para casa. Quem tem saudades da terra encontra aqui o sabor de sempre; quem nunca provou, sai fã.</p>
+      <p class="rv d2" data-i="i_p2">O espaço é pequeno e acolhedor, com orquídeas — a flor nacional da Venezuela — e boa música. Pede ao balcão, senta-te ou leva para casa. Quem tem saudades da terra encontra aqui o sabor de sempre; quem nunca provou, sai fã.</p>
       <p class="rv d3"><span class="todo" data-i="todo_story">Confirmar com o cliente: quem são, desde quando, de onde vêm</span></p>
-      <p class="sign rv d3">— RIKIKÍ</p>
+      <p class="sign hand rv d3">— RIKIKÍ ♡</p>
     </div>
   </div>
 </section>
 
-<section class="classics">
-  <div class="wrap">
-    <div class="head">
-      <div class="rv"><span class="eyebrow" data-i="s_eye">Os clássicos</span><h2 data-i="s_t">Para começar bem</h2></div>
-      <p class="rv d1" data-i="s_p">Três pratos que explicam a Venezuela melhor do que qualquer guia.</p>
-    </div>
-    <div class="cards">
-      <article class="card">
-        <figure class="ph wipe" data-label="img/reina.webp"><img src="img/reina.webp" alt="Arepa Reina Pepiada" loading="lazy" width="360" height="410"></figure>
-        <span class="num rv">01</span><h3 class="rv">Reina Pepiada</h3><p class="rv" data-i="s1">A arepa mais famosa: frango desfiado, abacate e maionese, tudo fresco e cremoso.</p>
-      </article>
-      <article class="card">
-        <figure class="ph wipe d1" data-label="img/veneka.webp"><img src="img/veneka.webp" alt="Cachapa Veneka" loading="lazy" width="527" height="505"></figure>
-        <span class="num rv">02</span><h3 class="rv">Veneka</h3><p class="rv" data-i="s2">A cachapa mais completa de Lisboa: milho doce com queijo de mão, carne desfiada, banana frita e feijão preto.</p>
-      </article>
-      <article class="card">
-        <figure class="ph wipe d2" data-label="img/sifrisifri.webp"><img src="img/sifrisifri.webp" alt="Prato criollo com arepitas fritas, perico, queijo ralado e chouriço" loading="lazy" width="512" height="570"></figure>
-        <span class="num rv">03</span><h3 class="rv" data-i="s3t">Prato criollo</h3><p class="rv" data-i="s3">Arepitas fritas, perico, queijo ralado e nata. O pequeno-almoço de domingo na Venezuela, servido a qualquer hora.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="menu" id="menu">
+<section class="menu" id="menu" style="background:var(--nata-2)">
   <div class="wrap">
     <div class="top rv">
       <span class="eyebrow" data-i="m_eye">Menu</span>
@@ -372,17 +513,18 @@
     </div>
     <div class="tabs rv" id="tabs" role="tablist"></div>
     <div class="items" id="items"></div>
-    <p class="note"><span class="todo" data-i="todo_menu">Pratos confirmados pelo Instagram; preços e descrições finais por confirmar com o cliente</span></p>
+    <p class="note"><span class="todo" data-i="todo_menu">Pratos confirmados no destaque "menu" do Instagram; preços por confirmar com o cliente</span></p>
   </div>
 </section>
 
 <section class="gallery" aria-label="Galeria">
   <div class="gal">
-    <figure class="ph w2 h2 wipe" data-label="img/sifrisifri.webp"><img src="img/sifrisifri.webp" alt="Prato criollo com arepitas, perico, queijo e chouriço" loading="lazy" width="512" height="570"></figure>
-    <figure class="ph wipe d1" data-label="img/pabellon.webp"><img src="img/pabellon.webp" alt="Arepa de pabellón" loading="lazy" width="360" height="243"></figure>
-    <figure class="ph wipe d2" data-label="img/candela.webp"><img src="img/candela.webp" alt="Prato com arepitas, abacate e feijão preto" loading="lazy" width="512" height="570"></figure>
-    <figure class="ph wipe d1 m2" data-label="img/pepito.webp"><img src="img/pepito.webp" alt="Pepito com bacon e queijo" loading="lazy" width="360" height="170"></figure>
+    <figure class="ph w2 h2 wipe" data-label="img/empanadas.webp"><img src="img/empanadas.webp" alt="Empanadas douradas de massa de milho" loading="lazy" width="1100" height="1128"></figure>
+    <figure class="ph wipe d1" data-label="img/chicha.webp"><img src="img/chicha.webp" alt="Chicha venezuelana com canela" loading="lazy" width="695" height="981"></figure>
+    <figure class="ph wipe d2" data-label="img/arepa-catira.webp"><img src="img/arepa-catira.webp" alt="Arepa Catira" loading="lazy" width="720" height="538"></figure>
+    <figure class="ph wipe d1 m2" data-label="img/choriteke.webp"><img src="img/choriteke.webp" alt="Choriteke, especial de sábado" loading="lazy" width="898" height="720"></figure>
     <div class="gal-cta rv d2">
+      <span class="doo pink tw" style="width:24px;height:24px;right:22px;top:20px" aria-hidden="true"><svg><use href="#spark"/></svg></span>
       <span class="eyebrow">Instagram</span>
       <h2>@orikiki.lx</h2>
       <a class="btn btn-ghost" href="https://www.instagram.com/orikiki.lx" target="_blank" rel="noopener"><span data-i="g_b">Seguir</span><span class="arrow">→</span></a>
@@ -391,6 +533,9 @@
 </section>
 
 <section class="quote">
+  <span class="doo tw" style="width:40px;height:40px;left:12%;top:70px" aria-hidden="true"><svg><use href="#spark"/></svg></span>
+  <span class="doo tw s2" style="width:18px;height:18px;left:16%;top:120px" aria-hidden="true"><svg><use href="#sparkf"/></svg></span>
+  <span class="doo fl" style="width:60px;height:36px;right:12%;bottom:70px;transform:scaleX(-1)" aria-hidden="true"><svg><use href="#rays"/></svg></span>
   <div class="wrap rv">
     <span class="stars" aria-label="5 estrelas">★★★★★</span>
     <blockquote data-i="q">“Comida feita com amor e boa gente.”</blockquote>
@@ -398,11 +543,11 @@
   </div>
 </section>
 
-<section class="visit" id="visita">
+<section class="visit" id="visita" style="background:var(--menta-2)">
   <div class="wrap grid">
     <div>
       <span class="eyebrow rv" data-i="v_eye">Visitar</span>
-      <h2 class="rv d1" data-i="v_t">Esperamos por ti</h2>
+      <h2 class="rv d1" data-i="v_t">Esperamos por ti!</h2>
       <div class="info">
         <div class="rv d1"><h4 data-i="v_where">Morada</h4>
           <address>Av. Praia da Vitória 47<br>1000-139 Lisboa · Saldanha</address>
@@ -425,6 +570,7 @@
 </section>
 
 <footer>
+  <span class="doo tw" style="width:26px;height:26px;right:8%;top:50px;color:var(--lima)" aria-hidden="true"><svg><use href="#spark"/></svg></span>
   <div class="wrap">
     <div class="grid">
       <div><img src="img/logo-claro.webp" alt="RIKIKÍ · O prazer de comer · Venezuelan street food" width="98" height="64" loading="lazy"><p style="margin-top:18px;max-width:300px" data-i="f1">Comida de rua venezuelana em Lisboa.</p></div>
@@ -443,86 +589,123 @@
 
 <script>
 const T={
-pt:{n1:"Menu",n2:"A casa",n3:"Visitar",n4:"Pedir",h_eye:"Comida de rua venezuelana · Saldanha",h1:"O prazer",h1b:"de comer.",
- h_p:"Arepas, empanadas e cachapas feitas na hora, com a receita de casa. Um cantinho da Venezuela no coração de Lisboa.",h_b1:"Ver o menu",h_b2:"Como chegar",
- h_mode:"Comer · Levar · Entrega",h_mode2:"Pede ao balcão",h_cap:"A Veneka · cachapa da casa",
- p1:"260 opiniões no Google",p2:"Massa de milho, naturalmente sem glúten",p3n:"Na hora",p3:"Tudo preparado no momento, ao balcão",
+pt:{n0:"Arepas",n1:"Menu",n2:"A casa",n3:"Visitar",n4:"Pedir",h_eye:"Comida de rua venezuelana · Saldanha",h1:"O prazer",h1b:"de comer",
+ h_p:"Arepas, cachapas e empanadas feitas na hora, com a receita de casa. Um cantinho da Venezuela no coração de Lisboa.",h_b1:"Ver as arepas",h_b2:"Como chegar",
+ h_mode:"Comer · Levar · Entrega",h_mode2:"Pede ao balcão",h_cap:"a Reina Pepiada",h_cap2:"a arepa mais pedida",
+ p1:"260 opiniões no Google",p2:"Massa de milho, naturalmente sem glúten",p3:"A tua arepa pronta em cerca de 15 minutos",
+ a_eye:"Só arepas",a_t:"Escolhe a tua",a_tb:"arepa.",a_p:"Massa de milho grelhada na chapa, estaladiça por fora e macia por dentro, recheada até cima. Estas são as da casa.",
+ chip_fav:"A favorita",chip_new:"Nova",
+ a1:"Frango desfiado à moda venezuelana com abacate e maionese.",
+ a2:"A combinação mais icónica: carne desfiada lenta, feijão preto, queijo fresco e banana frita.",
+ a3:"Carne desfiada cozinhada devagar com queijo cheddar derretido.",
+ a4:"Frango desfiado à venezuelana com queijo cheddar.",
+ a5:"Carne desfiada, porco frito, abacate, banana-pão frita e guasacaca. É mesmo uma bomba.",
+ a6t:"Acabada de sair",a6:"Dourada na chapa e aberta na hora: escolhe o recheio, da Reina à 3 de Enero.",
+ w_hand:"o que é, afinal, uma arepa?",w1:"Feita de farinha de milho pré-cozida",w2:"Grelhada na chapa ou frita",w3:"Estaladiça por fora, macia por dentro",w4:"Recheada com sabores incríveis",w5:"Pronta em cerca de 15 minutos",gf1:"Sem",gf2:"glúten",
+ c_eye:"Cachapas",c_t:"Milho doce,",c_tb:"queijo a derreter.",c_p:"A panqueca de milho tenro da Venezuela, dourada na chapa e dobrada sobre o recheio.",
+ c1:"Só queijo. Só perfeição.",c2:"Queijo fresco e torresmo estaladiço. Sem complicações.",c3:"Feijão preto, carne desfiada, queijo e banana frita. A Venezuela em modo cachapa.",c4:"Carne desfiada, banana frita e queijo, com nata por cima.",
+ o_eye:"Para aproveitar",o_t:"Menus da",o_tb:"casa.",todo_promo:"Preços tirados do Instagram; confirmar se continuam em vigor",
+ o1:"A tua arepa favorita + 2 tequeños + 1 bebida.",o1w:"Só take-away",o2:"Prato de almoço com arroz, carne desfiada, feijão preto, banana frita e ovo + bebida nacional.",o2w:"Menu de almoço",o3:"A cachapa de queijo em versão lanche.",o3w:"Ter – Sex · 15h às 17h",
  i_eye:"A casa",i_t:"Um cantinho da Venezuela",i_tb:"em Saldanha.",
  i_p1:"No RIKIKÍ cozinhamos como em casa: massa de milho feita no dia, carne desfiada a fogo lento, queijo de mão e banana-pão frita. Comida de rua venezuelana, sem pressa e com muito sabor.",
- i_p2:"O espaço é pequeno e acolhedor. Pede ao balcão, senta-te se houver mesa ou leva para casa. Quem tem saudades da terra encontra aqui o sabor de sempre; quem nunca provou, sai fã.",
+ i_p2:"O espaço é pequeno e acolhedor, com orquídeas — a flor nacional da Venezuela — e boa música. Pede ao balcão, senta-te ou leva para casa. Quem tem saudades da terra encontra aqui o sabor de sempre; quem nunca provou, sai fã.",
  todo_story:"Confirmar com o cliente: quem são, desde quando, de onde vêm",
- s_eye:"Os clássicos",s_t:"Para começar bem",s_p:"Três pratos que explicam a Venezuela melhor do que qualquer guia.",
- s1:"A arepa mais famosa: frango desfiado, abacate e maionese, tudo fresco e cremoso.",
- s2:"A cachapa mais completa de Lisboa: milho doce com queijo de mão, carne desfiada, banana frita e feijão preto.",
- s3t:"Prato criollo",s3:"Arepitas fritas, perico, queijo ralado e nata. O pequeno-almoço de domingo na Venezuela, servido a qualquer hora.",
- m_eye:"Menu",m_t:"Feito na hora, ao balcão",todo_menu:"Pratos confirmados pelo Instagram; preços e descrições finais por confirmar com o cliente",
+ m_eye:"Menu",m_t:"Feito na hora, ao balcão",todo_menu:"Pratos confirmados no destaque \"menu\" do Instagram; preços por confirmar com o cliente",
  g_b:"Seguir",q:"“Comida feita com amor e boa gente.”",q_c:"Jonathan F. · Opinião no Google",
- v_eye:"Visitar",v_t:"Esperamos por ti",v_where:"Morada",v_dir:"Direções",v_hours:"Horário",v_order:"Pedidos",v_call:"Ligar",
+ v_eye:"Visitar",v_t:"Esperamos por ti!",v_where:"Morada",v_dir:"Direções",v_hours:"Horário",v_order:"Pedidos",v_call:"Ligar",
  v_direct:"Pedido para levar? Liga-nos e passa a buscar, sem taxas das apps.",todo_links:"Confirmar WhatsApp e links das apps",
  f1:"Comida de rua venezuelana em Lisboa.",f_h1:"Ter – Sex · 12:00 – 19:30",f_h2:"Sáb · 12:00 – 15:30",f_h3:"Dom e Seg · Encerrado",f_b:"Feito com milho, queijo e saudade.",
  mb1:"Ligar",mb2:"Chegar",mb3:"Pedir agora",
  open:"Aberto agora",until:"até às ",closed:"Fechado agora",opens:"Abre ",at:" às ",today:"hoje",
  days:["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"],closedDay:"Encerrado",
- tabs:{arepas:"Arepas",cachapas:"Cachapas & pepitos",picar:"Para petiscar",beber:"Bebidas & doces"}},
-es:{n1:"Carta",n2:"La casa",n3:"Visítanos",n4:"Pedir",h_eye:"Comida callejera venezolana · Saldanha",h1:"El placer",h1b:"de comer.",
- h_p:"Arepas, empanadas y cachapas hechas al momento, con la receta de casa. Un rinconcito de Venezuela en el corazón de Lisboa.",h_b1:"Ver la carta",h_b2:"Cómo llegar",
- h_mode:"Comer · Llevar · Delivery",h_mode2:"Pide en la barra",h_cap:"La Veneka · cachapa de la casa",
- p1:"260 opiniones en Google",p2:"Masa de maíz, sin gluten de forma natural",p3n:"Al momento",p3:"Todo se prepara al momento, en la barra",
+ tabs:{arepas:"Arepas",cachapas:"Cachapas",picar:"Para petiscar",beber:"Sumos & bebidas"}},
+es:{n0:"Arepas",n1:"Carta",n2:"La casa",n3:"Visítanos",n4:"Pedir",h_eye:"Comida callejera venezolana · Saldanha",h1:"El placer",h1b:"de comer",
+ h_p:"Arepas, cachapas y empanadas hechas al momento, con la receta de casa. Un rinconcito de Venezuela en el corazón de Lisboa.",h_b1:"Ver las arepas",h_b2:"Cómo llegar",
+ h_mode:"Comer · Llevar · Delivery",h_mode2:"Pide en la barra",h_cap:"la Reina Pepiada",h_cap2:"la arepa más pedida",
+ p1:"260 opiniones en Google",p2:"Masa de maíz, sin gluten de forma natural",p3:"Tu arepa lista en unos 15 minutos",
+ a_eye:"Solo arepas",a_t:"Escoge tu",a_tb:"arepa.",a_p:"Masa de maíz a la plancha, crujiente por fuera y suave por dentro, rellena hasta arriba. Estas son las de la casa.",
+ chip_fav:"La favorita",chip_new:"Nueva",
+ a1:"Pollo mechado a la venezolana con aguacate y mayonesa.",
+ a2:"La combinación más icónica: carne mechada, caraotas negras, queso fresco y tajadas.",
+ a3:"Carne mechada cocida a fuego lento con queso cheddar fundido.",
+ a4:"Pollo mechado a la venezolana con queso cheddar.",
+ a5:"Carne mechada, cochino frito, aguacate, tajadas y guasacaca. Una bomba de verdad.",
+ a6t:"Recién hecha",a6:"Dorada en la plancha y abierta al momento: escoge el relleno, de la Reina a la 3 de Enero.",
+ w_hand:"¿qué es, al final, una arepa?",w1:"Hecha de harina de maíz precocida",w2:"A la plancha o frita",w3:"Crujiente por fuera, suave por dentro",w4:"Rellena con sabores increíbles",w5:"Lista en unos 15 minutos",gf1:"Sin",gf2:"gluten",
+ c_eye:"Cachapas",c_t:"Maíz tierno,",c_tb:"queso derritiéndose.",c_p:"La panqueca de maíz tierno de Venezuela, dorada en la plancha y doblada sobre el relleno.",
+ c1:"Solo queso. Pura perfección.",c2:"Queso fresco y chicharrón crujiente. Sin complicaciones.",c3:"Caraotas, carne mechada, queso y tajadas. Venezuela en modo cachapa.",c4:"Carne mechada, tajadas y queso, con nata por encima.",
+ o_eye:"Para aprovechar",o_t:"Combos de la",o_tb:"casa.",todo_promo:"Precios sacados del Instagram; confirmar si siguen vigentes",
+ o1:"Tu arepa favorita + 2 tequeños + 1 bebida.",o1w:"Solo para llevar",o2:"Plato de almuerzo con arroz, carne mechada, caraotas, tajadas y huevo + bebida nacional.",o2w:"Menú de almuerzo",o3:"La cachapa de queso en versión merienda.",o3w:"Mar – Vie · 15h a 17h",
  i_eye:"La casa",i_t:"Un rinconcito de Venezuela",i_tb:"en Saldanha.",
  i_p1:"En RIKIKÍ cocinamos como en casa: masa de maíz hecha en el día, carne mechada a fuego lento, queso de mano y tajadas. Comida callejera venezolana, sin prisa y con mucho sabor.",
- i_p2:"El local es pequeño y acogedor. Pides en la barra, te sientas si hay mesa o te lo llevas. Quien extraña su tierra encuentra aquí el sabor de siempre; quien nunca lo ha probado, se vuelve fan.",
+ i_p2:"El local es pequeño y acogedor, con orquídeas —la flor nacional de Venezuela— y buena música. Pides en la barra, te sientas o te lo llevas. Quien extraña su tierra encuentra aquí el sabor de siempre; quien nunca lo ha probado, se vuelve fan.",
  todo_story:"Confirmar con el cliente: quiénes son, desde cuándo, de dónde vienen",
- s_eye:"Los clásicos",s_t:"Para empezar bien",s_p:"Tres platos que explican Venezuela mejor que cualquier guía.",
- s1:"La arepa más famosa: pollo mechado, aguacate y mayonesa, fresca y cremosa.",
- s2:"La cachapa más completa de Lisboa: maíz tierno con queso de mano, carne mechada, tajadas y caraotas.",
- s3t:"Plato criollo",s3:"Arepitas fritas, perico, queso rallado y nata. El desayuno de domingo en Venezuela, a cualquier hora.",
- m_eye:"Carta",m_t:"Hecho al momento, en la barra",todo_menu:"Platos confirmados por Instagram; precios y descripciones finales por confirmar con el cliente",
+ m_eye:"Carta",m_t:"Hecho al momento, en la barra",todo_menu:"Platos confirmados en la destacada \"menu\" de Instagram; precios por confirmar con el cliente",
  g_b:"Seguir",q:"“Comida hecha con amor y buena gente.”",q_c:"Jonathan F. · Opinión en Google",
- v_eye:"Visítanos",v_t:"Te esperamos",v_where:"Dirección",v_dir:"Cómo llegar",v_hours:"Horario",v_order:"Pedidos",v_call:"Llamar",
+ v_eye:"Visítanos",v_t:"¡Te esperamos!",v_where:"Dirección",v_dir:"Cómo llegar",v_hours:"Horario",v_order:"Pedidos",v_call:"Llamar",
  v_direct:"¿Para llevar? Llámanos y pásate a buscarlo, sin comisiones de las apps.",todo_links:"Confirmar WhatsApp y enlaces de las apps",
  f1:"Comida callejera venezolana en Lisboa.",f_h1:"Mar – Vie · 12:00 – 19:30",f_h2:"Sáb · 12:00 – 15:30",f_h3:"Dom y Lun · Cerrado",f_b:"Hecho con maíz, queso y nostalgia.",
  mb1:"Llamar",mb2:"Llegar",mb3:"Pedir ahora",
  open:"Abierto ahora",until:"hasta las ",closed:"Cerrado ahora",opens:"Abre ",at:" a las ",today:"hoy",
  days:["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],closedDay:"Cerrado",
- tabs:{arepas:"Arepas",cachapas:"Cachapas y pepitos",picar:"Para picar",beber:"Bebidas y dulces"}},
-en:{n1:"Menu",n2:"Our place",n3:"Visit",n4:"Order",h_eye:"Venezuelan street food · Saldanha",h1:"The pleasure",h1b:"of eating.",
- h_p:"Arepas, empanadas and cachapas made to order, from family recipes. A little corner of Venezuela in the heart of Lisbon.",h_b1:"See the menu",h_b2:"Get directions",
- h_mode:"Eat in · Pickup · Delivery",h_mode2:"Order at the counter",h_cap:"The Veneka · house cachapa",
- p1:"260 Google reviews",p2:"Corn dough, naturally gluten-free",p3n:"Fresh",p3:"Everything made to order at the counter",
+ tabs:{arepas:"Arepas",cachapas:"Cachapas",picar:"Para picar",beber:"Jugos y bebidas"}},
+en:{n0:"Arepas",n1:"Menu",n2:"Our place",n3:"Visit",n4:"Order",h_eye:"Venezuelan street food · Saldanha",h1:"The pleasure",h1b:"of eating",
+ h_p:"Arepas, cachapas and empanadas made to order, from family recipes. A little corner of Venezuela in the heart of Lisbon.",h_b1:"See the arepas",h_b2:"Get directions",
+ h_mode:"Eat in · Pickup · Delivery",h_mode2:"Order at the counter",h_cap:"the Reina Pepiada",h_cap2:"our most-ordered arepa",
+ p1:"260 Google reviews",p2:"Corn dough, naturally gluten-free",p3:"Your arepa ready in about 15 minutes",
+ a_eye:"Just arepas",a_t:"Pick your",a_tb:"arepa.",a_p:"Corn dough grilled on the plancha, crispy outside and soft inside, filled to the top. These are the house favourites.",
+ chip_fav:"Favourite",chip_new:"New",
+ a1:"Venezuelan-style shredded chicken with avocado and mayo.",
+ a2:"Venezuela's most iconic combination: slow-cooked shredded beef, black beans, fresh cheese and sweet fried plantain.",
+ a3:"Slow-cooked shredded beef with melted cheddar.",
+ a4:"Venezuelan-style shredded chicken with cheddar cheese.",
+ a5:"Shredded beef, fried pork, avocado, fried plantain and guasacaca. A real bomb.",
+ a6t:"Fresh off the grill",a6:"Golden from the plancha and split to order: pick your filling, from Reina to 3 de Enero.",
+ w_hand:"so what exactly is an arepa?",w1:"Made from pre-cooked corn flour",w2:"Freshly grilled or fried",w3:"Crispy outside, soft inside",w4:"Filled with all kinds of delicious flavours",w5:"Ready in about 15 minutes",gf1:"Gluten",gf2:"free",
+ c_eye:"Cachapas",c_t:"Sweet corn,",c_tb:"melting cheese.",c_p:"Venezuela's young-corn pancake, golden from the plancha and folded over the filling.",
+ c1:"Just cheese. Just perfect.",c2:"Fresh cheese and crispy pork crackling. No fuss.",c3:"Black beans, shredded beef, cheese and fried plantain. Venezuela, cachapa-style.",c4:"Shredded beef, fried plantain and cheese, topped with cream.",
+ o_eye:"Good deals",o_t:"House",o_tb:"combos.",todo_promo:"Prices taken from Instagram; confirm they are still current",
+ o1:"Your favourite arepa + 2 tequeños + 1 drink.",o1w:"Take-away only",o2:"Lunch plate with rice, shredded beef, black beans, fried plantain and egg + a Venezuelan drink.",o2w:"Lunch menu",o3:"The cheese cachapa, snack-size.",o3w:"Tue – Fri · 3pm to 5pm",
  i_eye:"Our place",i_t:"A little corner of Venezuela",i_tb:"in Saldanha.",
  i_p1:"At RIKIKÍ we cook the way we do at home: corn dough made daily, slow-cooked shredded beef, fresh hand-made cheese and fried plantain. Venezuelan street food, unhurried and full of flavour.",
- i_p2:"It's a small, cosy room. Order at the counter, grab a table if there's one free, or take it home. If you miss Venezuela you'll find the taste you know; if you've never tried it, you'll leave a fan.",
+ i_p2:"It's a small, cosy room with orchids — Venezuela's national flower — and good music. Order at the counter, grab a table or take it home. If you miss Venezuela you'll find the taste you know; if you've never tried it, you'll leave a fan.",
  todo_story:"Confirm with the client: who they are, since when, where they're from",
- s_eye:"The classics",s_t:"Where to start",s_p:"Three dishes that explain Venezuela better than any guidebook.",
- s1:"The most famous arepa: shredded chicken, avocado and mayo, fresh and creamy.",
- s2:"Lisbon's most loaded cachapa: sweet corn with fresh cheese, shredded beef, fried plantain and black beans.",
- s3t:"Criollo plate",s3:"Fried arepitas, perico eggs, grated cheese and cream. A Venezuelan Sunday breakfast, served any time.",
- m_eye:"Menu",m_t:"Made to order, at the counter",todo_menu:"Dishes confirmed via Instagram; final prices and descriptions to confirm with the client",
+ m_eye:"Menu",m_t:"Made to order, at the counter",todo_menu:"Dishes confirmed from the Instagram \"menu\" highlight; prices to confirm with the client",
  g_b:"Follow",q:"“Food made with love, by good people.”",q_c:"Jonathan F. · Google review",
- v_eye:"Visit",v_t:"Come and see us",v_where:"Address",v_dir:"Directions",v_hours:"Opening hours",v_order:"Orders",v_call:"Call",
+ v_eye:"Visit",v_t:"Come and see us!",v_where:"Address",v_dir:"Directions",v_hours:"Opening hours",v_order:"Orders",v_call:"Call",
  v_direct:"Taking it away? Call us and pick it up, no app fees.",todo_links:"Confirm WhatsApp and delivery app links",
  f1:"Venezuelan street food in Lisbon.",f_h1:"Tue – Fri · 12:00 – 19:30",f_h2:"Sat · 12:00 – 15:30",f_h3:"Sun & Mon · Closed",f_b:"Made with corn, cheese and saudade.",
  mb1:"Call",mb2:"Directions",mb3:"Order now",
  open:"Open now",until:"until ",closed:"Closed now",opens:"Opens ",at:" at ",today:"today",
  days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],closedDay:"Closed",
- tabs:{arepas:"Arepas",cachapas:"Cachapas & pepitos",picar:"To share",beber:"Drinks & sweets"}}
+ tabs:{arepas:"Arepas",cachapas:"Cachapas",picar:"To share",beber:"Juices & drinks"}}
 };
-// Carta: platos vistos en el Instagram y en las reseñas de Google. Precios: pendientes (p:null no muestra precio).
+// Carta según la destacada "menu" y las publicaciones de @orikiki.lx (dic. 2026).
+// Precios: solo los publicados; el resto pendiente (p:null no muestra precio).
 const MENU=[
  {c:"arepas",n:"Reina Pepiada",p:null,t:1,d:{pt:"Frango desfiado, abacate e maionese.",es:"Pollo mechado, aguacate y mayonesa.",en:"Shredded chicken, avocado and mayo."}},
- {c:"arepas",n:"Pabellón",p:null,d:{pt:"Carne desfiada, feijão preto, queijo e banana frita.",es:"Carne mechada, caraotas, queso y tajadas.",en:"Shredded beef, black beans, cheese and fried plantain."}},
- {c:"arepas",n:"Pelúa",p:null,d:{pt:"Carne desfiada com queijo amarelo.",es:"Carne mechada con queso amarillo.",en:"Shredded beef with yellow cheese."}},
- {c:"arepas",n:"Dominó",p:null,v:1,d:{pt:"Feijão preto e queijo branco.",es:"Caraotas negras y queso blanco.",en:"Black beans and white cheese."}},
- {c:"cachapas",n:"Veneka",p:null,t:1,d:{pt:"Cachapa com queijo de mão, carne desfiada, banana frita e feijão preto.",es:"Cachapa con queso de mano, carne mechada, tajadas y caraotas.",en:"Cachapa with fresh cheese, shredded beef, plantain and black beans."}},
- {c:"cachapas",n:"Cachapa con queso de mano",p:null,v:1,d:{pt:"Panqueca de milho doce com queijo fresco.",es:"Maíz tierno con queso de mano.",en:"Sweet corn pancake with fresh cheese."}},
- {c:"cachapas",n:"Pepito Riko",p:null,d:{pt:"Pão recheado com carne, frango, queijo, bacon e batata palha.",es:"Pan relleno de carne, pollo, queso, tocineta y papitas.",en:"Loaded sandwich: beef, chicken, cheese, bacon and potato sticks."}},
- {c:"picar",n:"Empanadas",p:null,t:1,d:{pt:"Massa de milho frita; queijo, carne ou frango.",es:"Masa de maíz frita; queso, carne o pollo.",en:"Fried corn turnovers: cheese, beef or chicken."}},
- {c:"picar",n:"Tequeños",p:null,v:1,d:{pt:"Palitos de massa com queijo branco e molho da casa.",es:"Palitos de masa con queso blanco y salsa de la casa.",en:"Cheese-filled dough sticks with house sauce."}},
- {c:"picar",n:"Prato criollo",p:null,d:{pt:"Arepitas fritas, perico, queijo ralado e nata.",es:"Arepitas fritas, perico, queso rallado y nata.",en:"Fried arepitas, perico eggs, grated cheese and cream."}},
- {c:"beber",n:"Chicha",p:null,t:1,d:{pt:"Bebida cremosa de arroz com canela.",es:"Chicha venezolana con canela.",en:"Creamy rice drink with cinnamon."}},
- {c:"beber",n:"Malta",p:null,d:{pt:"Refrigerante de malte, bem fresca.",es:"Malta bien fría.",en:"Malt soda, ice cold."}},
- {c:"beber",n:"Torta tres leches",p:null,d:{pt:"Bolo húmido de três leites.",es:"Torta de tres leches.",en:"Three-milk sponge cake."}}
+ {c:"arepas",n:"Pabellón",p:null,d:{pt:"Carne desfiada, feijão preto, queijo fresco e banana frita.",es:"Carne mechada, caraotas, queso fresco y tajadas.",en:"Shredded beef, black beans, fresh cheese and fried plantain."}},
+ {c:"arepas",n:"Pelúa",p:null,d:{pt:"Carne desfiada com cheddar derretido.",es:"Carne mechada con cheddar fundido.",en:"Shredded beef with melted cheddar."}},
+ {c:"arepas",n:"Catira",p:null,d:{pt:"Frango desfiado com cheddar.",es:"Pollo mechado con cheddar.",en:"Shredded chicken with cheddar."}},
+ {c:"arepas",n:"3 de Enero",p:null,d:{pt:"Porco grelhado, abacate, banana-pão e queijo grelhado.",es:"Cochino a la plancha, aguacate, tajadas y queso a la plancha.",en:"Grilled pork, avocado, plantain and grilled cheese."}},
+ {c:"arepas",n:"Boom!",p:null,nw:1,d:{pt:"Carne desfiada, porco frito, abacate, banana frita e guasacaca.",es:"Carne mechada, cochino frito, aguacate, tajadas y guasacaca.",en:"Shredded beef, fried pork, avocado, plantain and guasacaca."}},
+ {c:"arepas",n:"Pío Pío",p:null,v:1,d:{pt:"Ovos mexidos com cebola e pimentos.",es:"Huevos revueltos con cebolla y pimentón.",en:"Scrambled eggs with onion and peppers."}},
+ {c:"cachapas",n:"Sifrina",p:null,v:1,t:1,d:{pt:"Só queijo. Só perfeição.",es:"Solo queso. Pura perfección.",en:"Just cheese. Just perfect."}},
+ {c:"cachapas",n:"Junkito",p:null,d:{pt:"Queijo fresco e torresmo estaladiço.",es:"Queso fresco y chicharrón crujiente.",en:"Fresh cheese and crispy pork crackling."}},
+ {c:"cachapas",n:"Veneka",p:null,t:1,d:{pt:"Feijão preto, carne desfiada, queijo e banana frita.",es:"Caraotas, carne mechada, queso y tajadas.",en:"Black beans, shredded beef, cheese and fried plantain."}},
+ {c:"cachapas",n:"Machado",p:null,d:{pt:"Carne desfiada, banana frita, queijo e nata.",es:"Carne mechada, tajadas, queso y nata.",en:"Shredded beef, fried plantain, cheese and cream."}},
+ {c:"cachapas",n:"Parrikachapa",p:null,d:{pt:"Carne grelhada, queijo fresco e amor.",es:"Carne a la parrilla, queso fresco y amor.",en:"Grilled meat, fresh cheese and love."}},
+ {c:"picar",n:"Empanadas",p:null,t:1,d:{pt:"Massa de milho frita, bem dourada.",es:"Masa de maíz frita, bien doradita.",en:"Golden fried corn turnovers."}},
+ {c:"picar",n:"Tequeños",p:null,v:1,d:{pt:"Palitos de massa recheados de queijo branco.",es:"Palitos de masa rellenos de queso blanco.",en:"Dough sticks filled with white cheese."}},
+ {c:"picar",n:"Entradas RIKIKÍ",p:null,d:{pt:"Tequeños, bolinhas de queijo e patacón para partilhar.",es:"Tequeños, bolitas de queso y patacón para compartir.",en:"Tequeños, cheese balls and patacón to share."}},
+ {c:"picar",n:"Pabellón Venezolano",p:"15",d:{pt:"Prato de almoço + bebida nacional.",es:"Plato de almuerzo + bebida nacional.",en:"Lunch plate + Venezuelan drink."}},
+ {c:"beber",n:"Chicha",p:null,t:1,d:{pt:"Bebida-sobremesa de arroz, leite, leite condensado e canela.",es:"Chicha de arroz, leche, leche condensada y canela.",en:"Creamy rice drink with milk, condensed milk and cinnamon."}},
+ {c:"beber",n:"Papelón con limón",p:null,d:{pt:"Sumo de rapadura com limão, bem gelado.",es:"Papelón con limón bien frío.",en:"Cane sugar lemonade, ice cold."}},
+ {c:"beber",n:"Guayaba",p:null,d:{pt:"Sumo natural de goiaba.",es:"Jugo natural de guayaba.",en:"Fresh guava juice."}},
+ {c:"beber",n:"Maracujá",p:null,d:{pt:"Sumo natural de maracujá.",es:"Jugo natural de parchita.",en:"Fresh passion fruit juice."}},
+ {c:"beber",n:"Malta",p:null,d:{pt:"Refrigerante de malte, bem fresca.",es:"Malta bien fría.",en:"Malt soda, ice cold."}}
 ];
+const TABC={arepas:"var(--aqua)",cachapas:"var(--melo)",picar:"var(--rosa)",beber:"var(--lila)"};
 // Horario real (Google Maps, dic. 2026). Índice 0 = lunes.
 const HOURS=[null,["12:00","19:30"],["12:00","19:30"],["12:00","19:30"],["12:00","19:30"],["12:00","15:30"],null];
 let L="pt",cat="arepas";
@@ -534,17 +717,17 @@ function status(){const t=T[L],{d,m}=lisbonNow(),h=HOURS[d];
   if(h&&m>=mins(h[0])&&m<mins(h[1])){return[t.open,t.until+h[1]]}
   for(let i=0;i<8;i++){const k=(d+i)%7,hh=HOURS[k];if(!hh)continue;if(i===0&&m>=mins(hh[0]))continue;
     return[t.closed,t.opens+(i===0?t.today:t.days[k].toLowerCase())+t.at+hh[0]]}return[t.closed,""]}
+function setStatus(){const [a,b]=status();document.getElementById("status").innerHTML=`<span class="dot${a===T[L].open?"":" off"}"></span>${a}`;document.getElementById("status2").textContent=b}
 function apply(){
   document.documentElement.lang=L;
   document.querySelectorAll("[data-i]").forEach(e=>{const v=T[L][e.dataset.i];if(v)e.textContent=v});
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
-  tabs();items();hours();
-  const [a,b]=status(),s=document.getElementById("status");s.innerHTML=`<span class="dot${a===T[L].open?"":" off"}"></span>${a}`;document.getElementById("status2").textContent=b;
+  tabs();items();hours();setStatus();
 }
 function tabs(){const t=document.getElementById("tabs");t.innerHTML="";
-  Object.entries(T[L].tabs).forEach(([k,v])=>{const b=document.createElement("button");b.className="tab"+(k===cat?" on":"");b.setAttribute("role","tab");b.setAttribute("aria-selected",k===cat);b.textContent=v;b.onclick=()=>{cat=k;tabs();items()};t.appendChild(b)})}
+  Object.entries(T[L].tabs).forEach(([k,v])=>{const b=document.createElement("button");b.className="tab"+(k===cat?" on":"");b.style.setProperty("--tc",TABC[k]);b.setAttribute("role","tab");b.setAttribute("aria-selected",k===cat);b.textContent=v;b.onclick=()=>{cat=k;tabs();items()};t.appendChild(b)})}
 function items(){document.getElementById("items").innerHTML=MENU.filter(x=>x.c===cat).map((x,i)=>
-  `<div class="item" style="animation-delay:${i*60}ms"><div class="row"><h3>${x.n}${x.t?'<span class="tag">★</span>':''}${x.v?'<span class="tag">Veg</span>':''}</h3>${x.p?`<span class="dots"></span><span class="price">€${x.p}</span>`:''}</div><p>${x.d[L]}</p></div>`).join("")}
+  `<div class="item" style="animation-delay:${i*60}ms"><div class="row"><h3>${x.n}${x.t?'<span class="tag">★</span>':''}${x.nw?`<span class="tag new">${T[L].chip_new}</span>`:''}${x.v?'<span class="tag">Veg</span>':''}</h3>${x.p?`<span class="dots"></span><span class="price">€${x.p}</span>`:''}</div><p>${x.d[L]}</p></div>`).join("")}
 function hours(){const {d}=lisbonNow();
   document.getElementById("hours").innerHTML=T[L].days.map((n,i)=>`<div class="${i===d?'today':''}"><span>${n}</span><span>${HOURS[i]?HOURS[i].join(" – "):T[L].closedDay}</span></div>`).join("")}
 
@@ -557,19 +740,18 @@ const onScroll=()=>{nav.classList.toggle("solid",scrollY>40);mbar.classList.togg
 onScroll();addEventListener("scroll",onScroll,{passive:true});
 
 // Apariciones
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15,rootMargin:"0px 0px -5% 0px"});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -5% 0px"});
 document.querySelectorAll(".rv,.wipe").forEach(e=>e.closest(".hero")?0:io.observe(e));
-// La portada entra sola al cargar, sin esperar al scroll
 setTimeout(()=>document.querySelectorAll(".hero .rv,.hero .wipe").forEach(e=>e.classList.add("in")),60);
 
-// Parallax ligero (solo vertical, nunca empuja la página hacia los lados)
+// Parallax ligero (solo vertical)
 const par=[...document.querySelectorAll("[data-par]")],still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(!still&&par.length){let tick=false;const run=()=>{const vh=innerHeight;par.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const c=(r.top+r.height/2-vh/2);el.querySelector("img").style.translate=`0 ${(c*+el.dataset.par).toFixed(1)}px`;el.querySelector("img").style.scale="1.08"});tick=false};
+if(!still&&par.length){let tick=false;const run=()=>{const vh=innerHeight;par.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const c=(r.top+r.height/2-vh/2);const im=el.querySelector("img");im.style.translate=`0 ${(c*+el.dataset.par).toFixed(1)}px`;im.style.scale="1.08"});tick=false};
   addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});run()}
 
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;apply()});
 document.getElementById("yr").textContent=new Date().getFullYear();
-apply();setInterval(()=>{const [a,b]=status();document.getElementById("status").innerHTML=`<span class="dot${a===T[L].open?"":" off"}"></span>${a}`;document.getElementById("status2").textContent=b},60000);
+apply();setInterval(setStatus,60000);
 </script>
 </body>
 </html>
