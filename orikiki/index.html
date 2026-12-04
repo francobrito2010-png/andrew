@@ -389,6 +389,9 @@
     .agrid,.promos .grid{grid-template-columns:1fr}
     .rail{grid-auto-columns:82%}
   }
+  .reel{cursor:pointer}
+  .reel .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:0;background:rgba(247,241,230,.92);color:var(--bosque);font-size:20px;padding-left:4px;display:none;place-items:center;box-shadow:0 10px 30px -10px rgba(31,51,39,.5);cursor:pointer}
+  .reel.paused .play{display:grid}
   .swipe{display:none}
   @media (max-width:620px){
     /* EDICIÓN TELÉFONO: secciones más compactas y carruseles que se deslizan con el dedo */
@@ -415,9 +418,21 @@
     .tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:0 -22px 26px;padding:2px 22px;scrollbar-width:none}
     .tabs::-webkit-scrollbar{display:none}
     .tab{flex:none}
-    .mpanel{padding:12px;border-radius:24px}
-    .mpanel .ph{aspect-ratio:16/10;border-radius:16px}
-    .mpanel .cap .hand{font-size:23px}
+    /* Menú en el teléfono: sin foto grande, pestañas pegadas arriba y platos compactos */
+    .menu .top{margin-bottom:18px}
+    .tabs{position:sticky;top:var(--navh,62px);z-index:20;margin:0 -22px 14px;padding:10px 22px;background:inherit;background:color-mix(in srgb,var(--pc) 22%,var(--nata) 78%);box-shadow:0 8px 16px -14px rgba(31,51,39,.4)}
+    .tab{padding:8px 14px 8px 9px;font-size:11px}
+    .mgrid{display:block}
+    .mpanel{display:flex;align-items:center;gap:12px;padding:8px;border-radius:18px;margin-bottom:12px;position:relative;top:0}
+    .mpanel .ph{flex:none;width:64px;aspect-ratio:1;border-radius:12px}
+    .mpanel .cap{flex:1;padding:0;flex-direction:column;align-items:flex-start;gap:2px}
+    .mpanel .cap .hand{font-size:21px;line-height:1.1}
+    .mpanel .cap small{text-align:left}
+    .mpanel .doo{display:none}
+    .mlist{gap:8px}
+    .item{padding:12px 14px;border-radius:16px;gap:2px 12px}
+    .item:hover{transform:none}
+    .item p{font-size:13px;line-height:1.4}
     .menu h2{font-size:clamp(38px,11vw,48px)}
     .stage{aspect-ratio:1/.86}
     .badge{width:74px!important;height:74px!important}
@@ -480,7 +495,7 @@
     <div>
       <span class="eyebrow rv" data-i="h_eye">Comida de rua venezuelana · Saldanha</span>
       <h1 class="rv d1"><span data-i="h1">O prazer</span><br><em><span data-i="h1b">de comer</span><span class="bang">!<span class="doo ink tw" style="width:22px;height:22px;right:-30px;top:-6px" aria-hidden="true"><svg><use href="#sparkf"/></svg></span></span></em></h1>
-      <p class="lead rv d2" data-i="h_p">Arepas, cachapas e empanadas feitas na hora, com a receita de casa. Um cantinho da Venezuela no coração de Lisboa.</p>
+      <p class="lead rv d2" data-i="h_p">Arepas, cachapas e empanadas feitas na hora. Um cantinho da Venezuela em Lisboa.</p>
       <div class="actions rv d3">
         <a href="#arepas" class="btn btn-dark"><span data-i="h_b1">Ver as arepas</span><span class="arrow">→</span></a>
         <a href="#visita" class="btn btn-ghost" data-i="h_b2">Como chegar</a>
@@ -512,8 +527,8 @@
 <div class="proof">
   <div class="wrap">
     <div class="stat"><span class="num">4,9</span><span class="lbl"><span class="stars" aria-hidden="true">★★★★★</span><br><span data-i="p1">260 opiniões no Google</span></span></div>
-    <div class="stat"><span class="num">100%</span><span class="lbl" data-i="p2">Massa de milho, naturalmente sem glúten</span></div>
-    <div class="stat"><span class="num">15′</span><span class="lbl" data-i="p3">A tua arepa pronta em cerca de 15 minutos</span></div>
+    <div class="stat"><span class="num">100%</span><span class="lbl" data-i="p2">Milho, sem glúten</span></div>
+    <div class="stat"><span class="num">15′</span><span class="lbl" data-i="p3">A tua arepa em ~15 minutos</span></div>
   </div>
 </div>
 
@@ -523,32 +538,32 @@
   <div class="wrap">
     <div class="head">
       <div class="rv"><span class="eyebrow" data-i="a_eye">Só arepas</span><h2><span data-i="a_t">Escolhe a tua</span> <em data-i="a_tb">arepa.</em></h2></div>
-      <p class="rv d1" data-i="a_p">Massa de milho grelhada na chapa, estaladiça por fora e macia por dentro, recheada até cima. Estas são as da casa.</p>
+      <p class="rv d1" data-i="a_p">Estaladiças por fora, macias por dentro e recheadas até cima.</p>
     </div>
     <div class="agrid" id="agrid">
       <article class="acard rv" style="--c:var(--aqua-2)">
         <figure class="ph"><img src="img/arepa-reina.webp" alt="Arepa Reina Pepiada" loading="lazy" width="1000" height="760"></figure>
-        <div class="body"><span class="n hand">01</span><h3>Reina Pepiada <span class="chip" data-i="chip_fav">A favorita</span></h3><p data-i="a1">Frango desfiado à moda venezuelana com abacate e maionese.</p></div>
+        <div class="body"><span class="n hand">01</span><h3>Reina Pepiada <span class="chip" data-i="chip_fav">A favorita</span></h3><p data-i="a1">Frango desfiado, abacate e maionese.</p></div>
       </article>
       <article class="acard rv d1" style="--c:var(--lila-2)">
         <figure class="ph"><img src="img/arepa-pabellon.webp" alt="Arepa de Pabellón" loading="lazy" width="720" height="474"></figure>
-        <div class="body"><span class="n hand">02</span><h3>Pabellón</h3><p data-i="a2">A combinação mais icónica: carne desfiada lenta, feijão preto, queijo fresco e banana frita.</p></div>
+        <div class="body"><span class="n hand">02</span><h3>Pabellón</h3><p data-i="a2">Carne desfiada, feijão preto, queijo e banana frita.</p></div>
       </article>
       <article class="acard rv d2" style="--c:var(--melo-2)">
         <figure class="ph"><img src="img/arepa-pelua.webp" alt="Arepa Pelúa" loading="lazy" width="720" height="518"></figure>
-        <div class="body"><span class="n hand">03</span><h3>Pelúa</h3><p data-i="a3">Carne desfiada cozinhada devagar com queijo cheddar derretido.</p></div>
+        <div class="body"><span class="n hand">03</span><h3>Pelúa</h3><p data-i="a3">Carne desfiada com cheddar derretido.</p></div>
       </article>
       <article class="acard rv" style="--c:var(--rosa-2)">
         <figure class="ph"><img src="img/arepa-catira.webp" alt="Arepa Catira" loading="lazy" width="720" height="538"></figure>
-        <div class="body"><span class="n hand">04</span><h3>Catira</h3><p data-i="a4">Frango desfiado à venezuelana com queijo cheddar.</p></div>
+        <div class="body"><span class="n hand">04</span><h3>Catira</h3><p data-i="a4">Frango desfiado com cheddar.</p></div>
       </article>
       <article class="acard rv d1" style="--c:var(--pista)">
         <figure class="ph"><img src="img/arepa-boom.webp" alt="Arepa Boom com carne, porco frito, abacate e guasacaca" loading="lazy" width="1000" height="812"></figure>
-        <div class="body"><span class="n hand">05</span><h3>Boom! <span class="chip" style="background:var(--rosa);color:#7a3c4a" data-i="chip_new">Nova</span></h3><p data-i="a5">Carne desfiada, porco frito, abacate, banana-pão frita e guasacaca. É mesmo uma bomba.</p></div>
+        <div class="body"><span class="n hand">05</span><h3>Boom! <span class="chip" style="background:var(--rosa);color:#7a3c4a" data-i="chip_new">Nova</span></h3><p data-i="a5">Carne, porco frito, abacate, banana e guasacaca.</p></div>
       </article>
       <article class="acard rv d2" style="--c:var(--menta)">
         <figure class="ph"><img src="img/arepa-simples.webp" alt="Arepa acabada de sair da chapa" loading="lazy" width="1000" height="850"></figure>
-        <div class="body"><span class="n hand">06</span><h3 data-i="a6t">Acabada de sair</h3><p data-i="a6">Dourada na chapa e aberta na hora: escolhe o recheio, da Reina à 3 de Enero.</p></div>
+        <div class="body"><span class="n hand">06</span><h3 data-i="a6t">Acabada de sair</h3><p data-i="a6">Dourada na chapa, com o recheio que quiseres.</p></div>
       </article>
     </div>
     <div class="swipe" aria-hidden="true"><span class="hand" data-i="sw">desliza para ver mais</span><span class="sarrow">→</span><span class="sdots" data-for="agrid"></span></div>
@@ -561,10 +576,8 @@
         <p class="hand" data-i="w_hand">o que é, afinal, uma arepa?</p>
       </div>
       <ul>
-        <li data-i="w1">Feita de farinha de milho pré-cozida</li>
-        <li data-i="w2">Grelhada na chapa ou frita</li>
+        <li data-i="w1">Farinha de milho pré-cozida</li>
         <li data-i="w3">Estaladiça por fora, macia por dentro</li>
-        <li data-i="w4">Recheada com sabores incríveis</li>
         <li data-i="w5">Pronta em cerca de 15 minutos</li>
       </ul>
       <div class="gf" aria-label="Sem glúten"><span data-i="gf1">Sem</span><span data-i="gf2">glúten</span><small>gluten free</small></div>
@@ -577,13 +590,13 @@
   <div class="wrap">
     <div class="head">
       <div class="rv"><span class="eyebrow" data-i="c_eye">Cachapas</span><h2><span data-i="c_t">Milho doce,</span> <em data-i="c_tb">queijo a derreter.</em></h2></div>
-      <p class="rv d1" data-i="c_p">A panqueca de milho tenro da Venezuela, dourada na chapa e dobrada sobre o recheio.</p>
+      <p class="rv d1" data-i="c_p">A panqueca de milho doce da Venezuela, dobrada sobre o recheio.</p>
     </div>
     <div class="rail rv" id="rail" tabindex="0" aria-label="Cachapas">
       <article class="ccard"><figure class="ph"><img src="img/cachapa-sifrina.webp" alt="Cachapa Sifrina" loading="lazy" width="1000" height="715"></figure><h3>Sifrina</h3><p data-i="c1">Só queijo. Só perfeição.</p></article>
-      <article class="ccard"><figure class="ph"><img src="img/cachapa-junkito.webp" alt="Cachapa Junkito" loading="lazy" width="720" height="537"></figure><h3>Junkito</h3><p data-i="c2">Queijo fresco e torresmo estaladiço. Sem complicações.</p></article>
-      <article class="ccard"><figure class="ph"><img src="img/veneka.webp" alt="Cachapa Veneka" loading="lazy" width="527" height="505"></figure><h3>Veneka</h3><p data-i="c3">Feijão preto, carne desfiada, queijo e banana frita. A Venezuela em modo cachapa.</p></article>
-      <article class="ccard"><figure class="ph"><img src="img/cachapa-nata.webp" alt="Cachapa com nata por cima" loading="lazy" width="1000" height="600"></figure><h3>Machado</h3><p data-i="c4">Carne desfiada, banana frita e queijo, com nata por cima.</p></article>
+      <article class="ccard"><figure class="ph"><img src="img/cachapa-junkito.webp" alt="Cachapa Junkito" loading="lazy" width="720" height="537"></figure><h3>Junkito</h3><p data-i="c2">Queijo fresco e torresmo estaladiço.</p></article>
+      <article class="ccard"><figure class="ph"><img src="img/veneka.webp" alt="Cachapa Veneka" loading="lazy" width="527" height="505"></figure><h3>Veneka</h3><p data-i="c3">Feijão preto, carne, queijo e banana frita.</p></article>
+      <article class="ccard"><figure class="ph"><img src="img/cachapa-nata.webp" alt="Cachapa com nata por cima" loading="lazy" width="1000" height="600"></figure><h3>Machado</h3><p data-i="c4">Carne, banana frita, queijo e nata.</p></article>
     </div>
     <div class="swipe" aria-hidden="true"><span class="hand" data-i="sw">desliza para ver mais</span><span class="sarrow">→</span><span class="sdots" data-for="rail"></span></div>
   </div>
@@ -593,20 +606,20 @@
   <div class="wrap">
     <div class="head">
       <div class="rv"><span class="eyebrow" data-i="o_eye">Para aproveitar</span><h2><span data-i="o_t">Menus da</span> <em data-i="o_tb">casa.</em></h2></div>
-      <p class="rv d1" data-i="o_p">Os combos favoritos de quem nos visita. Também disponíveis no Uber Eats.</p>
+      <p class="rv d1" data-i="o_p">Os favoritos da casa. Também no Uber Eats.</p>
     </div>
     <div class="grid">
       <article class="promo rv" style="--c:var(--aqua-2)">
         <figure class="ph"><img src="img/combo.webp" alt="Arepa com tequeños e bebida" loading="lazy" width="1100" height="550"></figure>
-        <div class="body"><span class="price">€14,90</span><h3>Combo Arepa RIKIKI</h3><p data-i="o1">A tua arepa favorita com uma bebida fresca. Escolhe o recheio, escolhe a bebida.</p><span class="when" data-i="o1w">O mais pedido ★</span></div>
+        <div class="body"><span class="price">€14,90</span><h3>Combo Arepa RIKIKI</h3><p data-i="o1">A tua arepa favorita com uma bebida fresca.</p><span class="when" data-i="o1w">O mais pedido ★</span></div>
       </article>
       <article class="promo rv d1" style="--c:var(--rosa-2)">
         <figure class="ph"><img src="img/arepa-pelua.webp" alt="Arepa Pelúa" loading="lazy" width="720" height="518"></figure>
-        <div class="body"><span class="price">€27,90</span><h3 data-i="o2t">Combo RIKIKI para 2</h3><p data-i="o2">Duas arepas à escolha e duas bebidas, para um momento RIKIKI a dois.</p><span class="when" data-i="o2w">Para partilhar ♡</span></div>
+        <div class="body"><span class="price">€27,90</span><h3 data-i="o2t">Combo RIKIKI para 2</h3><p data-i="o2">Duas arepas e duas bebidas, à tua escolha.</p><span class="when" data-i="o2w">Para partilhar ♡</span></div>
       </article>
       <article class="promo rv d2" style="--c:var(--melo-2)">
         <figure class="ph"><img src="img/empanadas.webp" alt="Empanadas" loading="lazy" width="1100" height="1128" style="object-position:50% 40%"></figure>
-        <div class="body"><span class="price">€7,50</span><h3 data-i="o3t">Combo Empanada + Bebida</h3><p data-i="o3">Uma empanada dourada com a bebida que quiseres.</p><span class="when" data-i="o3w">Lanche rápido</span></div>
+        <div class="body"><span class="price">€7,50</span><h3 data-i="o3t">Combo Empanada + Bebida</h3><p data-i="o3">Uma empanada dourada e uma bebida.</p><span class="when" data-i="o3w">Lanche rápido</span></div>
       </article>
     </div>
   </div>
@@ -623,8 +636,8 @@
     <div>
       <span class="eyebrow rv" data-i="i_eye">A casa</span>
       <h2 class="rv d1"><span data-i="i_t">Um cantinho da Venezuela</span> <em data-i="i_tb">em Saldanha.</em></h2>
-      <p class="rv d2" data-i="i_p1">No RIKIKÍ cozinhamos como em casa: massa de milho feita no dia, carne desfiada a fogo lento, queijo de mão e banana-pão frita. Comida de rua venezuelana, sem pressa e com muito sabor.</p>
-      <p class="rv d2" data-i="i_p2">O espaço é pequeno e acolhedor, com orquídeas — a flor nacional da Venezuela — e boa música. Pede ao balcão, senta-te ou leva para casa. Quem tem saudades da terra encontra aqui o sabor de sempre; quem nunca provou, sai fã.</p>
+      <p class="rv d2" data-i="i_p1">Cozinhamos como em casa: massa de milho feita no dia, carne a fogo lento e banana-pão frita.</p>
+      <p class="rv d2" data-i="i_p2">Um espaço pequeno e acolhedor, com orquídeas e boa música. Quem tem saudades encontra o sabor de sempre; quem nunca provou, sai fã.</p>
       <p class="rv d3"><span class="todo" data-i="todo_story">Confirmar com o cliente: quem são, desde quando, de onde vêm</span></p>
       <p class="sign hand rv d3">— RIKIKÍ ♡</p>
     </div>
@@ -647,8 +660,8 @@
       <span class="eyebrow rv" data-i="d_eye">Quem está por trás</span>
       <h2 class="rv d1"><span data-i="d_t">A alma do</span> <em>RIKIKÍ.</em></h2>
       <p class="name hand rv d1"><span class="todo" data-i="todo_dona_n" style="font-size:14px">Nome da dona</span></p>
-      <p class="rv d2" data-i="d_p1">É ela quem está todos os dias ao balcão e na chapa, de jaleca vestida, a apresentar cada arepa como quem recebe visitas em casa. As receitas são as da Venezuela de sempre; o carinho, também.</p>
-      <p class="rv d2" data-i="d_p2">A história começou em 2021 como El Placer de Comer. Hoje chama-se RIKIKÍ e, desde maio de 2026, tem casa nova na Av. Praia da Vitória, em Saldanha, para pôr Lisboa a provar o verdadeiro sabor do amor venezuelano.</p>
+      <p class="rv d2" data-i="d_p1">Está todos os dias ao balcão e na chapa, a receber cada cliente como visita em casa.</p>
+      <p class="rv d2" data-i="d_p2">Começou em 2021 como El Placer de Comer. Desde maio de 2026, o RIKIKÍ tem casa nova em Saldanha.</p>
       <p class="rv d3"><span class="todo" data-i="todo_dona">Confirmar com ela: nome, de que cidade da Venezuela vem, desde quando está em Lisboa e como nasceu o RIKIKÍ</span></p>
       <div class="facts2 rv d3"><span>✿ <b data-i="d_f1">Receitas venezuelanas</b></span><span>✦ <b data-i="d_f2">Desde 2021 · El Placer de Comer</b></span><span>♡ <b data-i="d_f3">4,9 no Google</b></span></div>
     </div>
@@ -676,7 +689,7 @@
       </div>
       <div class="mlist" id="items" role="tabpanel"></div>
     </div>
-    <p class="note"><span data-i="m_note">Preços de referência da nossa loja no Uber Eats; ao balcão podem variar.</span> <a href="https://www.ubereats.com/pt-en/store/rikiki/vfYoeWM6SjSlcr6A1utdkQ" target="_blank" rel="noopener" data-i="m_ue">Pedir no Uber Eats</a><br><span class="todo" data-i="todo_menu">Confirmar preços de balcão e os que faltam (cachapas, Boom, Pío Pío)</span></p>
+    <p class="note"><span data-i="m_note">Preços do Uber Eats; ao balcão podem variar.</span> <a href="https://www.ubereats.com/pt-en/store/rikiki/vfYoeWM6SjSlcr6A1utdkQ" target="_blank" rel="noopener" data-i="m_ue">Pedir no Uber Eats</a><br><span class="todo" data-i="todo_menu">Confirmar preços de balcão e os que faltam (cachapas, Boom, Pío Pío)</span></p>
   </div>
 </section>
 
@@ -696,7 +709,7 @@
 </section>
 
 <section class="quote">
-  <div class="vbg" aria-hidden="true"><video id="vbg" muted loop playsinline preload="none" poster="img/orquidea-poster.webp" data-src="img/orquidea.mp4"></video></div>
+  <div class="vbg" aria-hidden="true"><video id="vbg" muted autoplay loop playsinline webkit-playsinline preload="metadata" poster="img/orquidea-poster.webp" data-src="img/orquidea.mp4"></video></div>
   <span class="doo tw" style="width:40px;height:40px;left:12%;top:70px" aria-hidden="true"><svg><use href="#spark"/></svg></span>
   <span class="doo tw s2" style="width:18px;height:18px;left:16%;top:120px" aria-hidden="true"><svg><use href="#sparkf"/></svg></span>
   <span class="doo fl" style="width:60px;height:36px;right:12%;bottom:70px;transform:scaleX(-1)" aria-hidden="true"><svg><use href="#rays"/></svg></span>
@@ -706,7 +719,7 @@
       <blockquote data-i="q">“Comida feita com amor e boa gente.”</blockquote>
       <cite data-i="q_c">Jonathan F. · Opinião no Google</cite>
     </div>
-    <div class="reel rv d1"><video id="vreel" muted loop playsinline preload="none" poster="img/orquidea-poster.webp" data-src="img/orquidea.mp4" aria-label="Vídeo: orquídea e copo RIKIKÍ"></video><span class="lbl hand">@orikiki.lx ✦</span></div>
+    <div class="reel rv d1"><video id="vreel" muted autoplay loop playsinline webkit-playsinline preload="metadata" poster="img/orquidea-poster.webp" data-src="img/orquidea.mp4" aria-label="Vídeo: orquídea e copo RIKIKÍ"></video><span class="lbl hand">@orikiki.lx ✦</span><button class="play" type="button" aria-label="Ver vídeo">▶</button></div>
   </div>
 </section>
 
@@ -728,7 +741,7 @@
             <a class="btn btn-ghost" href="https://www.ubereats.com/pt-en/store/rikiki/vfYoeWM6SjSlcr6A1utdkQ" target="_blank" rel="noopener">Uber Eats</a>
             <a class="btn btn-ghost" href="#" title="Falta o link">Glovo</a>
           </div>
-          <p class="direct"><span data-i="v_direct">Pedido para levar? Liga-nos e passa a buscar, sem taxas das apps.</span> <span class="todo" data-i="todo_links">Confirmar WhatsApp e link do Glovo</span></p>
+          <p class="direct"><span data-i="v_direct">Para levar? Liga-nos e passa a buscar, sem taxas.</span> <span class="todo" data-i="todo_links">Confirmar WhatsApp e link do Glovo</span></p>
         </div>
       </div>
     </div>
@@ -771,100 +784,100 @@
 
 <script>
 const T={
-pt:{n0:"Arepas",sw:"desliza para ver mais",d_eye:"Quem está por trás",d_t:"A alma do",todo_dona_n:"Nome da dona",d_p1:"É ela quem está todos os dias ao balcão e na chapa, de jaleca vestida, a apresentar cada arepa como quem recebe visitas em casa. As receitas são as da Venezuela de sempre; o carinho, também.",d_p2:"A história começou em 2021 como El Placer de Comer. Hoje chama-se RIKIKÍ e, desde maio de 2026, tem casa nova na Av. Praia da Vitória, em Saldanha, para pôr Lisboa a provar o verdadeiro sabor do amor venezuelano.",todo_dona:"Confirmar com ela: nome, de que cidade da Venezuela vem, desde quando está em Lisboa e como nasceu o RIKIKÍ",d_f1:"Receitas venezuelanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 no Google",n5:"A dona",n1:"Menu",n2:"A casa",n3:"Visitar",n4:"Pedir",h_eye:"Comida de rua venezuelana · Saldanha",h1:"O prazer",h1b:"de comer",
- h_p:"Arepas, cachapas e empanadas feitas na hora, com a receita de casa. Um cantinho da Venezuela no coração de Lisboa.",h_b1:"Ver as arepas",h_b2:"Como chegar",
+pt:{n0:"Arepas",sw:"desliza para ver mais",d_eye:"Quem está por trás",d_t:"A alma do",todo_dona_n:"Nome da dona",d_p1:"Está todos os dias ao balcão e na chapa, a receber cada cliente como visita em casa.",d_p2:"Começou em 2021 como El Placer de Comer. Desde maio de 2026, o RIKIKÍ tem casa nova em Saldanha.",todo_dona:"Confirmar com ela: nome, de que cidade da Venezuela vem, desde quando está em Lisboa e como nasceu o RIKIKÍ",d_f1:"Receitas venezuelanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 no Google",n5:"A dona",n1:"Menu",n2:"A casa",n3:"Visitar",n4:"Pedir",h_eye:"Comida de rua venezuelana · Saldanha",h1:"O prazer",h1b:"de comer",
+ h_p:"Arepas, cachapas e empanadas feitas na hora. Um cantinho da Venezuela em Lisboa.",h_b1:"Ver as arepas",h_b2:"Como chegar",
  h_mode:"Comer · Levar · Entrega",h_mode2:"Pede ao balcão",h_cap:"a Reina Pepiada",h_cap2:"a arepa mais pedida",
- p1:"260 opiniões no Google",p2:"Massa de milho, naturalmente sem glúten",p3:"A tua arepa pronta em cerca de 15 minutos",
- a_eye:"Só arepas",a_t:"Escolhe a tua",a_tb:"arepa.",a_p:"Massa de milho grelhada na chapa, estaladiça por fora e macia por dentro, recheada até cima. Estas são as da casa.",
+ p1:"260 opiniões no Google",p2:"Milho, sem glúten",p3:"A tua arepa em ~15 minutos",
+ a_eye:"Só arepas",a_t:"Escolhe a tua",a_tb:"arepa.",a_p:"Estaladiças por fora, macias por dentro e recheadas até cima.",
  chip_fav:"A favorita",chip_new:"Nova",
- a1:"Frango desfiado à moda venezuelana com abacate e maionese.",
- a2:"A combinação mais icónica: carne desfiada lenta, feijão preto, queijo fresco e banana frita.",
- a3:"Carne desfiada cozinhada devagar com queijo cheddar derretido.",
- a4:"Frango desfiado à venezuelana com queijo cheddar.",
- a5:"Carne desfiada, porco frito, abacate, banana-pão frita e guasacaca. É mesmo uma bomba.",
- a6t:"Acabada de sair",a6:"Dourada na chapa e aberta na hora: escolhe o recheio, da Reina à 3 de Enero.",
- w_hand:"o que é, afinal, uma arepa?",w1:"Feita de farinha de milho pré-cozida",w2:"Grelhada na chapa ou frita",w3:"Estaladiça por fora, macia por dentro",w4:"Recheada com sabores incríveis",w5:"Pronta em cerca de 15 minutos",gf1:"Sem",gf2:"glúten",
- c_eye:"Cachapas",c_t:"Milho doce,",c_tb:"queijo a derreter.",c_p:"A panqueca de milho tenro da Venezuela, dourada na chapa e dobrada sobre o recheio.",
- c1:"Só queijo. Só perfeição.",c2:"Queijo fresco e torresmo estaladiço. Sem complicações.",c3:"Feijão preto, carne desfiada, queijo e banana frita. A Venezuela em modo cachapa.",c4:"Carne desfiada, banana frita e queijo, com nata por cima.",
- o_eye:"Para aproveitar",o_t:"Combos da",o_tb:"casa.",o_p:"Os combos favoritos de quem nos visita. Também disponíveis no Uber Eats.",
- o1:"A tua arepa favorita com uma bebida fresca. Escolhe o recheio, escolhe a bebida.",o1w:"O mais pedido ★",o2t:"Combo RIKIKI para 2",o2:"Duas arepas à escolha e duas bebidas, para um momento RIKIKI a dois.",o2w:"Para partilhar ♡",o3t:"Combo Empanada + Bebida",o3:"Uma empanada dourada com a bebida que quiseres.",o3w:"Lanche rápido",
- m_tb:"carta.",m_hand:"feito na hora, ao balcão ♡",m_note:"Preços de referência da nossa loja no Uber Eats; ao balcão podem variar.",m_ue:"Pedir no Uber Eats",ask:"Pergunta",items:"opções",
+ a1:"Frango desfiado, abacate e maionese.",
+ a2:"Carne desfiada, feijão preto, queijo e banana frita.",
+ a3:"Carne desfiada com cheddar derretido.",
+ a4:"Frango desfiado com cheddar.",
+ a5:"Carne, porco frito, abacate, banana e guasacaca.",
+ a6t:"Acabada de sair",a6:"Dourada na chapa, com o recheio que quiseres.",
+ w_hand:"o que é, afinal, uma arepa?",w1:"Farinha de milho pré-cozida",w2:"Grelhada na chapa ou frita",w3:"Estaladiça por fora, macia por dentro",w4:"Recheada com sabores incríveis",w5:"Pronta em cerca de 15 minutos",gf1:"Sem",gf2:"glúten",
+ c_eye:"Cachapas",c_t:"Milho doce,",c_tb:"queijo a derreter.",c_p:"A panqueca de milho doce da Venezuela, dobrada sobre o recheio.",
+ c1:"Só queijo. Só perfeição.",c2:"Queijo fresco e torresmo estaladiço.",c3:"Feijão preto, carne, queijo e banana frita.",c4:"Carne, banana frita, queijo e nata.",
+ o_eye:"Para aproveitar",o_t:"Combos da",o_tb:"casa.",o_p:"Os favoritos da casa. Também no Uber Eats.",
+ o1:"A tua arepa favorita com uma bebida fresca.",o1w:"O mais pedido ★",o2t:"Combo RIKIKI para 2",o2:"Duas arepas e duas bebidas, à tua escolha.",o2w:"Para partilhar ♡",o3t:"Combo Empanada + Bebida",o3:"Uma empanada dourada e uma bebida.",o3w:"Lanche rápido",
+ m_tb:"carta.",m_hand:"feito na hora, ao balcão ♡",m_note:"Preços do Uber Eats; ao balcão podem variar.",m_ue:"Pedir no Uber Eats",ask:"Pergunta",items:"opções",
  cap:{arepas:"arepas fritas, recheadas até cima",cachapas:"milho doce e queijo a derreter",picar:"para picar e partilhar",beber:"sumos e bebidas da terra"},
  ft1:"Até já,",ft2:"vem provar!",ft_hand:"a tua arepa está à tua espera em Saldanha ✦",ft_b1:"Como chegar",ft_c:"Contacto",
  i_eye:"A casa",i_t:"Um cantinho da Venezuela",i_tb:"em Saldanha.",
- i_p1:"No RIKIKÍ cozinhamos como em casa: massa de milho feita no dia, carne desfiada a fogo lento, queijo de mão e banana-pão frita. Comida de rua venezuelana, sem pressa e com muito sabor.",
- i_p2:"O espaço é pequeno e acolhedor, com orquídeas — a flor nacional da Venezuela — e boa música. Pede ao balcão, senta-te ou leva para casa. Quem tem saudades da terra encontra aqui o sabor de sempre; quem nunca provou, sai fã.",
+ i_p1:"Cozinhamos como em casa: massa de milho feita no dia, carne a fogo lento e banana-pão frita.",
+ i_p2:"Um espaço pequeno e acolhedor, com orquídeas e boa música. Quem tem saudades encontra o sabor de sempre; quem nunca provou, sai fã.",
  todo_story:"Confirmar com o cliente: quem são, desde quando, de onde vêm",
  m_eye:"Menu",m_t:"A nossa",todo_menu:"Confirmar preços de balcão e os que faltam (cachapas, Boom, Pío Pío)",
  g_b:"Seguir",q:"“Comida feita com amor e boa gente.”",q_c:"Jonathan F. · Opinião no Google",
  v_eye:"Visitar",v_t:"Esperamos por ti!",v_where:"Morada",v_dir:"Direções",v_hours:"Horário",v_order:"Pedidos",v_call:"Ligar",
- v_direct:"Pedido para levar? Liga-nos e passa a buscar, sem taxas das apps.",todo_links:"Confirmar WhatsApp e link do Glovo",
+ v_direct:"Para levar? Liga-nos e passa a buscar, sem taxas.",todo_links:"Confirmar WhatsApp e link do Glovo",
  f1:"Comida de rua venezuelana em Lisboa.",f_h1:"Ter – Sex · 12:00 – 19:30",f_h2:"Sáb · 12:00 – 15:30",f_h3:"Dom e Seg · Encerrado",f_b:"Feito com milho, queijo e saudade.",
  mb1:"Ligar",mb2:"Chegar",mb3:"Pedir agora",
  open:"Aberto agora",until:"até às ",closed:"Fechado agora",opens:"Abre ",at:" às ",today:"hoje",
  days:["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"],closedDay:"Encerrado",
  tabs:{arepas:"Arepas",cachapas:"Cachapas",picar:"Para petiscar",beber:"Sumos & bebidas"}},
-es:{n0:"Arepas",sw:"desliza para ver más",d_eye:"Quién está detrás",d_t:"El alma de",todo_dona_n:"Nombre de la dueña",d_p1:"Es ella quien está todos los días en la barra y en la plancha, con su chaqueta de cocina, presentando cada arepa como quien recibe visita en casa. Las recetas son las de la Venezuela de siempre; el cariño, también.",d_p2:"La historia empezó en 2021 como El Placer de Comer. Hoy se llama RIKIKÍ y, desde mayo de 2026, tiene casa nueva en la Av. Praia da Vitória, en Saldanha, para que Lisboa pruebe el verdadero sabor del amor venezolano.",todo_dona:"Confirmar con ella: nombre, de qué ciudad de Venezuela viene, desde cuándo está en Lisboa y cómo nació RIKIKÍ",d_f1:"Recetas venezolanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 en Google",n5:"La dueña",n1:"Carta",n2:"La casa",n3:"Visítanos",n4:"Pedir",h_eye:"Comida callejera venezolana · Saldanha",h1:"El placer",h1b:"de comer",
- h_p:"Arepas, cachapas y empanadas hechas al momento, con la receta de casa. Un rinconcito de Venezuela en el corazón de Lisboa.",h_b1:"Ver las arepas",h_b2:"Cómo llegar",
+es:{n0:"Arepas",sw:"desliza para ver más",d_eye:"Quién está detrás",d_t:"El alma de",todo_dona_n:"Nombre de la dueña",d_p1:"Está todos los días en la barra y en la plancha, recibiendo a cada cliente como visita en casa.",d_p2:"Empezó en 2021 como El Placer de Comer. Desde mayo de 2026, RIKIKÍ tiene casa nueva en Saldanha.",todo_dona:"Confirmar con ella: nombre, de qué ciudad de Venezuela viene, desde cuándo está en Lisboa y cómo nació RIKIKÍ",d_f1:"Recetas venezolanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 en Google",n5:"La dueña",n1:"Carta",n2:"La casa",n3:"Visítanos",n4:"Pedir",h_eye:"Comida callejera venezolana · Saldanha",h1:"El placer",h1b:"de comer",
+ h_p:"Arepas, cachapas y empanadas hechas al momento. Un rinconcito de Venezuela en Lisboa.",h_b1:"Ver las arepas",h_b2:"Cómo llegar",
  h_mode:"Comer · Llevar · Delivery",h_mode2:"Pide en la barra",h_cap:"la Reina Pepiada",h_cap2:"la arepa más pedida",
- p1:"260 opiniones en Google",p2:"Masa de maíz, sin gluten de forma natural",p3:"Tu arepa lista en unos 15 minutos",
- a_eye:"Solo arepas",a_t:"Escoge tu",a_tb:"arepa.",a_p:"Masa de maíz a la plancha, crujiente por fuera y suave por dentro, rellena hasta arriba. Estas son las de la casa.",
+ p1:"260 opiniones en Google",p2:"Maíz, sin gluten",p3:"Tu arepa en ~15 minutos",
+ a_eye:"Solo arepas",a_t:"Escoge tu",a_tb:"arepa.",a_p:"Crujientes por fuera, suaves por dentro y rellenas hasta arriba.",
  chip_fav:"La favorita",chip_new:"Nueva",
- a1:"Pollo mechado a la venezolana con aguacate y mayonesa.",
- a2:"La combinación más icónica: carne mechada, caraotas negras, queso fresco y tajadas.",
- a3:"Carne mechada cocida a fuego lento con queso cheddar fundido.",
- a4:"Pollo mechado a la venezolana con queso cheddar.",
- a5:"Carne mechada, cochino frito, aguacate, tajadas y guasacaca. Una bomba de verdad.",
- a6t:"Recién hecha",a6:"Dorada en la plancha y abierta al momento: escoge el relleno, de la Reina a la 3 de Enero.",
- w_hand:"¿qué es, al final, una arepa?",w1:"Hecha de harina de maíz precocida",w2:"A la plancha o frita",w3:"Crujiente por fuera, suave por dentro",w4:"Rellena con sabores increíbles",w5:"Lista en unos 15 minutos",gf1:"Sin",gf2:"gluten",
- c_eye:"Cachapas",c_t:"Maíz tierno,",c_tb:"queso derritiéndose.",c_p:"La panqueca de maíz tierno de Venezuela, dorada en la plancha y doblada sobre el relleno.",
- c1:"Solo queso. Pura perfección.",c2:"Queso fresco y chicharrón crujiente. Sin complicaciones.",c3:"Caraotas, carne mechada, queso y tajadas. Venezuela en modo cachapa.",c4:"Carne mechada, tajadas y queso, con nata por encima.",
- o_eye:"Para aprovechar",o_t:"Combos de la",o_tb:"casa.",o_p:"Los combos favoritos de quienes nos visitan. También en Uber Eats.",
- o1:"Tu arepa favorita con una bebida fría. Escoge el relleno, escoge la bebida.",o1w:"El más pedido ★",o2t:"Combo RIKIKI para 2",o2:"Dos arepas a escoger y dos bebidas, para un momento RIKIKI en pareja.",o2w:"Para compartir ♡",o3t:"Combo Empanada + Bebida",o3:"Una empanada doradita con la bebida que quieras.",o3w:"Merienda rápida",
- m_tb:"carta.",m_hand:"hecho al momento, en la barra ♡",m_note:"Precios de referencia de nuestra tienda en Uber Eats; en la barra pueden variar.",m_ue:"Pedir en Uber Eats",ask:"Pregunta",items:"opciones",
+ a1:"Pollo mechado, aguacate y mayonesa.",
+ a2:"Carne mechada, caraotas, queso y tajadas.",
+ a3:"Carne mechada con cheddar fundido.",
+ a4:"Pollo mechado con cheddar.",
+ a5:"Carne, cochino frito, aguacate, tajadas y guasacaca.",
+ a6t:"Recién hecha",a6:"Dorada en la plancha, con el relleno que quieras.",
+ w_hand:"¿qué es, al final, una arepa?",w1:"Harina de maíz precocida",w2:"A la plancha o frita",w3:"Crujiente por fuera, suave por dentro",w4:"Rellena con sabores increíbles",w5:"Lista en unos 15 minutos",gf1:"Sin",gf2:"gluten",
+ c_eye:"Cachapas",c_t:"Maíz tierno,",c_tb:"queso derritiéndose.",c_p:"La panqueca de maíz tierno de Venezuela, doblada sobre el relleno.",
+ c1:"Solo queso. Pura perfección.",c2:"Queso fresco y chicharrón crujiente.",c3:"Caraotas, carne, queso y tajadas.",c4:"Carne, tajadas, queso y nata.",
+ o_eye:"Para aprovechar",o_t:"Combos de la",o_tb:"casa.",o_p:"Los favoritos de la casa. También en Uber Eats.",
+ o1:"Tu arepa favorita con una bebida fría.",o1w:"El más pedido ★",o2t:"Combo RIKIKI para 2",o2:"Dos arepas y dos bebidas, a tu gusto.",o2w:"Para compartir ♡",o3t:"Combo Empanada + Bebida",o3:"Una empanada doradita y una bebida.",o3w:"Merienda rápida",
+ m_tb:"carta.",m_hand:"hecho al momento, en la barra ♡",m_note:"Precios de Uber Eats; en la barra pueden variar.",m_ue:"Pedir en Uber Eats",ask:"Pregunta",items:"opciones",
  cap:{arepas:"arepas fritas, rellenas hasta arriba",cachapas:"maíz tierno y queso derretido",picar:"para picar y compartir",beber:"jugos y bebidas de la tierra"},
  ft1:"¡Hasta pronto,",ft2:"ven a probar!",ft_hand:"tu arepa te espera en Saldanha ✦",ft_b1:"Cómo llegar",ft_c:"Contacto",
  i_eye:"La casa",i_t:"Un rinconcito de Venezuela",i_tb:"en Saldanha.",
- i_p1:"En RIKIKÍ cocinamos como en casa: masa de maíz hecha en el día, carne mechada a fuego lento, queso de mano y tajadas. Comida callejera venezolana, sin prisa y con mucho sabor.",
- i_p2:"El local es pequeño y acogedor, con orquídeas —la flor nacional de Venezuela— y buena música. Pides en la barra, te sientas o te lo llevas. Quien extraña su tierra encuentra aquí el sabor de siempre; quien nunca lo ha probado, se vuelve fan.",
+ i_p1:"Cocinamos como en casa: masa de maíz del día, carne a fuego lento y tajadas.",
+ i_p2:"Un local pequeño y acogedor, con orquídeas y buena música. Quien extraña su tierra encuentra el sabor de siempre; quien nunca lo probó, se vuelve fan.",
  todo_story:"Confirmar con el cliente: quiénes son, desde cuándo, de dónde vienen",
  m_eye:"Carta",m_t:"Nuestra",todo_menu:"Confirmar precios de barra y los que faltan (cachapas, Boom, Pío Pío)",
  g_b:"Seguir",q:"“Comida hecha con amor y buena gente.”",q_c:"Jonathan F. · Opinión en Google",
  v_eye:"Visítanos",v_t:"¡Te esperamos!",v_where:"Dirección",v_dir:"Cómo llegar",v_hours:"Horario",v_order:"Pedidos",v_call:"Llamar",
- v_direct:"¿Para llevar? Llámanos y pásate a buscarlo, sin comisiones de las apps.",todo_links:"Confirmar WhatsApp y enlace de Glovo",
+ v_direct:"¿Para llevar? Llámanos y pásate a buscarlo, sin comisiones.",todo_links:"Confirmar WhatsApp y enlace de Glovo",
  f1:"Comida callejera venezolana en Lisboa.",f_h1:"Mar – Vie · 12:00 – 19:30",f_h2:"Sáb · 12:00 – 15:30",f_h3:"Dom y Lun · Cerrado",f_b:"Hecho con maíz, queso y nostalgia.",
  mb1:"Llamar",mb2:"Llegar",mb3:"Pedir ahora",
  open:"Abierto ahora",until:"hasta las ",closed:"Cerrado ahora",opens:"Abre ",at:" a las ",today:"hoy",
  days:["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],closedDay:"Cerrado",
  tabs:{arepas:"Arepas",cachapas:"Cachapas",picar:"Para picar",beber:"Jugos y bebidas"}},
-en:{n0:"Arepas",sw:"swipe to see more",d_eye:"Behind the counter",d_t:"The heart of",todo_dona_n:"Owner's name",d_p1:"She's the one at the counter and on the grill every day, in her chef's jacket, presenting each arepa like she's welcoming guests at home. The recipes are classic Venezuelan; so is the warmth.",d_p2:"It all started in 2021 as El Placer de Comer. Today it's called RIKIKÍ and, since May 2026, has a new home on Av. Praia da Vitória, in Saldanha, giving Lisbon a real taste of Venezuelan love.",todo_dona:"Confirm with her: name, which Venezuelan city she's from, how long she's been in Lisbon and how RIKIKÍ started",d_f1:"Venezuelan recipes",d_f2:"Since 2021 · El Placer de Comer",d_f3:"4.9 on Google",n5:"The owner",n1:"Menu",n2:"Our place",n3:"Visit",n4:"Order",h_eye:"Venezuelan street food · Saldanha",h1:"The pleasure",h1b:"of eating",
- h_p:"Arepas, cachapas and empanadas made to order, from family recipes. A little corner of Venezuela in the heart of Lisbon.",h_b1:"See the arepas",h_b2:"Get directions",
+en:{n0:"Arepas",sw:"swipe to see more",d_eye:"Behind the counter",d_t:"The heart of",todo_dona_n:"Owner's name",d_p1:"She's at the counter and on the grill every day, welcoming each guest like family.",d_p2:"It started in 2021 as El Placer de Comer. Since May 2026, RIKIKÍ has a new home in Saldanha.",todo_dona:"Confirm with her: name, which Venezuelan city she's from, how long she's been in Lisbon and how RIKIKÍ started",d_f1:"Venezuelan recipes",d_f2:"Since 2021 · El Placer de Comer",d_f3:"4.9 on Google",n5:"The owner",n1:"Menu",n2:"Our place",n3:"Visit",n4:"Order",h_eye:"Venezuelan street food · Saldanha",h1:"The pleasure",h1b:"of eating",
+ h_p:"Arepas, cachapas and empanadas made to order. A little corner of Venezuela in Lisbon.",h_b1:"See the arepas",h_b2:"Get directions",
  h_mode:"Eat in · Pickup · Delivery",h_mode2:"Order at the counter",h_cap:"the Reina Pepiada",h_cap2:"our most-ordered arepa",
- p1:"260 Google reviews",p2:"Corn dough, naturally gluten-free",p3:"Your arepa ready in about 15 minutes",
- a_eye:"Just arepas",a_t:"Pick your",a_tb:"arepa.",a_p:"Corn dough grilled on the plancha, crispy outside and soft inside, filled to the top. These are the house favourites.",
+ p1:"260 Google reviews",p2:"Corn, gluten-free",p3:"Your arepa in ~15 minutes",
+ a_eye:"Just arepas",a_t:"Pick your",a_tb:"arepa.",a_p:"Crispy outside, soft inside and filled to the top.",
  chip_fav:"Favourite",chip_new:"New",
- a1:"Venezuelan-style shredded chicken with avocado and mayo.",
- a2:"Venezuela's most iconic combination: slow-cooked shredded beef, black beans, fresh cheese and sweet fried plantain.",
- a3:"Slow-cooked shredded beef with melted cheddar.",
- a4:"Venezuelan-style shredded chicken with cheddar cheese.",
- a5:"Shredded beef, fried pork, avocado, fried plantain and guasacaca. A real bomb.",
- a6t:"Fresh off the grill",a6:"Golden from the plancha and split to order: pick your filling, from Reina to 3 de Enero.",
- w_hand:"so what exactly is an arepa?",w1:"Made from pre-cooked corn flour",w2:"Freshly grilled or fried",w3:"Crispy outside, soft inside",w4:"Filled with all kinds of delicious flavours",w5:"Ready in about 15 minutes",gf1:"Gluten",gf2:"free",
- c_eye:"Cachapas",c_t:"Sweet corn,",c_tb:"melting cheese.",c_p:"Venezuela's young-corn pancake, golden from the plancha and folded over the filling.",
- c1:"Just cheese. Just perfect.",c2:"Fresh cheese and crispy pork crackling. No fuss.",c3:"Black beans, shredded beef, cheese and fried plantain. Venezuela, cachapa-style.",c4:"Shredded beef, fried plantain and cheese, topped with cream.",
- o_eye:"Good deals",o_t:"House",o_tb:"combos.",o_p:"Our guests' favourite combos. Also on Uber Eats.",
- o1:"Your favourite arepa with a cold drink. Pick the filling, pick the drink.",o1w:"Most ordered ★",o2t:"RIKIKI combo for 2",o2:"Two arepas of your choice and two drinks, a RIKIKI moment for two.",o2w:"To share ♡",o3t:"Empanada + drink combo",o3:"A golden empanada with the drink of your choice.",o3w:"Quick snack",
- m_tb:"menu.",m_hand:"made to order, at the counter ♡",m_note:"Reference prices from our Uber Eats store; counter prices may vary.",m_ue:"Order on Uber Eats",ask:"Ask us",items:"options",
+ a1:"Shredded chicken, avocado and mayo.",
+ a2:"Shredded beef, black beans, cheese and plantain.",
+ a3:"Shredded beef with melted cheddar.",
+ a4:"Shredded chicken with cheddar.",
+ a5:"Beef, fried pork, avocado, plantain and guasacaca.",
+ a6t:"Fresh off the grill",a6:"Golden from the grill, with the filling you like.",
+ w_hand:"so what exactly is an arepa?",w1:"Pre-cooked corn flour",w2:"Freshly grilled or fried",w3:"Crispy outside, soft inside",w4:"Filled with all kinds of delicious flavours",w5:"Ready in about 15 minutes",gf1:"Gluten",gf2:"free",
+ c_eye:"Cachapas",c_t:"Sweet corn,",c_tb:"melting cheese.",c_p:"Venezuela's sweet-corn pancake, folded over the filling.",
+ c1:"Just cheese. Just perfect.",c2:"Fresh cheese and crispy pork crackling.",c3:"Black beans, beef, cheese and plantain.",c4:"Beef, plantain, cheese and cream.",
+ o_eye:"Good deals",o_t:"House",o_tb:"combos.",o_p:"House favourites. Also on Uber Eats.",
+ o1:"Your favourite arepa with a cold drink.",o1w:"Most ordered ★",o2t:"RIKIKI combo for 2",o2:"Two arepas and two drinks of your choice.",o2w:"To share ♡",o3t:"Empanada + drink combo",o3:"A golden empanada and a drink.",o3w:"Quick snack",
+ m_tb:"menu.",m_hand:"made to order, at the counter ♡",m_note:"Uber Eats prices; counter prices may vary.",m_ue:"Order on Uber Eats",ask:"Ask us",items:"options",
  cap:{arepas:"fried arepas, filled to the top",cachapas:"sweet corn, melting cheese",picar:"to pick at and share",beber:"juices and drinks from home"},
  ft1:"See you soon,",ft2:"come taste it!",ft_hand:"your arepa is waiting for you in Saldanha ✦",ft_b1:"Get directions",ft_c:"Contact",
  i_eye:"Our place",i_t:"A little corner of Venezuela",i_tb:"in Saldanha.",
- i_p1:"At RIKIKÍ we cook the way we do at home: corn dough made daily, slow-cooked shredded beef, fresh hand-made cheese and fried plantain. Venezuelan street food, unhurried and full of flavour.",
- i_p2:"It's a small, cosy room with orchids — Venezuela's national flower — and good music. Order at the counter, grab a table or take it home. If you miss Venezuela you'll find the taste you know; if you've never tried it, you'll leave a fan.",
+ i_p1:"We cook the way we do at home: corn dough made daily, slow-cooked beef and fried plantain.",
+ i_p2:"A small, cosy room with orchids and good music. Miss Venezuela? You'll find the taste you know. Never tried it? You'll leave a fan.",
  todo_story:"Confirm with the client: who they are, since when, where they're from",
  m_eye:"Menu",m_t:"Our",todo_menu:"Confirm counter prices and the missing ones (cachapas, Boom, Pío Pío)",
  g_b:"Follow",q:"“Food made with love, by good people.”",q_c:"Jonathan F. · Google review",
  v_eye:"Visit",v_t:"Come and see us!",v_where:"Address",v_dir:"Directions",v_hours:"Opening hours",v_order:"Orders",v_call:"Call",
- v_direct:"Taking it away? Call us and pick it up, no app fees.",todo_links:"Confirm WhatsApp and Glovo link",
+ v_direct:"Taking it away? Call us and pick it up, no fees.",todo_links:"Confirm WhatsApp and Glovo link",
  f1:"Venezuelan street food in Lisbon.",f_h1:"Tue – Fri · 12:00 – 19:30",f_h2:"Sat · 12:00 – 15:30",f_h3:"Sun & Mon · Closed",f_b:"Made with corn, cheese and saudade.",
  mb1:"Call",mb2:"Directions",mb3:"Order now",
  open:"Open now",until:"until ",closed:"Closed now",opens:"Opens ",at:" at ",today:"today",
@@ -920,7 +933,7 @@ function apply(){
   tabs();items();hours();setStatus();
 }
 function tabs(){const t=document.getElementById("tabs");t.innerHTML="";
-  Object.entries(T[L].tabs).forEach(([k,v])=>{const b=document.createElement("button");b.className="tab"+(k===cat?" on":"");b.style.setProperty("--tc",TABC[k]);b.setAttribute("role","tab");b.setAttribute("aria-selected",k===cat);b.innerHTML=`<i aria-hidden="true">${TICO[k]}</i>${v}`;b.onclick=()=>{cat=k;tabs();items()};t.appendChild(b)})}
+  Object.entries(T[L].tabs).forEach(([k,v])=>{const b=document.createElement("button");b.className="tab"+(k===cat?" on":"");b.style.setProperty("--tc",TABC[k]);b.setAttribute("role","tab");b.setAttribute("aria-selected",k===cat);b.innerHTML=`<i aria-hidden="true">${TICO[k]}</i>${v}`;b.onclick=()=>{cat=k;tabs();items();if(innerWidth<=620){const y=document.getElementById("mpanel").getBoundingClientRect().top+scrollY-(nav.offsetHeight+t.offsetHeight+16);if(scrollY>y+4)scrollTo({top:y,behavior:"smooth"})};t.querySelector(".on").scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})};t.appendChild(b)})}
 function items(){const list=MENU.filter(x=>x.c===cat),sec=document.getElementById("menu");
   sec.style.background=TBG[cat];sec.style.setProperty("--pc",TABC[cat]);
   document.getElementById("items").innerHTML=list.map((x,i)=>
@@ -936,6 +949,7 @@ document.querySelectorAll(".ph img").forEach(img=>{const miss=()=>img.parentElem
 
 // Menú sólido + barra móvil
 const nav=document.getElementById("nav"),mbar=document.getElementById("mbar");
+document.documentElement.style.setProperty("--navh",nav.offsetHeight+"px");
 const onScroll=()=>{nav.classList.toggle("solid",scrollY>40);mbar.classList.toggle("show",scrollY>innerHeight*.6)};
 onScroll();addEventListener("scroll",onScroll,{passive:true});
 
@@ -958,8 +972,12 @@ if(!still&&par.length){let tick=false;const run=()=>{const vh=innerHeight;par.fo
   sky.innerHTML=h})();
 
 // Vídeo de la orquídea: se carga solo al acercarse y se pausa fuera de pantalla
-(function(){const vs=["vbg","vreel"].map(i=>document.getElementById(i)).filter(Boolean);if(!vs.length||still)return;
-  const io2=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:"200px 0px"});vs.forEach(v=>io2.observe(v))})();
+// Vídeo de la orquídea: se reproduce solo al verlo; si el teléfono lo bloquea (modo ahorro), sale un botón ▶
+(function(){const vs=["vbg","vreel"].map(i=>document.getElementById(i)).filter(Boolean);if(!vs.length)return;
+  const reel=document.querySelector(".reel");
+  const go=v=>{if(!v.src){v.src=v.dataset.src;v.load()}v.muted=true;v.defaultMuted=true;const p=v.play();if(p)p.then(()=>reel.classList.remove("paused")).catch(()=>{if(v.id==="vreel")reel.classList.add("paused")})};
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)go(v);else v.pause()}),{rootMargin:"300px 0px"});vs.forEach(v=>io2.observe(v));
+  reel.addEventListener("click",()=>{const v=vs.find(x=>x.id==="vreel");if(v.paused){vs.forEach(go)}else{vs.forEach(x=>x.pause());reel.classList.add("paused")}})})();
 
 // Puntitos de los carruseles del móvil
 document.querySelectorAll(".sdots").forEach(d=>{const r=document.getElementById(d.dataset.for);if(!r)return;const n=r.children.length;d.innerHTML="<i></i>".repeat(n);const dots=[...d.children];
