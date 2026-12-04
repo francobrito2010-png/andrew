@@ -266,6 +266,32 @@
   .tag{display:inline-block;font:600 10px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--verde);background:var(--menta);border-radius:99px;padding:3px 8px}
   .tag.new{background:var(--rosa);color:#7a3c4a}
   .tag.fav{background:var(--lima);color:var(--bosque)}
+  .book{max-width:1000px;margin:0 auto}
+  .bpages{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .bpage{position:relative;display:block;padding:0;border:0;background:#fff;border-radius:18px;overflow:hidden;cursor:zoom-in;box-shadow:0 30px 60px -34px rgba(31,51,39,.6);transition:transform .45s var(--ease),box-shadow .45s}
+  .bpage:hover{transform:translateY(-6px);box-shadow:0 40px 70px -34px rgba(31,51,39,.6)}
+  .bpage img{display:block;width:100%;height:auto}
+  .bpage .pg{position:absolute;right:12px;bottom:12px;background:rgba(31,51,39,.82);color:var(--nata);font:600 10px Inter;letter-spacing:.1em;padding:5px 10px;border-radius:999px}
+  .bbar{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:22px}
+  .bbar .hand{font-size:22px;color:var(--gris)}
+  .bbar .sdots{display:none;margin:0}
+  .lb{position:fixed;inset:0;z-index:200;background:rgba(20,32,25,.94);display:flex;flex-direction:column;opacity:0;transition:opacity .3s}
+  .lb.open{opacity:1}
+  .lb[hidden]{display:none}
+  .lbtrack{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+  .lbtrack::-webkit-scrollbar{display:none}
+  .lbslide{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:60px 16px 16px;overflow:auto}
+  .lbslide img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px;cursor:zoom-in;box-shadow:0 30px 80px -30px #000}
+  .lbslide.zoom{align-items:flex-start;justify-content:flex-start}
+  .lbslide.zoom img{max-width:none;max-height:none;width:220%;cursor:zoom-out}
+  .lbx{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--nata);color:var(--bosque);font-size:18px;cursor:pointer}
+  .lbn{position:absolute;top:50%;z-index:2;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:0;background:rgba(247,241,230,.9);color:var(--bosque);font-size:28px;line-height:1;cursor:pointer}
+  .lbn.prev{left:18px}.lbn.next{right:18px}
+  .lbfoot{display:flex;justify-content:center;align-items:center;gap:14px;padding:12px 16px calc(16px + env(safe-area-inset-bottom));color:rgba(247,241,230,.75);font-size:12px}
+  .lbfoot .sdots{display:flex;margin:0}
+  .lbfoot .sdots i{background:rgba(247,241,230,.3)}
+  .lbfoot .sdots i.on{background:var(--nata)}
+  .mnav{display:none}
   .menu .note{text-align:center;color:var(--gris);font-size:13px;margin-top:40px;line-height:1.8}
   .menu .note a{text-decoration:underline;text-underline-offset:3px}
   @keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -459,6 +485,19 @@
     .dona .name{font-size:32px}
     .quote{padding:60px 0}
     .quote .rhint{font-size:22px}
+    .bpages{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:4px 22px 12px;scroll-padding:0 22px;scrollbar-width:none;overscroll-behavior-x:contain}
+    .bpages::-webkit-scrollbar{display:none}
+    .bpage{scroll-snap-align:center}
+    .bpage:hover{transform:none}
+    .bbar{margin-top:10px}
+    .bbar .sdots{display:flex}
+    .bbar .hand{font-size:19px}
+    .lbn{display:none}
+    .lbslide{padding:64px 8px 8px}
+    /* Botón "Menu" en el centro de la barra de arriba */
+    .mnav{display:inline-flex;align-items:center;gap:6px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:32px;padding:0 13px;border-radius:999px;background:var(--bosque);color:var(--nata);font:600 10.5px Inter;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 6px 16px -8px rgba(31,51,39,.6)}
+    .mnav svg{width:11px;height:11px;color:var(--lima)}
+    nav .wrap{position:relative}
     .reels,.cpages{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-22px;margin-right:-22px;padding:4px 22px 10px;scroll-padding:0 22px;scrollbar-width:none;overscroll-behavior-x:contain}
     .reels::-webkit-scrollbar,.cpages::-webkit-scrollbar{display:none}
     .rcard,.cpage{scroll-snap-align:start}
@@ -503,6 +542,7 @@
       <svg class="em" aria-hidden="true"><use href="#emblem"/></svg>
       <img src="img/logo.webp" alt="RIKIKÍ · O prazer de comer" width="70" height="46">
     </a>
+    <a href="#menu" class="mnav"><svg aria-hidden="true"><use href="#sparkf"/></svg><span data-i="n1">Menu</span></a>
     <div class="links">
       <a class="l" href="#arepas" data-i="n0">Arepas</a>
       <a class="l" href="#menu" data-i="n1">Menu</a>
@@ -703,38 +743,27 @@
       <h2><span data-i="m_t">A nossa</span> <em data-i="m_tb">carta.</em></h2>
       <p class="hand" data-i="m_hand">feito na hora, ao balcão ♡</p>
     </div>
-    <div class="tabs rv" id="tabs" role="tablist"></div>
-    <div class="mgrid">
-      <div class="mpanel rv" id="mpanel">
-        <figure class="ph"><img id="mimg" src="img/arepa-reina.webp" alt="" loading="lazy" width="1000" height="760"></figure>
-        <div class="cap"><span class="hand" id="mcap"></span><small id="mcount"></small></div>
-        <span class="doo tw" style="width:30px;height:30px;right:30px;top:30px" aria-hidden="true"><svg><use href="#spark"/></svg></span>
-        <span class="doo tw s3" style="width:14px;height:14px;right:64px;top:62px" aria-hidden="true"><svg><use href="#sparkf"/></svg></span>
-        <span class="doo pink tw s2" style="width:24px;height:22px;left:30px;bottom:86px" aria-hidden="true"><svg><use href="#heart"/></svg></span>
+    <div class="book rv">
+      <div class="bpages" id="bpages">
+        <button class="bpage" type="button" data-p="0" aria-label="Ver página 1 do menu"><img src="img/menu-1.webp" alt="Menu RIKIKÍ, página 1: tequeños, arepas, empanadas e cachapas com preços" width="1131" height="1600" loading="lazy"><span class="pg">1/2</span></button>
+        <button class="bpage" type="button" data-p="1" aria-label="Ver página 2 do menu"><img src="img/menu-2.webp" alt="Menu RIKIKÍ, página 2: bebidas e extras com preços" width="1131" height="1600" loading="lazy"><span class="pg">2/2</span></button>
       </div>
-      <div class="mlist" id="items" role="tabpanel"></div>
     </div>
-    <p class="note"><span data-i="m_note">Preços ao balcão, IVA incluído. No Uber Eats os preços são outros.</span> <a href="https://www.ubereats.com/pt-en/store/rikiki/vfYoeWM6SjSlcr6A1utdkQ" target="_blank" rel="noopener" data-i="m_ue">Pedir no Uber Eats</a></p>
-    <div class="carta rv">
-      <span class="doo tw" style="width:28px;height:28px;right:26px;top:24px" aria-hidden="true"><svg><use href="#spark"/></svg></span>
-      <span class="doo pink tw s2" style="width:14px;height:14px;right:60px;top:56px" aria-hidden="true"><svg><use href="#sparkf"/></svg></span>
-      <div class="chead">
-        <span class="eyebrow" data-i="co_eye">A carta da casa</span>
-        <h3><span data-i="co_t">O nosso menu,</span> <em data-i="co_tb">desenhado por nós.</em></h3>
-        <p class="hand" data-i="co_hand">para ver, guardar e partilhar ♡</p>
-        <div class="cbtns">
-          <a class="btn btn-dark" href="menu/RIKIKI-menu.pdf" download="RIKIKI-menu.pdf"><span data-i="co_pdf">Descarregar PDF</span><span class="arrow">↓</span></a>
-          <a class="btn btn-ghost" href="menu/RIKIKI-menu.pdf" target="_blank" rel="noopener" data-i="co_view">Abrir o menu</a>
-        </div>
-      </div>
-      <div class="cpages" id="cpages">
-        <a href="img/menu-1.webp" target="_blank" rel="noopener" class="cpage"><img src="img/menu-1.webp" alt="Menu RIKIKÍ: tequeños, arepas, empanadas e cachapas com preços" loading="lazy" width="1131" height="1600"><span class="pg">1/2</span></a>
-        <a href="img/menu-2.webp" target="_blank" rel="noopener" class="cpage"><img src="img/menu-2.webp" alt="Menu RIKIKÍ: bebidas e extras com preços" loading="lazy" width="1131" height="1600"><span class="pg">2/2</span></a>
-      </div>
-      <div class="swipe" aria-hidden="true"><span class="hand" data-i="sw">desliza para ver mais</span><span class="sarrow">→</span><span class="sdots" data-for="cpages"></span></div>
-    </div>
+    <div class="bbar"><span class="sdots" data-for="bpages"></span><span class="hand" data-i="m_tap">toca para ver em grande</span></div>
+    <p class="note"><span data-i="m_note">Preços ao balcão, IVA incluído.</span> <a href="https://www.ubereats.com/pt-en/store/rikiki/vfYoeWM6SjSlcr6A1utdkQ" target="_blank" rel="noopener" data-i="m_ue">Pedir no Uber Eats</a></p>
   </div>
 </section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Menu RIKIKÍ" hidden>
+  <button class="lbx" type="button" aria-label="Fechar">✕</button>
+  <div class="lbtrack" id="lbtrack">
+    <div class="lbslide"><img src="img/menu-1.webp" alt="Menu RIKIKÍ, página 1" width="1131" height="1600"></div>
+    <div class="lbslide"><img src="img/menu-2.webp" alt="Menu RIKIKÍ, página 2" width="1131" height="1600"></div>
+  </div>
+  <button class="lbn prev" type="button" aria-label="Página anterior">‹</button>
+  <button class="lbn next" type="button" aria-label="Página seguinte">›</button>
+  <div class="lbfoot"><span class="sdots" data-for="lbtrack"></span><span class="lbhint" data-i="m_zoom">toca na página para aproximar</span></div>
+</div>
 
 <section class="gallery" aria-label="Galeria">
   <div class="gal">
@@ -835,7 +864,7 @@
 
 <script>
 const T={
-pt:{n0:"Arepas",co_eye:"A carta da casa",co_t:"O nosso menu,",co_tb:"desenhado por nós.",co_hand:"para ver, guardar e partilhar ♡",co_pdf:"Descarregar PDF",co_view:"Abrir o menu",r_hint:"e quem já provou, conta assim ↓",sw:"desliza para ver mais",d_eye:"Quem está por trás",d_t:"A alma do",todo_dona_n:"Nome da dona",d_p1:"Está todos os dias ao balcão e na chapa, a receber cada cliente como visita em casa.",d_p2:"Começou em 2021 como El Placer de Comer. Desde maio de 2026, o RIKIKÍ tem casa nova em Saldanha.",todo_dona:"Confirmar com ela: nome, de que cidade da Venezuela vem, desde quando está em Lisboa e como nasceu o RIKIKÍ",d_f1:"Receitas venezuelanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 no Google",n5:"A dona",n1:"Menu",n2:"A casa",n3:"Visitar",n4:"Pedir",h_eye:"Comida de rua venezuelana · Saldanha",h1:"O prazer",h1b:"de comer",
+pt:{n0:"Arepas",m_tap:"toca para ver em grande",m_zoom:"toca na página para aproximar",co_eye:"A carta da casa",co_t:"O nosso menu,",co_tb:"desenhado por nós.",co_hand:"para ver, guardar e partilhar ♡",co_pdf:"Descarregar PDF",co_view:"Abrir o menu",r_hint:"e quem já provou, conta assim ↓",sw:"desliza para ver mais",d_eye:"Quem está por trás",d_t:"A alma do",todo_dona_n:"Nome da dona",d_p1:"Está todos os dias ao balcão e na chapa, a receber cada cliente como visita em casa.",d_p2:"Começou em 2021 como El Placer de Comer. Desde maio de 2026, o RIKIKÍ tem casa nova em Saldanha.",todo_dona:"Confirmar com ela: nome, de que cidade da Venezuela vem, desde quando está em Lisboa e como nasceu o RIKIKÍ",d_f1:"Receitas venezuelanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 no Google",n5:"A dona",n1:"Menu",n2:"A casa",n3:"Visitar",n4:"Pedir",h_eye:"Comida de rua venezuelana · Saldanha",h1:"O prazer",h1b:"de comer",
  h_p:"Arepas, cachapas e empanadas feitas na hora. Um cantinho da Venezuela em Lisboa.",h_b1:"Ver as arepas",h_b2:"Como chegar",
  h_mode:"Comer · Levar · Entrega",h_mode2:"Pede ao balcão",h_cap:"a Reina Pepiada",h_cap2:"a arepa mais pedida",
  p1:"260 opiniões no Google",p2:"Milho, sem glúten",p3:"A tua arepa em ~15 minutos",
@@ -852,7 +881,7 @@ pt:{n0:"Arepas",co_eye:"A carta da casa",co_t:"O nosso menu,",co_tb:"desenhado p
  c1:"Só queijo. Só perfeição.",c2:"Queijo fresco e torresmo estaladiço.",c3:"Feijão preto, carne, queijo e banana frita.",c4:"Carne, banana frita, queijo e nata.",
  o_eye:"Para aproveitar",o_t:"Combos da",o_tb:"casa.",o_p:"Os favoritos da casa. Também no Uber Eats.",
  o1:"A tua arepa favorita com uma bebida fresca.",o1w:"O mais pedido ★",o2t:"Combo RIKIKI para 2",o2:"Duas arepas e duas bebidas, à tua escolha.",o2w:"Para partilhar ♡",o3t:"Combo Empanada + Bebida",o3:"Uma empanada dourada e uma bebida.",o3w:"Lanche rápido",
- m_tb:"carta.",m_hand:"feito na hora, ao balcão ♡",m_note:"Preços ao balcão, IVA incluído. No Uber Eats os preços são outros.",m_ue:"Pedir no Uber Eats",ask:"Pergunta",items:"opções",
+ m_tb:"carta.",m_hand:"feito na hora, ao balcão ♡",m_note:"Preços ao balcão, IVA incluído.",m_ue:"Pedir no Uber Eats",ask:"Pergunta",items:"opções",
  cap:{arepas:"sem glúten, recheadas até cima",cachapas:"milho doce e queijo a derreter",empanadas:"douradas e estaladiças",picar:"para picar e partilhar",beber:"sumos e bebidas da terra"},
  ft1:"Até já,",ft2:"vem provar!",ft_hand:"a tua arepa está à tua espera em Saldanha ✦",ft_b1:"Como chegar",ft_c:"Contacto",
  i_eye:"A casa",i_t:"Um cantinho da Venezuela",i_tb:"em Saldanha.",
@@ -868,7 +897,7 @@ pt:{n0:"Arepas",co_eye:"A carta da casa",co_t:"O nosso menu,",co_tb:"desenhado p
  open:"Aberto agora",until:"até às ",closed:"Fechado agora",opens:"Abre ",at:" às ",today:"hoje",
  days:["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"],closedDay:"Encerrado",
  tabs:{arepas:"Arepas",cachapas:"Cachapas",empanadas:"Empanadas",picar:"Petiscos",beber:"Bebidas"}},
-es:{n0:"Arepas",co_eye:"La carta de la casa",co_t:"Nuestro menú,",co_tb:"diseñado por nosotros.",co_hand:"para ver, guardar y compartir ♡",co_pdf:"Descargar PDF",co_view:"Abrir el menú",r_hint:"y quien ya lo probó, lo cuenta así ↓",sw:"desliza para ver más",d_eye:"Quién está detrás",d_t:"El alma de",todo_dona_n:"Nombre de la dueña",d_p1:"Está todos los días en la barra y en la plancha, recibiendo a cada cliente como visita en casa.",d_p2:"Empezó en 2021 como El Placer de Comer. Desde mayo de 2026, RIKIKÍ tiene casa nueva en Saldanha.",todo_dona:"Confirmar con ella: nombre, de qué ciudad de Venezuela viene, desde cuándo está en Lisboa y cómo nació RIKIKÍ",d_f1:"Recetas venezolanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 en Google",n5:"La dueña",n1:"Carta",n2:"La casa",n3:"Visítanos",n4:"Pedir",h_eye:"Comida callejera venezolana · Saldanha",h1:"El placer",h1b:"de comer",
+es:{n0:"Arepas",m_tap:"toca para verla en grande",m_zoom:"toca la página para acercar",co_eye:"La carta de la casa",co_t:"Nuestro menú,",co_tb:"diseñado por nosotros.",co_hand:"para ver, guardar y compartir ♡",co_pdf:"Descargar PDF",co_view:"Abrir el menú",r_hint:"y quien ya lo probó, lo cuenta así ↓",sw:"desliza para ver más",d_eye:"Quién está detrás",d_t:"El alma de",todo_dona_n:"Nombre de la dueña",d_p1:"Está todos los días en la barra y en la plancha, recibiendo a cada cliente como visita en casa.",d_p2:"Empezó en 2021 como El Placer de Comer. Desde mayo de 2026, RIKIKÍ tiene casa nueva en Saldanha.",todo_dona:"Confirmar con ella: nombre, de qué ciudad de Venezuela viene, desde cuándo está en Lisboa y cómo nació RIKIKÍ",d_f1:"Recetas venezolanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 en Google",n5:"La dueña",n1:"Carta",n2:"La casa",n3:"Visítanos",n4:"Pedir",h_eye:"Comida callejera venezolana · Saldanha",h1:"El placer",h1b:"de comer",
  h_p:"Arepas, cachapas y empanadas hechas al momento. Un rinconcito de Venezuela en Lisboa.",h_b1:"Ver las arepas",h_b2:"Cómo llegar",
  h_mode:"Comer · Llevar · Delivery",h_mode2:"Pide en la barra",h_cap:"la Reina Pepiada",h_cap2:"la arepa más pedida",
  p1:"260 opiniones en Google",p2:"Maíz, sin gluten",p3:"Tu arepa en ~15 minutos",
@@ -885,7 +914,7 @@ es:{n0:"Arepas",co_eye:"La carta de la casa",co_t:"Nuestro menú,",co_tb:"diseñ
  c1:"Solo queso. Pura perfección.",c2:"Queso fresco y chicharrón crujiente.",c3:"Caraotas, carne, queso y tajadas.",c4:"Carne, tajadas, queso y nata.",
  o_eye:"Para aprovechar",o_t:"Combos de la",o_tb:"casa.",o_p:"Los favoritos de la casa. También en Uber Eats.",
  o1:"Tu arepa favorita con una bebida fría.",o1w:"El más pedido ★",o2t:"Combo RIKIKI para 2",o2:"Dos arepas y dos bebidas, a tu gusto.",o2w:"Para compartir ♡",o3t:"Combo Empanada + Bebida",o3:"Una empanada doradita y una bebida.",o3w:"Merienda rápida",
- m_tb:"carta.",m_hand:"hecho al momento, en la barra ♡",m_note:"Precios en la barra, IVA incluido. En Uber Eats los precios son otros.",m_ue:"Pedir en Uber Eats",ask:"Pregunta",items:"opciones",
+ m_tb:"carta.",m_hand:"hecho al momento, en la barra ♡",m_note:"Precios en la barra, IVA incluido.",m_ue:"Pedir en Uber Eats",ask:"Pregunta",items:"opciones",
  cap:{arepas:"sin gluten, rellenas hasta arriba",cachapas:"maíz tierno y queso derretido",empanadas:"doraditas y crujientes",picar:"para picar y compartir",beber:"jugos y bebidas de la tierra"},
  ft1:"¡Hasta pronto,",ft2:"ven a probar!",ft_hand:"tu arepa te espera en Saldanha ✦",ft_b1:"Cómo llegar",ft_c:"Contacto",
  i_eye:"La casa",i_t:"Un rinconcito de Venezuela",i_tb:"en Saldanha.",
@@ -901,7 +930,7 @@ es:{n0:"Arepas",co_eye:"La carta de la casa",co_t:"Nuestro menú,",co_tb:"diseñ
  open:"Abierto ahora",until:"hasta las ",closed:"Cerrado ahora",opens:"Abre ",at:" a las ",today:"hoy",
  days:["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],closedDay:"Cerrado",
  tabs:{arepas:"Arepas",cachapas:"Cachapas",empanadas:"Empanadas",picar:"Para picar",beber:"Bebidas"}},
-en:{n0:"Arepas",co_eye:"Our printed menu",co_t:"Our menu,",co_tb:"designed by us.",co_hand:"to view, save and share ♡",co_pdf:"Download PDF",co_view:"Open the menu",r_hint:"and here's what our guests say ↓",sw:"swipe to see more",d_eye:"Behind the counter",d_t:"The heart of",todo_dona_n:"Owner's name",d_p1:"She's at the counter and on the grill every day, welcoming each guest like family.",d_p2:"It started in 2021 as El Placer de Comer. Since May 2026, RIKIKÍ has a new home in Saldanha.",todo_dona:"Confirm with her: name, which Venezuelan city she's from, how long she's been in Lisbon and how RIKIKÍ started",d_f1:"Venezuelan recipes",d_f2:"Since 2021 · El Placer de Comer",d_f3:"4.9 on Google",n5:"The owner",n1:"Menu",n2:"Our place",n3:"Visit",n4:"Order",h_eye:"Venezuelan street food · Saldanha",h1:"The pleasure",h1b:"of eating",
+en:{n0:"Arepas",m_tap:"tap to see it bigger",m_zoom:"tap the page to zoom",co_eye:"Our printed menu",co_t:"Our menu,",co_tb:"designed by us.",co_hand:"to view, save and share ♡",co_pdf:"Download PDF",co_view:"Open the menu",r_hint:"and here's what our guests say ↓",sw:"swipe to see more",d_eye:"Behind the counter",d_t:"The heart of",todo_dona_n:"Owner's name",d_p1:"She's at the counter and on the grill every day, welcoming each guest like family.",d_p2:"It started in 2021 as El Placer de Comer. Since May 2026, RIKIKÍ has a new home in Saldanha.",todo_dona:"Confirm with her: name, which Venezuelan city she's from, how long she's been in Lisbon and how RIKIKÍ started",d_f1:"Venezuelan recipes",d_f2:"Since 2021 · El Placer de Comer",d_f3:"4.9 on Google",n5:"The owner",n1:"Menu",n2:"Our place",n3:"Visit",n4:"Order",h_eye:"Venezuelan street food · Saldanha",h1:"The pleasure",h1b:"of eating",
  h_p:"Arepas, cachapas and empanadas made to order. A little corner of Venezuela in Lisbon.",h_b1:"See the arepas",h_b2:"Get directions",
  h_mode:"Eat in · Pickup · Delivery",h_mode2:"Order at the counter",h_cap:"the Reina Pepiada",h_cap2:"our most-ordered arepa",
  p1:"260 Google reviews",p2:"Corn, gluten-free",p3:"Your arepa in ~15 minutes",
@@ -918,7 +947,7 @@ en:{n0:"Arepas",co_eye:"Our printed menu",co_t:"Our menu,",co_tb:"designed by us
  c1:"Just cheese. Just perfect.",c2:"Fresh cheese and crispy pork crackling.",c3:"Black beans, beef, cheese and plantain.",c4:"Beef, plantain, cheese and cream.",
  o_eye:"Good deals",o_t:"House",o_tb:"combos.",o_p:"House favourites. Also on Uber Eats.",
  o1:"Your favourite arepa with a cold drink.",o1w:"Most ordered ★",o2t:"RIKIKI combo for 2",o2:"Two arepas and two drinks of your choice.",o2w:"To share ♡",o3t:"Empanada + drink combo",o3:"A golden empanada and a drink.",o3w:"Quick snack",
- m_tb:"menu.",m_hand:"made to order, at the counter ♡",m_note:"Counter prices, VAT included. Uber Eats prices differ.",m_ue:"Order on Uber Eats",ask:"Ask us",items:"options",
+ m_tb:"menu.",m_hand:"made to order, at the counter ♡",m_note:"Counter prices, VAT included.",m_ue:"Order on Uber Eats",ask:"Ask us",items:"options",
  cap:{arepas:"gluten-free, filled to the top",cachapas:"sweet corn, melting cheese",empanadas:"golden and crispy",picar:"to pick at and share",beber:"juices and drinks from home"},
  ft1:"See you soon,",ft2:"come taste it!",ft_hand:"your arepa is waiting for you in Saldanha ✦",ft_b1:"Get directions",ft_c:"Contact",
  i_eye:"Our place",i_t:"A little corner of Venezuela",i_tb:"in Saldanha.",
@@ -935,43 +964,6 @@ en:{n0:"Arepas",co_eye:"Our printed menu",co_t:"Our menu,",co_tb:"designed by us
  days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],closedDay:"Closed",
  tabs:{arepas:"Arepas",cachapas:"Cachapas",empanadas:"Empanadas",picar:"To share",beber:"Drinks"}}
 };
-// Carta oficial de RIKIKÍ (menú impreso que comparten por WhatsApp, dic. 2026). Precios de balcão, IVA incluído.
-// t:1 = marcado con ★ en su menú.
-const D=(pt,es,en)=>({pt,es,en});
-const MENU=[
- {c:"arepas",n:"Reina Pepiada",p:"9,50",d:D("Frango desfiado com pasta de maionese e abacate.","Pollo mechado con mayonesa y aguacate.","Shredded chicken with mayonnaise and avocado.")},
- {c:"arepas",n:"Pabellón",p:"10,50",t:1,d:D("Carne desfiada, feijão preto, queijo e banana frita.","Carne mechada, caraotas, queso y tajadas.","Shredded beef, black beans, cheese and fried plantain.")},
- {c:"arepas",n:"Pelúa",p:"10,00",d:D("Carne de vaca desfiada e queijo amarelo.","Carne mechada y queso amarillo.","Shredded beef with cheddar cheese.")},
- {c:"arepas",n:"Catira",p:"10,00",d:D("Frango desfiado e queijo amarelo.","Pollo mechado y queso amarillo.","Shredded chicken and cheddar cheese.")},
- {c:"arepas",n:"3 de Enero",p:"12,00",d:D("Banana frita, queijo grelhado, abacate e carne de porco.","Tajadas, queso a la plancha, aguacate y cochino.","Fried plantain, grilled cheese, avocado and pork.")},
- {c:"cachapas",n:"Sifrina",p:"12,00",t:1,v:1,d:D("Cachapa com queijo fresco latino.","Cachapa con queso de mano.","Sweet corn pancake with fresh white cheese.")},
- {c:"cachapas",n:"Junkito",p:"16,00",d:D("Queijo de mão e carne de porco frita à moda venezuelana.","Queso de mano y cochino frito a la venezolana.","Fresh cheese and Venezuelan-style fried pork.")},
- {c:"cachapas",n:"Veneka",p:"16,00",t:1,d:D("Feijão preto, carne desfiada, queijo e banana frita.","Caraotas, carne mechada, queso y tajadas.","Black beans, shredded beef, cheese and fried plantain.")},
- {c:"empanadas",n:"Mechada",p:"4,50",d:D("Carne desfiada.","Carne mechada.","Shredded beef.")},
- {c:"empanadas",n:"Pollo",p:"4,50",d:D("Frango guisado.","Pollo guisado.","Stewed chicken.")},
- {c:"empanadas",n:"Queso",p:"4,50",t:1,v:1,d:D("Queijo branco fresco.","Queso blanco fresco.","Fresh white cheese.")},
- {c:"empanadas",n:"Tajadas con queso",p:"5,00",t:1,v:1,d:D("Banana-pão frita com queijo.","Tajadas con queso.","Fried sweet plantain with cheese.")},
- {c:"empanadas",n:"Catira",p:"5,00",d:D("Frango guisado com queijo.","Pollo guisado con queso.","Stewed chicken with cheese.")},
- {c:"empanadas",n:"Pelúa",p:"5,00",d:D("Carne desfiada com queijo.","Carne mechada con queso.","Shredded beef with cheese.")},
- {c:"empanadas",n:"Pabellón",p:"6,00",t:1,d:D("Carne desfiada, feijão preto, queijo e banana frita.","Carne mechada, caraotas, queso y tajadas.","Shredded beef, black beans, cheese and fried plantain.")},
- {c:"picar",n:"Tequeños (5 un.)",p:"6,50",t:1,v:1,d:D("Palitos de queijo fritos.","Palitos de queso fritos.","Fried cheese sticks.")},
- {c:"picar",n:"Tajadas con queso",p:"6,00",t:1,v:1,d:D("Banana-pão doce frita com queijo branco fresco ralado.","Tajadas con queso blanco rallado.","Sweet fried plantain with grated fresh cheese.")},
- {c:"picar",n:"Molho pequeno",p:"0,50",d:D("Guasacaca, alho ou picante.","Guasacaca, ajo o picante.","Guasacaca, garlic or spicy.")},
- {c:"picar",n:"Molho grande",p:"1,00",d:D("Guasacaca, alho ou picante.","Guasacaca, ajo o picante.","Guasacaca, garlic or spicy.")},
- {c:"beber",n:"Jugo de parchita",p:"4,00",d:D("Sumo de maracujá.","Jugo de parchita.","Passion fruit juice.")},
- {c:"beber",n:"Papelón con limón",p:"4,00",d:D("Bebida de cana-de-açúcar com lima.","Papelón con limón.","Sugar cane and lime drink.")},
- {c:"beber",n:"Chicha",p:"5,00",t:1,d:D("Bebida de arroz, leite e leite condensado.","Chicha de arroz, leche y leche condensada.","Rice, milk and condensed milk drink.")},
- {c:"beber",n:"Malta",p:"3,00",d:D("Bebida venezuelana de malte.","Malta venezolana.","Venezuelan malt drink.")},
- {c:"beber",n:"Frescolita",p:"3,00",d:D("Refrigerante venezuelano.","El refresco venezolano.","Venezuelan soft drink.")},
- {c:"beber",n:"Polarcita",p:"3,50",d:D("Cerveja venezuelana.","Cerveza venezolana.","Venezuelan beer.")},
- {c:"beber",n:"Refrigerantes",p:"2,00",d:D("Refrigerantes portugueses.","Refrescos portugueses.","Portuguese soft drinks.")},
- {c:"beber",n:"Água",p:"1,80",d:D("Água mineral.","Agua mineral.","Mineral water.")},
- {c:"beber",n:"Pedras",p:"2,00",d:D("Água com gás.","Agua con gas.","Sparkling water.")}
-];
-const MIMG={arepas:["img/arepa-reina.webp","Arepa Reina Pepiada"],cachapas:["img/cachapa-sifrina.webp","Cachapa Sifrina"],empanadas:["img/empanadas.webp","Empanadas douradas"],picar:["img/entradas.webp","Tequeños e tajadas"],beber:["img/chicha.webp","Chicha venezuelana"]};
-const TICO={arepas:"✦",cachapas:"♡",empanadas:"◐",picar:"✺",beber:"☼"};
-const TABC={arepas:"var(--aqua)",cachapas:"var(--melo)",empanadas:"var(--pista)",picar:"var(--rosa)",beber:"var(--lila)"};
-const TBG={arepas:"var(--aqua-2)",cachapas:"var(--melo-2)",empanadas:"#EEF0DA",picar:"var(--rosa-2)",beber:"var(--lila-2)"};
 // Horario real (Google Maps, dic. 2026). Índice 0 = lunes.
 const HOURS=[null,["12:00","19:30"],["12:00","19:30"],["12:00","19:30"],["12:00","19:30"],["12:00","15:30"],null];
 let L="pt",cat="arepas";
@@ -988,17 +980,8 @@ function apply(){
   document.documentElement.lang=L;
   document.querySelectorAll("[data-i]").forEach(e=>{const v=T[L][e.dataset.i];if(v)e.textContent=v});
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
-  tabs();items();hours();setStatus();
+  hours();setStatus();
 }
-function tabs(){const t=document.getElementById("tabs");t.innerHTML="";
-  Object.entries(T[L].tabs).forEach(([k,v])=>{const b=document.createElement("button");b.className="tab"+(k===cat?" on":"");b.style.setProperty("--tc",TABC[k]);b.setAttribute("role","tab");b.setAttribute("aria-selected",k===cat);b.innerHTML=`<i aria-hidden="true">${TICO[k]}</i>${v}`;b.onclick=()=>{cat=k;tabs();items();if(innerWidth<=620){const y=document.getElementById("mpanel").getBoundingClientRect().top+scrollY-(nav.offsetHeight+t.offsetHeight+16);if(scrollY>y+4)scrollTo({top:y,behavior:"smooth"})};t.querySelector(".on").scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})};t.appendChild(b)})}
-function items(){const list=MENU.filter(x=>x.c===cat),sec=document.getElementById("menu");
-  sec.style.background=TBG[cat];sec.style.setProperty("--pc",TABC[cat]);
-  document.getElementById("items").innerHTML=list.map((x,i)=>
-  `<div class="item" style="animation-delay:${i*55}ms"><h3>${x.n}${x.t?`<span class="tag fav" title="${T[L].chip_fav}">★</span>`:''}${x.nw?`<span class="tag new">${T[L].chip_new}</span>`:''}${x.v?'<span class="tag">Veg</span>':''}</h3><p>${x.d[L]}</p>${x.p?`<span class="price">€${x.p}</span>`:`<span class="price ask">${T[L].ask}</span>`}</div>`).join("");
-  const im=document.getElementById("mimg"),[src,alt]=MIMG[cat];
-  if(!im.src.endsWith(src)){im.classList.add("fade");setTimeout(()=>{im.src=src;im.alt=alt;im.onload=()=>im.classList.remove("fade")},250)}else im.alt=alt;
-  document.getElementById("mcap").textContent=T[L].cap[cat];document.getElementById("mcount").textContent=list.length+" "+T[L].items}
 function hours(){const {d}=lisbonNow();
   document.getElementById("hours").innerHTML=T[L].days.map((n,i)=>`<div class="${i===d?'today':''}"><span>${n}</span><span>${HOURS[i]?HOURS[i].join(" – "):T[L].closedDay}</span></div>`).join("")}
 
@@ -1048,6 +1031,19 @@ const MUS=(function(){const a=new Audio("img/musica.m4a");a.loop=true;a.preload=
   btns.forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();e.preventDefault();first.done=1;["pointerdown","touchstart","keydown"].forEach(t=>removeEventListener(t,first,true));toggle()}));
   a.addEventListener("play",ui);a.addEventListener("pause",ui);ui();
   return{toggle,pause:stop,audio:a}})();
+
+// Visor del menú: tocar una página la abre en grande dentro de la web; se desliza entre páginas y se toca para aproximar
+(function(){const lb=document.getElementById("lb"),tr=document.getElementById("lbtrack"),sl=[...tr.children];let last=null;
+  const go=i=>tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"});
+  const open=i=>{last=document.activeElement;lb.hidden=false;document.documentElement.style.overflow="hidden";tr.scrollLeft=i*tr.clientWidth;requestAnimationFrame(()=>lb.classList.add("open"));lb.querySelector(".lbx").focus()};
+  const close=()=>{lb.classList.remove("open");sl.forEach(x=>x.classList.remove("zoom"));setTimeout(()=>{lb.hidden=true;document.documentElement.style.overflow="";last&&last.focus()},250)};
+  document.querySelectorAll(".bpage").forEach(b=>b.addEventListener("click",()=>open(+b.dataset.p)));
+  lb.querySelector(".lbx").onclick=close;
+  lb.querySelector(".prev").onclick=()=>go(Math.max(0,Math.round(tr.scrollLeft/tr.clientWidth)-1));
+  lb.querySelector(".next").onclick=()=>go(Math.min(sl.length-1,Math.round(tr.scrollLeft/tr.clientWidth)+1));
+  sl.forEach(x=>{x.querySelector("img").addEventListener("click",e=>{e.stopPropagation();x.classList.toggle("zoom")});x.addEventListener("click",e=>{if(e.target===x)close()})});
+  addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowRight")lb.querySelector(".next").click();if(e.key==="ArrowLeft")lb.querySelector(".prev").click()});
+})();
 
 // Puntitos de los carruseles del móvil
 document.querySelectorAll(".sdots").forEach(d=>{const r=document.getElementById(d.dataset.for);if(!r)return;const n=r.children.length;d.innerHTML="<i></i>".repeat(n);const dots=[...d.children];
