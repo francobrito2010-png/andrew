@@ -392,6 +392,11 @@
   .reel{cursor:pointer}
   .reel .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:0;background:rgba(247,241,230,.92);color:var(--bosque);font-size:20px;padding-left:4px;display:none;place-items:center;box-shadow:0 10px 30px -10px rgba(31,51,39,.5);cursor:pointer}
   .reel.paused .play{display:grid}
+  .reel .snd{position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:7px 12px 7px 9px;background:rgba(247,241,230,.9);color:var(--bosque);font:600 10px Inter;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 20px -12px rgba(31,51,39,.5);animation:sndpulse 2.4s ease-in-out infinite}
+  .reel .snd .ic{font-size:13px;letter-spacing:0}
+  .reel.sound .snd{animation:none;padding:7px 9px}
+  .reel.sound .snd .tx{display:none}
+  @keyframes sndpulse{0%,100%{box-shadow:0 0 0 0 rgba(247,241,230,.7)}50%{box-shadow:0 0 0 8px rgba(247,241,230,0)}}
   .swipe{display:none}
   @media (max-width:620px){
     /* EDICIÓN TELÉFONO: secciones más compactas y carruseles que se deslizan con el dedo */
@@ -719,7 +724,7 @@
       <blockquote data-i="q">“Comida feita com amor e boa gente.”</blockquote>
       <cite data-i="q_c">Jonathan F. · Opinião no Google</cite>
     </div>
-    <div class="reel rv d1"><video id="vreel" muted autoplay loop playsinline webkit-playsinline preload="metadata" poster="img/orquidea-poster.webp" data-src="img/orquidea.mp4" aria-label="Vídeo: orquídea e copo RIKIKÍ"></video><span class="lbl hand">@orikiki.lx ✦</span><button class="play" type="button" aria-label="Ver vídeo">▶</button></div>
+    <div class="reel rv d1"><video id="vreel" muted autoplay loop playsinline webkit-playsinline preload="metadata" poster="img/orquidea-poster.webp" data-src="img/orquidea-sonido.mp4" aria-label="Vídeo: orquídea e copo RIKIKÍ"></video><span class="lbl hand">@orikiki.lx ✦</span><button class="play" type="button" aria-label="Ver vídeo">▶</button><button class="snd" type="button" aria-label="Ativar som"><span class="ic">🔇</span><span class="tx" data-i="snd_on">Ativar som</span></button></div>
   </div>
 </section>
 
@@ -784,7 +789,7 @@
 
 <script>
 const T={
-pt:{n0:"Arepas",sw:"desliza para ver mais",d_eye:"Quem está por trás",d_t:"A alma do",todo_dona_n:"Nome da dona",d_p1:"Está todos os dias ao balcão e na chapa, a receber cada cliente como visita em casa.",d_p2:"Começou em 2021 como El Placer de Comer. Desde maio de 2026, o RIKIKÍ tem casa nova em Saldanha.",todo_dona:"Confirmar com ela: nome, de que cidade da Venezuela vem, desde quando está em Lisboa e como nasceu o RIKIKÍ",d_f1:"Receitas venezuelanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 no Google",n5:"A dona",n1:"Menu",n2:"A casa",n3:"Visitar",n4:"Pedir",h_eye:"Comida de rua venezuelana · Saldanha",h1:"O prazer",h1b:"de comer",
+pt:{n0:"Arepas",snd_on:"Ativar som",sw:"desliza para ver mais",d_eye:"Quem está por trás",d_t:"A alma do",todo_dona_n:"Nome da dona",d_p1:"Está todos os dias ao balcão e na chapa, a receber cada cliente como visita em casa.",d_p2:"Começou em 2021 como El Placer de Comer. Desde maio de 2026, o RIKIKÍ tem casa nova em Saldanha.",todo_dona:"Confirmar com ela: nome, de que cidade da Venezuela vem, desde quando está em Lisboa e como nasceu o RIKIKÍ",d_f1:"Receitas venezuelanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 no Google",n5:"A dona",n1:"Menu",n2:"A casa",n3:"Visitar",n4:"Pedir",h_eye:"Comida de rua venezuelana · Saldanha",h1:"O prazer",h1b:"de comer",
  h_p:"Arepas, cachapas e empanadas feitas na hora. Um cantinho da Venezuela em Lisboa.",h_b1:"Ver as arepas",h_b2:"Como chegar",
  h_mode:"Comer · Levar · Entrega",h_mode2:"Pede ao balcão",h_cap:"a Reina Pepiada",h_cap2:"a arepa mais pedida",
  p1:"260 opiniões no Google",p2:"Milho, sem glúten",p3:"A tua arepa em ~15 minutos",
@@ -817,7 +822,7 @@ pt:{n0:"Arepas",sw:"desliza para ver mais",d_eye:"Quem está por trás",d_t:"A a
  open:"Aberto agora",until:"até às ",closed:"Fechado agora",opens:"Abre ",at:" às ",today:"hoje",
  days:["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"],closedDay:"Encerrado",
  tabs:{arepas:"Arepas",cachapas:"Cachapas",picar:"Para petiscar",beber:"Sumos & bebidas"}},
-es:{n0:"Arepas",sw:"desliza para ver más",d_eye:"Quién está detrás",d_t:"El alma de",todo_dona_n:"Nombre de la dueña",d_p1:"Está todos los días en la barra y en la plancha, recibiendo a cada cliente como visita en casa.",d_p2:"Empezó en 2021 como El Placer de Comer. Desde mayo de 2026, RIKIKÍ tiene casa nueva en Saldanha.",todo_dona:"Confirmar con ella: nombre, de qué ciudad de Venezuela viene, desde cuándo está en Lisboa y cómo nació RIKIKÍ",d_f1:"Recetas venezolanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 en Google",n5:"La dueña",n1:"Carta",n2:"La casa",n3:"Visítanos",n4:"Pedir",h_eye:"Comida callejera venezolana · Saldanha",h1:"El placer",h1b:"de comer",
+es:{n0:"Arepas",snd_on:"Activar sonido",sw:"desliza para ver más",d_eye:"Quién está detrás",d_t:"El alma de",todo_dona_n:"Nombre de la dueña",d_p1:"Está todos los días en la barra y en la plancha, recibiendo a cada cliente como visita en casa.",d_p2:"Empezó en 2021 como El Placer de Comer. Desde mayo de 2026, RIKIKÍ tiene casa nueva en Saldanha.",todo_dona:"Confirmar con ella: nombre, de qué ciudad de Venezuela viene, desde cuándo está en Lisboa y cómo nació RIKIKÍ",d_f1:"Recetas venezolanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 en Google",n5:"La dueña",n1:"Carta",n2:"La casa",n3:"Visítanos",n4:"Pedir",h_eye:"Comida callejera venezolana · Saldanha",h1:"El placer",h1b:"de comer",
  h_p:"Arepas, cachapas y empanadas hechas al momento. Un rinconcito de Venezuela en Lisboa.",h_b1:"Ver las arepas",h_b2:"Cómo llegar",
  h_mode:"Comer · Llevar · Delivery",h_mode2:"Pide en la barra",h_cap:"la Reina Pepiada",h_cap2:"la arepa más pedida",
  p1:"260 opiniones en Google",p2:"Maíz, sin gluten",p3:"Tu arepa en ~15 minutos",
@@ -850,7 +855,7 @@ es:{n0:"Arepas",sw:"desliza para ver más",d_eye:"Quién está detrás",d_t:"El 
  open:"Abierto ahora",until:"hasta las ",closed:"Cerrado ahora",opens:"Abre ",at:" a las ",today:"hoy",
  days:["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],closedDay:"Cerrado",
  tabs:{arepas:"Arepas",cachapas:"Cachapas",picar:"Para picar",beber:"Jugos y bebidas"}},
-en:{n0:"Arepas",sw:"swipe to see more",d_eye:"Behind the counter",d_t:"The heart of",todo_dona_n:"Owner's name",d_p1:"She's at the counter and on the grill every day, welcoming each guest like family.",d_p2:"It started in 2021 as El Placer de Comer. Since May 2026, RIKIKÍ has a new home in Saldanha.",todo_dona:"Confirm with her: name, which Venezuelan city she's from, how long she's been in Lisbon and how RIKIKÍ started",d_f1:"Venezuelan recipes",d_f2:"Since 2021 · El Placer de Comer",d_f3:"4.9 on Google",n5:"The owner",n1:"Menu",n2:"Our place",n3:"Visit",n4:"Order",h_eye:"Venezuelan street food · Saldanha",h1:"The pleasure",h1b:"of eating",
+en:{n0:"Arepas",snd_on:"Sound on",sw:"swipe to see more",d_eye:"Behind the counter",d_t:"The heart of",todo_dona_n:"Owner's name",d_p1:"She's at the counter and on the grill every day, welcoming each guest like family.",d_p2:"It started in 2021 as El Placer de Comer. Since May 2026, RIKIKÍ has a new home in Saldanha.",todo_dona:"Confirm with her: name, which Venezuelan city she's from, how long she's been in Lisbon and how RIKIKÍ started",d_f1:"Venezuelan recipes",d_f2:"Since 2021 · El Placer de Comer",d_f3:"4.9 on Google",n5:"The owner",n1:"Menu",n2:"Our place",n3:"Visit",n4:"Order",h_eye:"Venezuelan street food · Saldanha",h1:"The pleasure",h1b:"of eating",
  h_p:"Arepas, cachapas and empanadas made to order. A little corner of Venezuela in Lisbon.",h_b1:"See the arepas",h_b2:"Get directions",
  h_mode:"Eat in · Pickup · Delivery",h_mode2:"Order at the counter",h_cap:"the Reina Pepiada",h_cap2:"our most-ordered arepa",
  p1:"260 Google reviews",p2:"Corn, gluten-free",p3:"Your arepa in ~15 minutes",
@@ -975,9 +980,14 @@ if(!still&&par.length){let tick=false;const run=()=>{const vh=innerHeight;par.fo
 // Vídeo de la orquídea: se reproduce solo al verlo; si el teléfono lo bloquea (modo ahorro), sale un botón ▶
 (function(){const vs=["vbg","vreel"].map(i=>document.getElementById(i)).filter(Boolean);if(!vs.length)return;
   const reel=document.querySelector(".reel");
-  const go=v=>{if(!v.src){v.src=v.dataset.src;v.load()}v.muted=true;v.defaultMuted=true;const p=v.play();if(p)p.then(()=>reel.classList.remove("paused")).catch(()=>{if(v.id==="vreel")reel.classList.add("paused")})};
+  const go=v=>{if(!v.src){v.src=v.dataset.src;v.load()}if(!(v.id==="vreel"&&reel.classList.contains("sound"))){v.muted=true;v.defaultMuted=true}const p=v.play();if(p)p.then(()=>reel.classList.remove("paused")).catch(()=>{if(v.id==="vreel")reel.classList.add("paused")})};
   const io2=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)go(v);else v.pause()}),{rootMargin:"300px 0px"});vs.forEach(v=>io2.observe(v));
-  reel.addEventListener("click",()=>{const v=vs.find(x=>x.id==="vreel");if(v.paused){vs.forEach(go)}else{vs.forEach(x=>x.pause());reel.classList.add("paused")}})})();
+  const vr=vs.find(x=>x.id==="vreel"),snd=reel.querySelector(".snd");
+  const setSnd=on=>{vr.muted=!on;reel.classList.toggle("sound",on);snd.querySelector(".ic").textContent=on?"🔊":"🔇";snd.setAttribute("aria-label",on?"Silenciar":"Ativar som")};
+  // Tocar el vídeo: si está parado arranca; si ya va, activa o quita el sonido
+  reel.addEventListener("click",()=>{if(vr.paused){vs.forEach(go);return}setSnd(vr.muted)});
+  snd.addEventListener("click",e=>{e.stopPropagation();if(vr.paused)vs.forEach(go);setSnd(vr.muted);vr.play().catch(()=>{})});
+})();
 
 // Puntitos de los carruseles del móvil
 document.querySelectorAll(".sdots").forEach(d=>{const r=document.getElementById(d.dataset.for);if(!r)return;const n=r.children.length;d.innerHTML="<i></i>".repeat(n);const dots=[...d.children];
