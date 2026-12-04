@@ -389,6 +389,45 @@
     .agrid,.promos .grid{grid-template-columns:1fr}
     .rail{grid-auto-columns:82%}
   }
+  .swipe{display:none}
+  @media (max-width:620px){
+    /* EDICIÓN TELÉFONO: secciones más compactas y carruseles que se deslizan con el dedo */
+    section{padding:68px 0}
+    .head{margin-bottom:28px;gap:14px}
+    .head h2{font-size:clamp(36px,10vw,46px)}
+    .head p{font-size:15px}
+    .agrid,.rail{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:0 -22px;padding:4px 22px 10px;scroll-padding:0 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .agrid::-webkit-scrollbar,.rail::-webkit-scrollbar{display:none}
+    .acard,.ccard{scroll-snap-align:start}
+    .acard:hover{transform:none;box-shadow:none}
+    .agrid .rv{opacity:1;transform:none}
+    .acard h3{font-size:26px}
+    .acard .body{padding:18px 20px 22px}
+    .swipe{display:flex;align-items:center;gap:10px;margin-top:14px}
+    .swipe .hand{font-size:21px;color:var(--gris)}
+    .swipe .sarrow{display:inline-block;color:var(--salvia);animation:nudge 1.8s var(--ease) infinite}
+    @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+    .sdots{display:flex;gap:6px;margin-left:auto}
+    .sdots i{width:7px;height:7px;border-radius:9px;background:rgba(31,51,39,.18);transition:width .35s var(--ease),background .35s}
+    .sdots i.on{width:20px;background:var(--bosque)}
+    .wiki{padding:28px 24px;border-radius:24px;gap:18px}
+    .wiki ul{font-size:15px;gap:8px}
+    .tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:0 -22px 26px;padding:2px 22px;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{flex:none}
+    .mpanel{padding:12px;border-radius:24px}
+    .mpanel .ph{aspect-ratio:16/10;border-radius:16px}
+    .mpanel .cap .hand{font-size:23px}
+    .menu h2{font-size:clamp(38px,11vw,48px)}
+    .stage{aspect-ratio:1/.86}
+    .badge{width:74px!important;height:74px!important}
+    .dona .portrait{max-width:290px}
+    .dona .name{font-size:32px}
+    .quote{padding:60px 0}
+    .reel{width:min(230px,70%)}
+    .gal{grid-auto-rows:48vw}
+    .fbig h2{font-size:clamp(48px,14vw,62px)}
+  }
   @media (max-width:520px){
     nav .btn{display:none}
     .hero h1{font-size:clamp(46px,13.5vw,62px)}
@@ -486,7 +525,7 @@
       <div class="rv"><span class="eyebrow" data-i="a_eye">Só arepas</span><h2><span data-i="a_t">Escolhe a tua</span> <em data-i="a_tb">arepa.</em></h2></div>
       <p class="rv d1" data-i="a_p">Massa de milho grelhada na chapa, estaladiça por fora e macia por dentro, recheada até cima. Estas são as da casa.</p>
     </div>
-    <div class="agrid">
+    <div class="agrid" id="agrid">
       <article class="acard rv" style="--c:var(--aqua-2)">
         <figure class="ph"><img src="img/arepa-reina.webp" alt="Arepa Reina Pepiada" loading="lazy" width="1000" height="760"></figure>
         <div class="body"><span class="n hand">01</span><h3>Reina Pepiada <span class="chip" data-i="chip_fav">A favorita</span></h3><p data-i="a1">Frango desfiado à moda venezuelana com abacate e maionese.</p></div>
@@ -512,6 +551,7 @@
         <div class="body"><span class="n hand">06</span><h3 data-i="a6t">Acabada de sair</h3><p data-i="a6">Dourada na chapa e aberta na hora: escolhe o recheio, da Reina à 3 de Enero.</p></div>
       </article>
     </div>
+    <div class="swipe" aria-hidden="true"><span class="hand" data-i="sw">desliza para ver mais</span><span class="sarrow">→</span><span class="sdots" data-for="agrid"></span></div>
 
     <div class="wiki rv">
       <span class="doo tw" style="width:30px;height:30px;right:30px;top:26px" aria-hidden="true"><svg><use href="#spark"/></svg></span>
@@ -539,12 +579,13 @@
       <div class="rv"><span class="eyebrow" data-i="c_eye">Cachapas</span><h2><span data-i="c_t">Milho doce,</span> <em data-i="c_tb">queijo a derreter.</em></h2></div>
       <p class="rv d1" data-i="c_p">A panqueca de milho tenro da Venezuela, dourada na chapa e dobrada sobre o recheio.</p>
     </div>
-    <div class="rail rv" tabindex="0" aria-label="Cachapas">
+    <div class="rail rv" id="rail" tabindex="0" aria-label="Cachapas">
       <article class="ccard"><figure class="ph"><img src="img/cachapa-sifrina.webp" alt="Cachapa Sifrina" loading="lazy" width="1000" height="715"></figure><h3>Sifrina</h3><p data-i="c1">Só queijo. Só perfeição.</p></article>
       <article class="ccard"><figure class="ph"><img src="img/cachapa-junkito.webp" alt="Cachapa Junkito" loading="lazy" width="720" height="537"></figure><h3>Junkito</h3><p data-i="c2">Queijo fresco e torresmo estaladiço. Sem complicações.</p></article>
       <article class="ccard"><figure class="ph"><img src="img/veneka.webp" alt="Cachapa Veneka" loading="lazy" width="527" height="505"></figure><h3>Veneka</h3><p data-i="c3">Feijão preto, carne desfiada, queijo e banana frita. A Venezuela em modo cachapa.</p></article>
       <article class="ccard"><figure class="ph"><img src="img/cachapa-nata.webp" alt="Cachapa com nata por cima" loading="lazy" width="1000" height="600"></figure><h3>Machado</h3><p data-i="c4">Carne desfiada, banana frita e queijo, com nata por cima.</p></article>
     </div>
+    <div class="swipe" aria-hidden="true"><span class="hand" data-i="sw">desliza para ver mais</span><span class="sarrow">→</span><span class="sdots" data-for="rail"></span></div>
   </div>
 </section>
 
@@ -730,7 +771,7 @@
 
 <script>
 const T={
-pt:{n0:"Arepas",d_eye:"Quem está por trás",d_t:"A alma do",todo_dona_n:"Nome da dona",d_p1:"É ela quem está todos os dias ao balcão e na chapa, de jaleca vestida, a apresentar cada arepa como quem recebe visitas em casa. As receitas são as da Venezuela de sempre; o carinho, também.",d_p2:"A história começou em 2021 como El Placer de Comer. Hoje chama-se RIKIKÍ e, desde maio de 2026, tem casa nova na Av. Praia da Vitória, em Saldanha, para pôr Lisboa a provar o verdadeiro sabor do amor venezuelano.",todo_dona:"Confirmar com ela: nome, de que cidade da Venezuela vem, desde quando está em Lisboa e como nasceu o RIKIKÍ",d_f1:"Receitas venezuelanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 no Google",n5:"A dona",n1:"Menu",n2:"A casa",n3:"Visitar",n4:"Pedir",h_eye:"Comida de rua venezuelana · Saldanha",h1:"O prazer",h1b:"de comer",
+pt:{n0:"Arepas",sw:"desliza para ver mais",d_eye:"Quem está por trás",d_t:"A alma do",todo_dona_n:"Nome da dona",d_p1:"É ela quem está todos os dias ao balcão e na chapa, de jaleca vestida, a apresentar cada arepa como quem recebe visitas em casa. As receitas são as da Venezuela de sempre; o carinho, também.",d_p2:"A história começou em 2021 como El Placer de Comer. Hoje chama-se RIKIKÍ e, desde maio de 2026, tem casa nova na Av. Praia da Vitória, em Saldanha, para pôr Lisboa a provar o verdadeiro sabor do amor venezuelano.",todo_dona:"Confirmar com ela: nome, de que cidade da Venezuela vem, desde quando está em Lisboa e como nasceu o RIKIKÍ",d_f1:"Receitas venezuelanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 no Google",n5:"A dona",n1:"Menu",n2:"A casa",n3:"Visitar",n4:"Pedir",h_eye:"Comida de rua venezuelana · Saldanha",h1:"O prazer",h1b:"de comer",
  h_p:"Arepas, cachapas e empanadas feitas na hora, com a receita de casa. Um cantinho da Venezuela no coração de Lisboa.",h_b1:"Ver as arepas",h_b2:"Como chegar",
  h_mode:"Comer · Levar · Entrega",h_mode2:"Pede ao balcão",h_cap:"a Reina Pepiada",h_cap2:"a arepa mais pedida",
  p1:"260 opiniões no Google",p2:"Massa de milho, naturalmente sem glúten",p3:"A tua arepa pronta em cerca de 15 minutos",
@@ -763,7 +804,7 @@ pt:{n0:"Arepas",d_eye:"Quem está por trás",d_t:"A alma do",todo_dona_n:"Nome d
  open:"Aberto agora",until:"até às ",closed:"Fechado agora",opens:"Abre ",at:" às ",today:"hoje",
  days:["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"],closedDay:"Encerrado",
  tabs:{arepas:"Arepas",cachapas:"Cachapas",picar:"Para petiscar",beber:"Sumos & bebidas"}},
-es:{n0:"Arepas",d_eye:"Quién está detrás",d_t:"El alma de",todo_dona_n:"Nombre de la dueña",d_p1:"Es ella quien está todos los días en la barra y en la plancha, con su chaqueta de cocina, presentando cada arepa como quien recibe visita en casa. Las recetas son las de la Venezuela de siempre; el cariño, también.",d_p2:"La historia empezó en 2021 como El Placer de Comer. Hoy se llama RIKIKÍ y, desde mayo de 2026, tiene casa nueva en la Av. Praia da Vitória, en Saldanha, para que Lisboa pruebe el verdadero sabor del amor venezolano.",todo_dona:"Confirmar con ella: nombre, de qué ciudad de Venezuela viene, desde cuándo está en Lisboa y cómo nació RIKIKÍ",d_f1:"Recetas venezolanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 en Google",n5:"La dueña",n1:"Carta",n2:"La casa",n3:"Visítanos",n4:"Pedir",h_eye:"Comida callejera venezolana · Saldanha",h1:"El placer",h1b:"de comer",
+es:{n0:"Arepas",sw:"desliza para ver más",d_eye:"Quién está detrás",d_t:"El alma de",todo_dona_n:"Nombre de la dueña",d_p1:"Es ella quien está todos los días en la barra y en la plancha, con su chaqueta de cocina, presentando cada arepa como quien recibe visita en casa. Las recetas son las de la Venezuela de siempre; el cariño, también.",d_p2:"La historia empezó en 2021 como El Placer de Comer. Hoy se llama RIKIKÍ y, desde mayo de 2026, tiene casa nueva en la Av. Praia da Vitória, en Saldanha, para que Lisboa pruebe el verdadero sabor del amor venezolano.",todo_dona:"Confirmar con ella: nombre, de qué ciudad de Venezuela viene, desde cuándo está en Lisboa y cómo nació RIKIKÍ",d_f1:"Recetas venezolanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 en Google",n5:"La dueña",n1:"Carta",n2:"La casa",n3:"Visítanos",n4:"Pedir",h_eye:"Comida callejera venezolana · Saldanha",h1:"El placer",h1b:"de comer",
  h_p:"Arepas, cachapas y empanadas hechas al momento, con la receta de casa. Un rinconcito de Venezuela en el corazón de Lisboa.",h_b1:"Ver las arepas",h_b2:"Cómo llegar",
  h_mode:"Comer · Llevar · Delivery",h_mode2:"Pide en la barra",h_cap:"la Reina Pepiada",h_cap2:"la arepa más pedida",
  p1:"260 opiniones en Google",p2:"Masa de maíz, sin gluten de forma natural",p3:"Tu arepa lista en unos 15 minutos",
@@ -796,7 +837,7 @@ es:{n0:"Arepas",d_eye:"Quién está detrás",d_t:"El alma de",todo_dona_n:"Nombr
  open:"Abierto ahora",until:"hasta las ",closed:"Cerrado ahora",opens:"Abre ",at:" a las ",today:"hoy",
  days:["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],closedDay:"Cerrado",
  tabs:{arepas:"Arepas",cachapas:"Cachapas",picar:"Para picar",beber:"Jugos y bebidas"}},
-en:{n0:"Arepas",d_eye:"Behind the counter",d_t:"The heart of",todo_dona_n:"Owner's name",d_p1:"She's the one at the counter and on the grill every day, in her chef's jacket, presenting each arepa like she's welcoming guests at home. The recipes are classic Venezuelan; so is the warmth.",d_p2:"It all started in 2021 as El Placer de Comer. Today it's called RIKIKÍ and, since May 2026, has a new home on Av. Praia da Vitória, in Saldanha, giving Lisbon a real taste of Venezuelan love.",todo_dona:"Confirm with her: name, which Venezuelan city she's from, how long she's been in Lisbon and how RIKIKÍ started",d_f1:"Venezuelan recipes",d_f2:"Since 2021 · El Placer de Comer",d_f3:"4.9 on Google",n5:"The owner",n1:"Menu",n2:"Our place",n3:"Visit",n4:"Order",h_eye:"Venezuelan street food · Saldanha",h1:"The pleasure",h1b:"of eating",
+en:{n0:"Arepas",sw:"swipe to see more",d_eye:"Behind the counter",d_t:"The heart of",todo_dona_n:"Owner's name",d_p1:"She's the one at the counter and on the grill every day, in her chef's jacket, presenting each arepa like she's welcoming guests at home. The recipes are classic Venezuelan; so is the warmth.",d_p2:"It all started in 2021 as El Placer de Comer. Today it's called RIKIKÍ and, since May 2026, has a new home on Av. Praia da Vitória, in Saldanha, giving Lisbon a real taste of Venezuelan love.",todo_dona:"Confirm with her: name, which Venezuelan city she's from, how long she's been in Lisbon and how RIKIKÍ started",d_f1:"Venezuelan recipes",d_f2:"Since 2021 · El Placer de Comer",d_f3:"4.9 on Google",n5:"The owner",n1:"Menu",n2:"Our place",n3:"Visit",n4:"Order",h_eye:"Venezuelan street food · Saldanha",h1:"The pleasure",h1b:"of eating",
  h_p:"Arepas, cachapas and empanadas made to order, from family recipes. A little corner of Venezuela in the heart of Lisbon.",h_b1:"See the arepas",h_b2:"Get directions",
  h_mode:"Eat in · Pickup · Delivery",h_mode2:"Order at the counter",h_cap:"the Reina Pepiada",h_cap2:"our most-ordered arepa",
  p1:"260 Google reviews",p2:"Corn dough, naturally gluten-free",p3:"Your arepa ready in about 15 minutes",
@@ -919,6 +960,11 @@ if(!still&&par.length){let tick=false;const run=()=>{const vh=innerHeight;par.fo
 // Vídeo de la orquídea: se carga solo al acercarse y se pausa fuera de pantalla
 (function(){const vs=["vbg","vreel"].map(i=>document.getElementById(i)).filter(Boolean);if(!vs.length||still)return;
   const io2=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:"200px 0px"});vs.forEach(v=>io2.observe(v))})();
+
+// Puntitos de los carruseles del móvil
+document.querySelectorAll(".sdots").forEach(d=>{const r=document.getElementById(d.dataset.for);if(!r)return;const n=r.children.length;d.innerHTML="<i></i>".repeat(n);const dots=[...d.children];
+  const upd=()=>{const w=r.children[0].getBoundingClientRect().width+14;const i=Math.min(n-1,Math.round(r.scrollLeft/w));dots.forEach((x,k)=>x.classList.toggle("on",k===i))};
+  r.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});upd()});
 
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;apply()});
 document.getElementById("yr").textContent=new Date().getFullYear();
