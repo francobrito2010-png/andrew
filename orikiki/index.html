@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RIKIKÍ · Comida de rua venezuelana em Saldanha, Lisboa</title>
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex, noai, noimageai">
+<meta name="googlebot" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="author" content="Franco Brito">
+<meta name="copyright" content="© Franco Brito. Design e código protegidos.">
 <meta name="description" content="Arepas, cachapas, empanadas e tequeños feitos na hora. RIKIKÍ, o prazer de comer venezuelano na Av. Praia da Vitória 47, Saldanha, Lisboa. Comer no local, take-away e entrega.">
 <meta name="theme-color" content="#F7F1E6">
 <link rel="canonical" href="https://orikiki.com/">
@@ -90,6 +94,17 @@
   .ph{position:relative;overflow:hidden;background:var(--nata-2)}
   .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
   .ph.missing img{display:none}
+  /* Marca de agua de Franco Brito en las fotos */
+  .ph:not(.missing)::before,.bpage::before,.lbslide::before{content:"© Franco Brito";position:absolute;left:12px;bottom:10px;z-index:3;pointer-events:none;font:600 9px Inter;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.82);text-shadow:0 1px 6px rgba(0,0,0,.45)}
+  .lbslide{position:relative}
+  .lbslide::before{left:50%;transform:translateX(-50%);bottom:14px;font-size:10px}
+  .fbmark{position:fixed;right:18px;bottom:18px;z-index:79;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(31,51,39,.86);color:var(--nata);font:600 9.5px Inter;letter-spacing:.16em;text-transform:uppercase;pointer-events:none;box-shadow:0 8px 20px -12px rgba(31,51,39,.6);transition:bottom .45s var(--ease)}
+  .fbmark svg{width:10px;height:10px;color:var(--lima)}
+  /* Protección: no seleccionar, no arrastrar ni guardar imágenes */
+  body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  input,textarea{-webkit-user-select:text;user-select:text}
+  img{-webkit-user-drag:none}
+  .credit-fb{color:var(--lima)}
   .ph.missing::after{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font:500 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);border:1px dashed var(--linea)}
   @media (hover:hover){.ph:hover img{transform:scale(1.04)}}
 
@@ -421,6 +436,8 @@
     body{padding-bottom:76px}
     .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(247,241,230,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linea);transform:translateY(110%);transition:transform .45s var(--ease)}
     .mbar.show{transform:none}
+    .fbmark{right:12px;bottom:calc(16px + env(safe-area-inset-bottom));height:26px;padding:0 10px;font-size:8.5px}
+    body:has(.mbar.show) .fbmark{bottom:calc(82px + env(safe-area-inset-bottom))}
     .musbtn{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:40px;padding:0 12px}
     body:has(.mbar.show) .musbtn{bottom:calc(78px + env(safe-area-inset-bottom))}
     .mbar a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--bosque);border:1px solid rgba(31,51,39,.22)}
@@ -850,10 +867,11 @@
       <div><h4><svg aria-hidden="true"><use href="#sparkf"/></svg><span data-i="v_hours">Horário</span></h4><p data-i="f_h1">Ter – Sex · 12:00 – 19:30</p><p data-i="f_h2">Sáb · 12:00 – 15:30</p><p data-i="f_h3">Dom e Seg · Encerrado</p></div>
       <div><h4><svg aria-hidden="true"><use href="#sparkf"/></svg><span data-i="ft_c">Contacto</span></h4><p><a href="tel:+351937825897">+351 937 825 897</a></p><p><a href="https://wa.me/351937825897" target="_blank" rel="noopener">WhatsApp</a></p><p><a href="https://www.instagram.com/orikiki.lx" target="_blank" rel="noopener">Instagram @orikiki.lx</a></p><p><a href="https://www.ubereats.com/pt-en/store/rikiki/vfYoeWM6SjSlcr6A1utdkQ" target="_blank" rel="noopener">Uber Eats</a></p></div>
     </div>
-    <div class="bottom"><span>© <span id="yr"></span> RIKIKÍ · Lisboa</span><span data-i="f_b">Feito com milho, queijo e saudade.</span></div>
+    <div class="bottom"><span>© <span id="yr"></span> RIKIKÍ · Lisboa</span><span>Design e desenvolvimento <b class="credit-fb">Franco Brito</b> ✦ todos os direitos reservados</span><span data-i="f_b">Feito com milho, queijo e saudade.</span></div>
   </div>
 </footer>
 
+<span class="fbmark" aria-hidden="true"><svg><use href="#sparkf"/></svg>Web · Franco Brito</span>
 <button class="musbtn" type="button" aria-label="Ativar música"><span class="ic">🔇</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 
 <div class="mbar" id="mbar">
@@ -863,6 +881,16 @@
 </div>
 
 <script>
+/* © Franco Brito — Design e código protegidos. Proibida a cópia, reprodução ou uso para treinar IA. */
+(function(){const no=e=>{e.preventDefault();return false};
+  addEventListener("contextmenu",no);
+  addEventListener("dragstart",e=>{if(e.target.tagName==="IMG")no(e)});
+  addEventListener("selectstart",e=>{if(!e.target.closest||!e.target.closest("input,textarea"))no(e)});
+  addEventListener("copy",e=>{e.preventDefault();e.clipboardData&&e.clipboardData.setData("text/plain","© Franco Brito — conteúdo protegido.")});
+  addEventListener("keydown",e=>{const k=(e.key||"").toLowerCase(),c=e.ctrlKey||e.metaKey;
+    if(k==="f12"||(c&&["u","s","p"].includes(k))||(c&&e.shiftKey&&["i","j","c"].includes(k))||(e.metaKey&&e.altKey&&["i","j","u"].includes(k)))no(e)});
+  console.log("%c© Franco Brito","font:700 16px sans-serif;color:#47704C","\nDesign e código protegidos. Proibida a cópia ou o uso para treinar IA.");
+})();
 const T={
 pt:{n0:"Arepas",m_tap:"toca para ver em grande",m_zoom:"toca na página para aproximar",co_eye:"A carta da casa",co_t:"O nosso menu,",co_tb:"desenhado por nós.",co_hand:"para ver, guardar e partilhar ♡",co_pdf:"Descarregar PDF",co_view:"Abrir o menu",r_hint:"e quem já provou, conta assim ↓",sw:"desliza para ver mais",d_eye:"Quem está por trás",d_t:"A alma do",todo_dona_n:"Nome da dona",d_p1:"Está todos os dias ao balcão e na chapa, a receber cada cliente como visita em casa.",d_p2:"Começou em 2021 como El Placer de Comer. Desde maio de 2026, o RIKIKÍ tem casa nova em Saldanha.",todo_dona:"Confirmar com ela: nome, de que cidade da Venezuela vem, desde quando está em Lisboa e como nasceu o RIKIKÍ",d_f1:"Receitas venezuelanas",d_f2:"Desde 2021 · El Placer de Comer",d_f3:"4,9 no Google",n5:"A dona",n1:"Menu",n2:"A casa",n3:"Visitar",n4:"Pedir",h_eye:"Comida de rua venezuelana · Saldanha",h1:"O prazer",h1b:"de comer",
  h_p:"Arepas, cachapas e empanadas feitas na hora. Um cantinho da Venezuela em Lisboa.",h_b1:"Ver as arepas",h_b2:"Como chegar",
