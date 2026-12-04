@@ -270,8 +270,36 @@
   .gal-cta{background:var(--rosa-2);display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,3vw,44px);gap:14px;position:relative;overflow:hidden}
   .gal-cta h2{font-size:clamp(26px,2.6vw,40px)}
 
-  /* CITA */
-  .quote{text-align:center;background:var(--aqua-2);overflow:hidden}
+  /* LA DUEÑA */
+  .dona{background:var(--rosa-2);overflow:hidden}
+  .dona .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,110px);align-items:center}
+  .dona .portrait{position:relative;max-width:460px;justify-self:center;width:100%}
+  .dona .arch{border-radius:999px 999px 28px 28px;aspect-ratio:720/1120;overflow:hidden;background:var(--rosa);box-shadow:0 40px 70px -40px rgba(122,60,74,.45)}
+  .dona .arch img{width:100%;height:100%;object-fit:cover}
+  .dona .bubble{position:absolute;right:-6%;bottom:12%;width:38%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:7px solid var(--rosa-2);box-shadow:0 20px 40px -24px rgba(31,51,39,.4)}
+  .dona .bubble img{width:100%;height:100%;object-fit:cover}
+  .dona .halo{position:absolute;inset:-6% -8% auto auto;width:62%;aspect-ratio:1;border-radius:50%;background:var(--lila);opacity:.55;z-index:-1}
+  .dona .portrait{isolation:isolate}
+  .dona h2{font-size:clamp(40px,5vw,72px);margin:20px 0 10px}
+  .dona h2 em{color:#A0607A}
+  .dona .name{font-size:40px;color:#A0607A;margin-bottom:22px}
+  .dona p{color:#3d4a40;font-size:17px;margin-bottom:16px;max-width:540px}
+  .dona .facts2{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .dona .facts2 span{background:rgba(255,255,255,.7);border-radius:999px;padding:9px 16px;font-size:13px;color:var(--bosque)}
+  .dona .facts2 b{font-weight:600}
+
+  /* CITA con el vídeo de la orquídea de fondo */
+  .quote .vbg{position:absolute;inset:0;z-index:0;overflow:hidden}
+  .quote .vbg video{width:100%;height:100%;object-fit:cover;filter:blur(38px) saturate(1.1);transform:scale(1.2)}
+  .quote .vbg::after{content:"";position:absolute;inset:0;background:rgba(207,228,226,.55)}
+  .quote .wrap{z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,6vw,90px);align-items:center;width:100%}
+  .quote{text-align:left!important;display:flex;align-items:center}
+  .quote blockquote{margin:24px 0 0!important;max-width:640px!important}
+  .reel{position:relative;justify-self:center;width:min(330px,100%);aspect-ratio:9/16;border-radius:30px;overflow:hidden;border:6px solid rgba(255,255,255,.75);box-shadow:0 40px 80px -40px rgba(31,51,39,.5);background:var(--menta)}
+  .reel video{width:100%;height:100%;object-fit:cover;display:block}
+  .reel .lbl{position:absolute;left:14px;bottom:14px;font-size:22px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+
+  .quote{background:var(--aqua-2);overflow:hidden}
   .quote blockquote{font-family:Fraunces,serif;font-weight:300;font-style:italic;font-size:clamp(30px,4vw,54px);max-width:880px;margin:24px auto 0;line-height:1.2}
   .quote cite{display:block;margin-top:28px;font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
 
@@ -324,7 +352,10 @@
     .stage .tag-hand{font-size:22px}
     .hero h1{margin:16px 0 16px}
     .facts{margin-top:34px}
-    .story .grid,.visit .grid,.mgrid,.fbig{grid-template-columns:1fr}
+    .story .grid,.visit .grid,.mgrid,.fbig,.dona .grid{grid-template-columns:1fr}
+    .dona .portrait{max-width:340px}
+    .quote .wrap{grid-template-columns:1fr}
+    .reel{width:min(260px,80%)}
     .mpanel{position:relative;top:0}.mpanel .ph{aspect-ratio:16/11}
     .fcta{justify-self:start}
     footer .grid{grid-template-columns:1fr 1fr}
@@ -541,6 +572,30 @@
   </div>
 </section>
 
+<section class="dona" id="dona">
+  <span class="doo pink tw" style="width:28px;height:28px;right:8%;top:80px" aria-hidden="true"><svg><use href="#spark"/></svg></span>
+  <span class="doo lilac tw s2" style="width:14px;height:14px;right:11%;top:124px" aria-hidden="true"><svg><use href="#sparkf"/></svg></span>
+  <div class="wrap grid">
+    <div class="portrait rv">
+      <span class="halo" aria-hidden="true"></span>
+      <div class="arch"><img src="img/dona.webp" alt="A dona do RIKIKÍ, de jaleca de cozinha, com um prato acabado de fazer" loading="lazy" width="720" height="1120"></div>
+      <div class="bubble"><img src="img/dona-sorriso.webp" alt="" loading="lazy" width="640" height="640"></div>
+      <span class="doo pink fl" style="width:30px;height:28px;left:-14px;top:26%" aria-hidden="true"><svg><use href="#heart"/></svg></span>
+      <span class="doo ink tw s3" style="width:26px;height:26px;left:8%;bottom:-18px" aria-hidden="true"><svg><use href="#sparkf"/></svg></span>
+      <span class="doo ink fl" style="width:60px;height:48px;right:-30px;top:6%" aria-hidden="true"><svg><use href="#curl"/></svg></span>
+    </div>
+    <div>
+      <span class="eyebrow rv" data-i="d_eye">Quem está por trás</span>
+      <h2 class="rv d1"><span data-i="d_t">A alma do</span> <em>RIKIKÍ.</em></h2>
+      <p class="name hand rv d1"><span class="todo" data-i="todo_dona_n" style="font-size:14px">Nome da dona</span></p>
+      <p class="rv d2" data-i="d_p1">É ela quem está todos os dias ao balcão e na chapa, de jaleca vestida, a apresentar cada arepa como quem recebe visitas em casa. As receitas são as da Venezuela de sempre; o carinho, também.</p>
+      <p class="rv d2" data-i="d_p2">Em maio de 2026 abriu as portas da casa nova na Av. Praia da Vitória, em Saldanha, para pôr Lisboa a provar o verdadeiro sabor do amor venezuelano.</p>
+      <p class="rv d3"><span class="todo" data-i="todo_dona">Confirmar com ela: nome, de que cidade da Venezuela vem, desde quando está em Lisboa e como nasceu o RIKIKÍ</span></p>
+      <div class="facts2 rv d3"><span>✿ <b data-i="d_f1">Receitas venezuelanas</b></span><span>✦ <b data-i="d_f2">Casa nova desde maio 2026</b></span><span>♡ <b data-i="d_f3">4,9 no Google</b></span></div>
+    </div>
+  </div>
+</section>
+
 <section class="menu" id="menu" style="background:var(--nata-2)">
   <span class="doo ink tw" style="width:26px;height:26px;left:9%;top:90px" aria-hidden="true"><svg><use href="#spark"/></svg></span>
   <span class="doo pink tw s2" style="width:14px;height:14px;left:12%;top:130px" aria-hidden="true"><svg><use href="#sparkf"/></svg></span>
@@ -582,13 +637,17 @@
 </section>
 
 <section class="quote">
+  <div class="vbg" aria-hidden="true"><video id="vbg" muted loop playsinline preload="none" poster="img/orquidea-poster.webp" data-src="img/orquidea.mp4"></video></div>
   <span class="doo tw" style="width:40px;height:40px;left:12%;top:70px" aria-hidden="true"><svg><use href="#spark"/></svg></span>
   <span class="doo tw s2" style="width:18px;height:18px;left:16%;top:120px" aria-hidden="true"><svg><use href="#sparkf"/></svg></span>
   <span class="doo fl" style="width:60px;height:36px;right:12%;bottom:70px;transform:scaleX(-1)" aria-hidden="true"><svg><use href="#rays"/></svg></span>
-  <div class="wrap rv">
-    <span class="stars" aria-label="5 estrelas">★★★★★</span>
-    <blockquote data-i="q">“Comida feita com amor e boa gente.”</blockquote>
-    <cite data-i="q_c">Jonathan F. · Opinião no Google</cite>
+  <div class="wrap">
+    <div class="rv">
+      <span class="stars" aria-label="5 estrelas">★★★★★</span>
+      <blockquote data-i="q">“Comida feita com amor e boa gente.”</blockquote>
+      <cite data-i="q_c">Jonathan F. · Opinião no Google</cite>
+    </div>
+    <div class="reel rv d1"><video id="vreel" muted loop playsinline preload="none" poster="img/orquidea-poster.webp" data-src="img/orquidea.mp4" aria-label="Vídeo: orquídea e copo RIKIKÍ"></video><span class="lbl hand">@orikiki.lx ✦</span></div>
   </div>
 </section>
 
@@ -652,7 +711,7 @@
 
 <script>
 const T={
-pt:{n0:"Arepas",n1:"Menu",n2:"A casa",n3:"Visitar",n4:"Pedir",h_eye:"Comida de rua venezuelana · Saldanha",h1:"O prazer",h1b:"de comer",
+pt:{n0:"Arepas",d_eye:"Quem está por trás",d_t:"A alma do",todo_dona_n:"Nome da dona",d_p1:"É ela quem está todos os dias ao balcão e na chapa, de jaleca vestida, a apresentar cada arepa como quem recebe visitas em casa. As receitas são as da Venezuela de sempre; o carinho, também.",d_p2:"Em maio de 2026 abriu as portas da casa nova na Av. Praia da Vitória, em Saldanha, para pôr Lisboa a provar o verdadeiro sabor do amor venezuelano.",todo_dona:"Confirmar com ela: nome, de que cidade da Venezuela vem, desde quando está em Lisboa e como nasceu o RIKIKÍ",d_f1:"Receitas venezuelanas",d_f2:"Casa nova desde maio 2026",d_f3:"4,9 no Google",n5:"A dona",n1:"Menu",n2:"A casa",n3:"Visitar",n4:"Pedir",h_eye:"Comida de rua venezuelana · Saldanha",h1:"O prazer",h1b:"de comer",
  h_p:"Arepas, cachapas e empanadas feitas na hora, com a receita de casa. Um cantinho da Venezuela no coração de Lisboa.",h_b1:"Ver as arepas",h_b2:"Como chegar",
  h_mode:"Comer · Levar · Entrega",h_mode2:"Pede ao balcão",h_cap:"a Reina Pepiada",h_cap2:"a arepa mais pedida",
  p1:"260 opiniões no Google",p2:"Massa de milho, naturalmente sem glúten",p3:"A tua arepa pronta em cerca de 15 minutos",
@@ -685,7 +744,7 @@ pt:{n0:"Arepas",n1:"Menu",n2:"A casa",n3:"Visitar",n4:"Pedir",h_eye:"Comida de r
  open:"Aberto agora",until:"até às ",closed:"Fechado agora",opens:"Abre ",at:" às ",today:"hoje",
  days:["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"],closedDay:"Encerrado",
  tabs:{arepas:"Arepas",cachapas:"Cachapas",picar:"Para petiscar",beber:"Sumos & bebidas"}},
-es:{n0:"Arepas",n1:"Carta",n2:"La casa",n3:"Visítanos",n4:"Pedir",h_eye:"Comida callejera venezolana · Saldanha",h1:"El placer",h1b:"de comer",
+es:{n0:"Arepas",d_eye:"Quién está detrás",d_t:"El alma de",todo_dona_n:"Nombre de la dueña",d_p1:"Es ella quien está todos los días en la barra y en la plancha, con su chaqueta de cocina, presentando cada arepa como quien recibe visita en casa. Las recetas son las de la Venezuela de siempre; el cariño, también.",d_p2:"En mayo de 2026 abrió las puertas de la casa nueva en la Av. Praia da Vitória, en Saldanha, para que Lisboa pruebe el verdadero sabor del amor venezolano.",todo_dona:"Confirmar con ella: nombre, de qué ciudad de Venezuela viene, desde cuándo está en Lisboa y cómo nació RIKIKÍ",d_f1:"Recetas venezolanas",d_f2:"Casa nueva desde mayo 2026",d_f3:"4,9 en Google",n5:"La dueña",n1:"Carta",n2:"La casa",n3:"Visítanos",n4:"Pedir",h_eye:"Comida callejera venezolana · Saldanha",h1:"El placer",h1b:"de comer",
  h_p:"Arepas, cachapas y empanadas hechas al momento, con la receta de casa. Un rinconcito de Venezuela en el corazón de Lisboa.",h_b1:"Ver las arepas",h_b2:"Cómo llegar",
  h_mode:"Comer · Llevar · Delivery",h_mode2:"Pide en la barra",h_cap:"la Reina Pepiada",h_cap2:"la arepa más pedida",
  p1:"260 opiniones en Google",p2:"Masa de maíz, sin gluten de forma natural",p3:"Tu arepa lista en unos 15 minutos",
@@ -718,7 +777,7 @@ es:{n0:"Arepas",n1:"Carta",n2:"La casa",n3:"Visítanos",n4:"Pedir",h_eye:"Comida
  open:"Abierto ahora",until:"hasta las ",closed:"Cerrado ahora",opens:"Abre ",at:" a las ",today:"hoy",
  days:["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],closedDay:"Cerrado",
  tabs:{arepas:"Arepas",cachapas:"Cachapas",picar:"Para picar",beber:"Jugos y bebidas"}},
-en:{n0:"Arepas",n1:"Menu",n2:"Our place",n3:"Visit",n4:"Order",h_eye:"Venezuelan street food · Saldanha",h1:"The pleasure",h1b:"of eating",
+en:{n0:"Arepas",d_eye:"Behind the counter",d_t:"The heart of",todo_dona_n:"Owner's name",d_p1:"She's the one at the counter and on the grill every day, in her chef's jacket, presenting each arepa like she's welcoming guests at home. The recipes are classic Venezuelan; so is the warmth.",d_p2:"In May 2026 she opened the doors of the new place on Av. Praia da Vitória, in Saldanha, to give Lisbon a real taste of Venezuelan love.",todo_dona:"Confirm with her: name, which Venezuelan city she's from, how long she's been in Lisbon and how RIKIKÍ started",d_f1:"Venezuelan recipes",d_f2:"New home since May 2026",d_f3:"4.9 on Google",n5:"The owner",n1:"Menu",n2:"Our place",n3:"Visit",n4:"Order",h_eye:"Venezuelan street food · Saldanha",h1:"The pleasure",h1b:"of eating",
  h_p:"Arepas, cachapas and empanadas made to order, from family recipes. A little corner of Venezuela in the heart of Lisbon.",h_b1:"See the arepas",h_b2:"Get directions",
  h_mode:"Eat in · Pickup · Delivery",h_mode2:"Order at the counter",h_cap:"the Reina Pepiada",h_cap2:"our most-ordered arepa",
  p1:"260 Google reviews",p2:"Corn dough, naturally gluten-free",p3:"Your arepa ready in about 15 minutes",
@@ -837,6 +896,10 @@ if(!still&&par.length){let tick=false;const run=()=>{const vh=innerHeight;par.fo
     h+=`<span class="st" style="left:${x}%;top:${y}%;width:${z}px;height:${z}px;--sc:${c};--t:${t}s;--dl:${d}s;opacity:${(.45+rnd()*.5).toFixed(2)}"><svg><use href="#${f}"/></svg></span>`}
   for(let i=0;i<60;i++){h+=`<span class="pt" style="left:${(rnd()*100).toFixed(1)}%;top:${(rnd()*100).toFixed(1)}%;--t:${(2+rnd()*4).toFixed(1)}s;--dl:${(-rnd()*4).toFixed(1)}s"></span>`}
   sky.innerHTML=h})();
+
+// Vídeo de la orquídea: se carga solo al acercarse y se pausa fuera de pantalla
+(function(){const vs=["vbg","vreel"].map(i=>document.getElementById(i)).filter(Boolean);if(!vs.length||still)return;
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:"200px 0px"});vs.forEach(v=>io2.observe(v))})();
 
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;apply()});
 document.getElementById("yr").textContent=new Date().getFullYear();
