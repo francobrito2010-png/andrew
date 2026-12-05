@@ -69,3 +69,9 @@ Se um carro tiver `"frames": ["cars/bmw/01.png", …]` (24–36 imagens tiradas 
 Settings → Pages → Deploy from branch → escolher o branch e a pasta raiz. O showroom fica em `https://francobrito2010-png.github.io/andrew/`.
 
 Para testar localmente (o `fetch` precisa de servidor): `python3 -m http.server` na raiz do repositório.
+
+## Vender a outros stands
+
+- `demo/` — versão genérica para prospeção. Personaliza-se pelo link: `.../andrew/demo/?stand=Nome%20do%20Stand`. Sem fotos nem carros reais do cliente.
+- `venda/KIT-DE-VENTA.md` — oferta, preço, mensagens prontas, objeções e plano de 7 dias.
+- `venda/prospeccao.csv` — folha para registar os contactos.
