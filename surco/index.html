@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1215">
+<title>Surco · Tocadiscos para tu TV</title>
+<link rel="stylesheet" href="surco.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
+<script src="surco.js" defer></script>
+</head>
+<body>
+
+<!-- ================= PANTALLA TV ================= -->
+<div id="tv" class="view" hidden>
+  <svg class="waves" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1600" height="900" fill="var(--c1)"/>
+    <g class="wv">
+      <path fill="var(--c2)" opacity=".55" d="M760 0C640 160 900 300 780 460S560 720 700 900H1600V0Z"/>
+      <path fill="var(--c2)" opacity=".7"  d="M820 0C700 170 950 310 830 470S620 730 760 900H1600V0Z"/>
+      <path fill="var(--c2)" opacity=".85" d="M880 0C760 180 1000 320 880 480S680 740 820 900H1600V0Z"/>
+      <path fill="var(--c2)" d="M940 0C820 190 1050 330 930 490S740 750 880 900H1600V0Z"/>
+    </g>
+    <g class="wv wv2" opacity=".18">
+      <path fill="none" stroke="#fff" stroke-width="2" d="M0 120C220 60 420 220 640 140"/>
+      <path fill="none" stroke="#fff" stroke-width="2" d="M0 160C220 100 420 260 640 180"/>
+      <path fill="none" stroke="#fff" stroke-width="2" d="M0 200C220 140 420 300 640 220"/>
+    </g>
+  </svg>
+
+  <header class="tv-top">
+    <div class="brand"><b>SURCO</b><span>SALA DE ESCUCHA</span></div>
+    <div class="tv-status"><i id="tvDot"></i><span id="tvConn">Esperando teléfono</span></div>
+  </header>
+
+  <section class="tv-left">
+    <p class="eyebrow">TÍTULO</p>
+    <h1 id="tTitle">Surco</h1>
+    <svg class="squiggle" viewBox="0 0 60 14"><path d="M2 7c6-8 10 8 16 0s10 8 16 0 10 8 16 0 6 4 8 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <h2 id="tArtist">Sala de escucha</h2>
+    <p class="eyebrow">ARTISTA</p>
+  </section>
+
+  <section class="tv-center">
+    <div class="deck">
+      <div class="vinyl" id="vinyl">
+        <div class="grooves"></div>
+        <div class="label" id="label"><span id="labelTxt">SURCO</span></div>
+        <div class="spindle"></div>
+      </div>
+      <div class="arm" id="arm"><div class="arm-base"></div><div class="arm-rod"><div class="arm-head"></div></div></div>
+    </div>
+    <div class="transport">
+      <button data-k="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zm13 0L9 12l10 7z"/></svg></button>
+      <button data-k="toggle" class="big" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path id="tvPlayIcon" d="M8 5v14l11-7z"/></svg></button>
+      <button data-k="next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5l10 7-10 7z"/></svg></button>
+    </div>
+    <div class="progress"><span id="tEl">0:00</span><div class="bar"><i id="tBar"></i></div><span id="tDur">0:00</span></div>
+    <p class="srcTag" id="tSrc"></p>
+  </section>
+
+  <section class="tv-right">
+    <ol id="tQueue" class="queue"></ol>
+    <div class="media" id="media">
+      <div id="ytWrap"><div id="yt"></div></div>
+      <div id="spWrap"><div id="sp"></div></div>
+    </div>
+  </section>
+
+  <aside class="pair" id="pair">
+    <div class="qr" id="qr"></div>
+    <div>
+      <p class="pair-t">Controla desde tu teléfono</p>
+      <p class="pair-s">Escanea con la cámara<br>o entra y escribe el código</p>
+      <p class="code" id="code">······</p>
+    </div>
+  </aside>
+
+  <div class="start" id="start">
+    <div class="start-card">
+      <div class="mini-vinyl"></div>
+      <h2>Surco</h2>
+      <p>Pulsa <b>OK</b> en el control de tu TV para activar el sonido</p>
+      <button id="startBtn" autofocus>Activar sonido ▶</button>
+    </div>
+  </div>
+  <audio id="audio" preload="auto" crossorigin="anonymous"></audio>
+</div>
+
+<!-- ================= CONTROL (TELÉFONO) ================= -->
+<div id="remote" class="view" hidden>
+  <header class="r-top">
+    <div class="brand"><b>SURCO</b><span>CONTROL REMOTO</span></div>
+    <span class="pill" id="rConn"><i></i><span>Conectando…</span></span>
+  </header>
+
+  <section class="r-now">
+    <div class="r-disc" id="rDisc"><div class="r-label" id="rLabel"></div></div>
+    <div class="r-meta">
+      <h1 id="rTitle">—</h1>
+      <p id="rArtist">Esperando a la TV…</p>
+    </div>
+    <div class="r-bar"><i id="rBar"></i></div>
+    <div class="r-controls">
+      <button data-c="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zm13 0L9 12l10 7z"/></svg></button>
+      <button data-c="toggle" class="big" aria-label="Reproducir o pausar"><svg viewBox="0 0 24 24"><path id="rPlayIcon" d="M8 5v14l11-7z"/></svg></button>
+      <button data-c="next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5l10 7-10 7z"/></svg></button>
+    </div>
+    <label class="r-vol"><span>🔈</span><input id="rVol" type="range" min="0" max="100" value="80" aria-label="Volumen"><span>🔊</span></label>
+  </section>
+
+  <section class="r-card">
+    <h3>Añadir música</h3>
+    <p class="hint">Pega un enlace de YouTube (canción o lista). También Spotify.</p>
+    <div class="r-add">
+      <input id="rUrl" type="url" inputmode="url" placeholder="https://youtu.be/…" autocomplete="off">
+      <button id="rPaste" class="ghost" type="button">Pegar</button>
+    </div>
+    <div class="r-row">
+      <button id="rNow" class="primary" type="button">▶ Poner ahora</button>
+      <button id="rQueue" class="ghost" type="button">＋ A la cola</button>
+    </div>
+    <p id="rMsg" class="msg" role="status"></p>
+    <div class="r-row">
+      <a class="ghost link" href="https://m.youtube.com/" target="_blank" rel="noopener">Buscar en YouTube ↗</a>
+      <a class="ghost link" href="https://open.spotify.com/search" target="_blank" rel="noopener">Buscar en Spotify ↗</a>
+    </div>
+    <p class="hint small">En YouTube: abre la canción → <b>Compartir</b> → <b>Copiar enlace</b> → vuelve aquí y pulsa <b>Pegar</b>.</p>
+  </section>
+
+  <section class="r-card">
+    <div class="r-qhead"><h3>Cola</h3><button id="rVideo" class="ghost tiny" type="button">Ver video en TV</button></div>
+    <ol id="rList" class="r-list"></ol>
+  </section>
+</div>
+
+<!-- ================= ENTRAR CON CÓDIGO ================= -->
+<div id="join" class="view" hidden>
+  <div class="join-card">
+    <div class="mini-vinyl"></div>
+    <h1>Surco</h1>
+    <p>Escribe el código que aparece en tu TV</p>
+    <form id="joinForm">
+      <input id="joinCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABC123" required>
+      <button class="primary">Conectar</button>
+    </form>
+    <p class="hint small">¿Esta es la TV? <a href="?tv">Abrir pantalla de TV</a></p>
+  </div>
+</div>
+
+</body>
+</html>
